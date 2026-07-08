@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../../core/constants/app_colors.dart';
 import '../../../../../core/constants/app_text_styles.dart';
+import '../../../../../core/constants/app_strings.dart';
 
 class ProfileStatsCard extends StatelessWidget {
   final int workspacesCount;
@@ -29,17 +30,17 @@ class ProfileStatsCard extends StatelessWidget {
         children: [
           Row(
             children: [
-              _StatItem(icon: Icons.folder_copy_outlined, count: workspacesCount, label: 'Workspaces'),
+              _StatItem(icon: Icons.folder_copy_outlined, count: workspacesCount, label: AppStrings.prWorkspaces),
               const SizedBox(width: 13),
-              _StatItem(icon: Icons.workspaces_outlined, count: spacesCount, label: 'Spaces'),
+              _StatItem(icon: Icons.workspaces_outlined, count: spacesCount, label: AppStrings.prSpaces),
             ],
           ),
           const SizedBox(height: 10),
           Row(
             children: [
-              _StatItem(icon: Icons.check_circle_outline_rounded, count: tasksCount, label: 'Tasks'),
+              _StatItem(icon: Icons.check_circle_outline_rounded, count: tasksCount, label: AppStrings.prTasks),
               const SizedBox(width: 13),
-              _StatItem(icon: Icons.description_outlined, count: notesCount, label: 'Notes'),
+              _StatItem(icon: Icons.description_outlined, count: notesCount, label: AppStrings.prNotes),
             ],
           ),
         ],

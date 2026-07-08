@@ -2,6 +2,7 @@
 
 import 'package:flutter/material.dart';
 import '../../../../../core/constants/app_text_styles.dart';
+import '../../../../../core/constants/app_strings.dart';
 
 class ProfileHero extends StatelessWidget {
   final dynamic profile;
@@ -14,7 +15,7 @@ class ProfileHero extends StatelessWidget {
     return Column(
       children: [
         Text(
-          profile?.fullName ?? 'Your Name',
+                  profile?.fullName ?? AppStrings.prYourName,
           style: AppTextStyles.profileName,
         ),
         if (jobTitle != null && jobTitle.isNotEmpty) ...[

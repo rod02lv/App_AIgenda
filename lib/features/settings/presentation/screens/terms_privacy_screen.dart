@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../../core/constants/app_colors.dart';
 import '../../../../../core/constants/app_values.dart';
+import '../../../../../core/constants/app_strings.dart';
 import '../widgets/last_updated_label.dart';
 import '../widgets/legal_section.dart';
 import '../widgets/settings_app_bar.dart';
@@ -28,7 +29,7 @@ class _TermsPrivacyScreenState extends State<TermsPrivacyScreen> {
         child: Column(
           children: [
             SettingsAppBar(
-              title: 'Terms & Privacy',
+            title: AppStrings.stTermsPrivacy,
               onBack: () => context.pop(),
             ),
             const Divider(height: 1, color: AppColors.cardBorder),
@@ -50,12 +51,12 @@ class _TermsPrivacyScreenState extends State<TermsPrivacyScreen> {
                 child: Row(
                   children: [
                     TermsPrivacyTab(
-                      label: 'Terms of Use',
+                    label: AppStrings.stTermsOfUse,
                       isSelected: _selectedTab == 0,
                       onTap: () => setState(() => _selectedTab = 0),
                     ),
                     TermsPrivacyTab(
-                      label: 'Privacy Policy',
+                    label: AppStrings.stPrivacyPolicy,
                       isSelected: _selectedTab == 1,
                       onTap: () => setState(() => _selectedTab = 1),
                     ),
@@ -73,8 +74,8 @@ class _TermsPrivacyScreenState extends State<TermsPrivacyScreen> {
                   vertical: AppValues.paddingSm,
                 ),
                 child: _selectedTab == 0
-                    ? const _TermsContent()
-                    : const _PrivacyContent(),
+                    ? _TermsContent()
+                    : _PrivacyContent(),
               ),
             ),
           ],
@@ -89,42 +90,42 @@ class _TermsContent extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Column(
+    return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        LastUpdatedLabel('January 1, 2026'),
+        LastUpdatedLabel(AppStrings.stLastUpdatedDate),
         SizedBox(height: AppValues.paddingMd),
         LegalSection(
-          title: '1. Acceptance of Terms',
-          body: 'By downloading, installing, or using AIGENDA, you agree to be bound by these Terms of Use. If you do not agree with any part of these terms, you may not use the app.',
+          title: AppStrings.stTerms1Title,
+          body: AppStrings.stTerms1Body,
         ),
         LegalSection(
-          title: '2. Use of the App',
-          body: 'AIGENDA is intended for personal and professional productivity use. You agree not to misuse the app, attempt to access unauthorized data, or use the platform for any unlawful purpose.',
+          title: AppStrings.stTerms2Title,
+          body: AppStrings.stTerms2Body,
         ),
         LegalSection(
-          title: '3. Account Responsibility',
-          body: 'You are responsible for maintaining the confidentiality of your account credentials. Any activity that occurs under your account is your responsibility. Notify us immediately if you suspect unauthorized access.',
+          title: AppStrings.stTerms3Title,
+          body: AppStrings.stTerms3Body,
         ),
         LegalSection(
-          title: '4. AI Features',
-          body: 'AIGENDA includes AI-powered features that process your notes, tasks, and content to provide smart suggestions. These features are designed to assist you and do not replace professional advice.',
+          title: AppStrings.stTerms4Title,
+          body: AppStrings.stTerms4Body,
         ),
         LegalSection(
-          title: '5. Intellectual Property',
-          body: 'All content, features, and functionality of AIGENDA — including the design, code, and AI models — are the property of ByteVerse and are protected by applicable intellectual property laws.',
+          title: AppStrings.stTerms5Title,
+          body: AppStrings.stTerms5Body,
         ),
         LegalSection(
-          title: '6. Termination',
-          body: 'We reserve the right to suspend or terminate your account if you violate these terms. You may also delete your account at any time through the app settings.',
+          title: AppStrings.stTerms6Title,
+          body: AppStrings.stTerms6Body,
         ),
         LegalSection(
-          title: '7. Changes to Terms',
-          body: 'We may update these Terms of Use from time to time. Continued use of the app after changes are made constitutes your acceptance of the revised terms.',
+          title: AppStrings.stTerms7Title,
+          body: AppStrings.stTerms7Body,
         ),
         LegalSection(
-          title: '8. Contact',
-          body: 'For questions about these terms, contact us at byteverse7510@gmail.com or through our Facebook page.',
+          title: AppStrings.stTerms8Title,
+          body: AppStrings.stTerms8Body,
           isLast: true,
         ),
         SizedBox(height: AppValues.paddingXl),
@@ -138,46 +139,46 @@ class _PrivacyContent extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Column(
+    return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        LastUpdatedLabel('January 1, 2026'),
+        LastUpdatedLabel(AppStrings.stLastUpdatedDate),
         SizedBox(height: AppValues.paddingMd),
         LegalSection(
-          title: '1. Information We Collect',
-          body: 'We collect information you provide when creating an account (name, email), content you create within the app (tasks, notes, workspaces), and basic usage data to improve the experience.',
+          title: AppStrings.stPrivacy1Title,
+          body: AppStrings.stPrivacy1Body,
         ),
         LegalSection(
-          title: '2. How We Use Your Information',
-          body: 'Your data is used to provide and improve the AIGENDA service, personalize your experience, power AI features, and communicate important updates about your account.',
+          title: AppStrings.stPrivacy2Title,
+          body: AppStrings.stPrivacy2Body,
         ),
         LegalSection(
-          title: '3. Data Storage & Security',
-          body: 'Your data is stored securely on our servers. We use industry-standard encryption and security practices to protect your information from unauthorized access, disclosure, or loss.',
+          title: AppStrings.stPrivacy3Title,
+          body: AppStrings.stPrivacy3Body,
         ),
         LegalSection(
-          title: '4. AI & Your Content',
-          body: 'Content you create in AIGENDA may be processed by our AI systems to provide smart suggestions and summaries. This processing happens securely and your data is not used to train external AI models.',
+          title: AppStrings.stPrivacy4Title,
+          body: AppStrings.stPrivacy4Body,
         ),
         LegalSection(
-          title: '5. Data Sharing',
-          body: 'We do not sell your personal data. We may share data with trusted service providers who assist in operating our platform, subject to strict confidentiality agreements.',
+          title: AppStrings.stPrivacy5Title,
+          body: AppStrings.stPrivacy5Body,
         ),
         LegalSection(
-          title: '6. Your Rights',
-          body: 'You have the right to access, update, or delete your personal data at any time through the app settings. You may also request a copy of your data by contacting us.',
+          title: AppStrings.stPrivacy6Title,
+          body: AppStrings.stPrivacy6Body,
         ),
         LegalSection(
-          title: '7. Cookies & Analytics',
-          body: 'We may use analytics tools to understand how users interact with the app. This data is collected in aggregate and does not identify you personally.',
+          title: AppStrings.stPrivacy7Title,
+          body: AppStrings.stPrivacy7Body,
         ),
         LegalSection(
-          title: '8. Changes to This Policy',
-          body: 'We may update this Privacy Policy periodically. We will notify you of significant changes through the app or via email.',
+          title: AppStrings.stPrivacy8Title,
+          body: AppStrings.stPrivacy8Body,
         ),
         LegalSection(
-          title: '9. Contact Us',
-          body: 'If you have questions about your privacy or this policy, contact us at byteverse7510@gmail.com.',
+          title: AppStrings.stPrivacy9Title,
+          body: AppStrings.stPrivacy9Body,
           isLast: true,
         ),
         SizedBox(height: AppValues.paddingXl),

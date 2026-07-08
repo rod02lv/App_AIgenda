@@ -3,6 +3,7 @@ import 'package:google_fonts/google_fonts.dart';
 
 import '../../../../core/constants/app_colors.dart';
 import '../../../../core/constants/app_icons.dart';
+import '../../../../core/constants/app_strings.dart';
 
 //  Back Button
 Widget backBtn() => Container(
@@ -300,7 +301,7 @@ class ProfileCard extends StatelessWidget {
                   ),
                   const SizedBox(width: 3),
                   Text(
-                    'Verified',
+                                      AppStrings.prVerified,
                     style: GoogleFonts.poppins(
                       fontSize: 10,
                       fontWeight: FontWeight.w600,

@@ -5,6 +5,7 @@ import 'package:google_fonts/google_fonts.dart';
 import '../../../../../core/constants/app_colors.dart';
 import '../../../../../core/constants/app_icons.dart';
 import '../../../../../core/constants/app_values.dart';
+import '../../../../../core/constants/app_strings.dart';
 
 class PasswordField extends StatelessWidget {
   final String label;
@@ -42,7 +43,7 @@ class PasswordField extends StatelessWidget {
           validator: validator,
           style: GoogleFonts.inter(fontSize: 14, color: AppColors.textDark),
           decoration: InputDecoration(
-            hintText: '••••••••',
+            hintText: AppStrings.stPasswordHidden,
             hintStyle: GoogleFonts.inter(
               fontSize: 14,
               color: AppColors.textHint,

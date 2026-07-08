@@ -13,6 +13,7 @@ import '../../../../../config/routes/route_names.dart';
 import '../../../../../core/constants/app_colors.dart';
 import '../../../../../core/constants/app_icons.dart';
 import '../../../../../core/constants/app_values.dart';
+import '../../../../../core/constants/app_strings.dart';
 import '../../../../../core/widgets/primary_button.dart';
 import '../../../auth/presentation/widgets/auth_helpers.dart';
 import '../widgets/settings_app_bar.dart';
@@ -111,7 +112,7 @@ class _VerifyEmailScreenState extends State<VerifyEmailScreen> {
                       const SizedBox(width: 10),
                       Expanded(
                         child: Text(
-                          'Email updated! Please sign in again.',
+                                        AppStrings.stEmailUpdatedPleaseSignInAgain,
                           style: GoogleFonts.outfit(
                               color: Colors.white, fontSize: 14),
                         ),
@@ -149,7 +150,7 @@ class _VerifyEmailScreenState extends State<VerifyEmailScreen> {
           return SafeArea(
             child: Column(
               children: [
-                SettingsAppBar(title: 'Verify Email', onBack: () => context.pop()),
+                SettingsAppBar(title: AppStrings.stVerifyEmail, onBack: () => context.pop()),
                 const Divider(height: 1, color: AppColors.cardBorder),
 
                 Expanded(
@@ -184,7 +185,7 @@ class _VerifyEmailScreenState extends State<VerifyEmailScreen> {
 
                             // ── Title ──
                             Text(
-                              'Check your inbox',
+                                                          AppStrings.stCheckYourInbox,
                               style: GoogleFonts.outfit(
                                 fontSize: 24,
                                 fontWeight: FontWeight.w800,
@@ -193,7 +194,7 @@ class _VerifyEmailScreenState extends State<VerifyEmailScreen> {
                             ),
                             const SizedBox(height: 8),
                             Text(
-                              "We've sent a verification code to",
+                                                          AppStrings.stWeveSentACodeTo,
                               style: GoogleFonts.outfit(
                                   fontSize: 14, color: AppColors.wsSubtext),
                               textAlign: TextAlign.center,
@@ -223,10 +224,10 @@ class _VerifyEmailScreenState extends State<VerifyEmailScreen> {
                               ),
                               validator: (v) =>
                                   (v == null || v.trim().isEmpty)
-                                      ? 'Enter the verification code'
+                                                                    ? AppStrings.stEnterVerificationCode
                                       : null,
                               decoration: InputDecoration(
-                                hintText: 'Enter verification code',
+                                hintText: AppStrings.stEnterVerificationCode,
                                 hintStyle: GoogleFonts.outfit(
                                   fontSize: 14,
                                   color: AppColors.textHint,
@@ -278,7 +279,7 @@ class _VerifyEmailScreenState extends State<VerifyEmailScreen> {
 
                             // ── Timer ──
                             Text(
-                              _canResend ? 'Code expired' : 'Resend code in',
+                                                          _canResend ? AppStrings.stCodeExpired : AppStrings.stResendCodeIn,
                               style: GoogleFonts.outfit(
                                   fontSize: 13, color: AppColors.wsSubtext),
                             ),
@@ -311,7 +312,7 @@ class _VerifyEmailScreenState extends State<VerifyEmailScreen> {
                                       ),
                                     )
                                   : Text(
-                                      'Resend Code',
+                                                                        AppStrings.stResendCode,
                                       style: GoogleFonts.outfit(
                                         fontSize: 13,
                                         fontWeight: FontWeight.w600,
@@ -342,7 +343,7 @@ class _VerifyEmailScreenState extends State<VerifyEmailScreen> {
                         MediaQuery.of(context).viewInsets.bottom,
                   ),
                   child: PrimaryButton(
-                    text: 'Verify & Update Email',
+                                      text: AppStrings.stVerifyAndUpdateEmail,
                     isLoading: isLoading,
                     onPressed: () {
                       if (_formKey.currentState!.validate()) {

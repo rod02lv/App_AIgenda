@@ -7,6 +7,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../../core/constants/app_colors.dart';
 import '../../../../../core/constants/app_values.dart';
+import '../../../../../core/constants/app_strings.dart';
 import '../widgets/settings_app_bar.dart';
 
 class HelpCenterScreen extends StatelessWidget {
@@ -19,35 +20,14 @@ class HelpCenterScreen extends StatelessWidget {
     }
   }
 
-  static const _faqs = [
-    (
-      q: 'What is AIGENDA?',
-      a: 'AIGENDA is an AI-powered productivity app that helps you organize your workspaces, tasks, notes, and ideas — all in one place.',
-    ),
-    (
-      q: 'How do I create a workspace?',
-      a: 'Go to the Workspaces tab and tap the "+" button. Give your workspace a name, choose an icon, and invite your team members.',
-    ),
-    (
-      q: 'Can I invite teammates to my workspace?',
-      a: 'Yes! Open any workspace, go to Members, and tap "Invite". You can assign roles like Viewer, Editor, or Admin.',
-    ),
-    (
-      q: 'How do I change my email or password?',
-      a: 'Go to Profile → Settings → Password & Security to change your password, or tap "Change Email" to update your email address.',
-    ),
-    (
-      q: 'What happens to my data if I sign out?',
-      a: 'Your data stays safely synced to the cloud. You can sign back in anytime and everything will be right where you left it.',
-    ),
-    (
-      q: 'How does the AI assistant work?',
-      a: 'The AI assistant can summarize notes, create tasks from your ideas, and help you connect information across your workspaces. Just tap the AI button to get started.',
-    ),
-    (
-      q: 'Is AIGENDA free to use?',
-      a: 'Yes! AIGENDA is free forever. No credit card required.',
-    ),
+  static final _faqs = [
+    (q: AppStrings.stFaqQ1, a: AppStrings.stFaqA1),
+    (q: AppStrings.stFaqQ2, a: AppStrings.stFaqA2),
+    (q: AppStrings.stFaqQ3, a: AppStrings.stFaqA3),
+    (q: AppStrings.stFaqQ4, a: AppStrings.stFaqA4),
+    (q: AppStrings.stFaqQ5, a: AppStrings.stFaqA5),
+    (q: AppStrings.stFaqQ6, a: AppStrings.stFaqA6),
+    (q: AppStrings.stFaqQ7, a: AppStrings.stFaqA7),
   ];
 
   @override
@@ -57,7 +37,7 @@ class HelpCenterScreen extends StatelessWidget {
       body: SafeArea(
         child: Column(
           children: [
-            SettingsAppBar(title: 'Help Center', onBack: () => context.pop()),
+            SettingsAppBar(title: AppStrings.stHelpCenter, onBack: () => context.pop()),
             const Divider(height: 1, color: AppColors.cardBorder),
 
             Expanded(
@@ -89,7 +69,7 @@ class HelpCenterScreen extends StatelessWidget {
                           ),
                           const SizedBox(height: AppValues.paddingSm),
                           Text(
-                            'How can we help?',
+                                                      AppStrings.stHowCanWeHelp,
                             style: GoogleFonts.inter(
                               fontSize: 20,
                               fontWeight: FontWeight.w700,
@@ -98,7 +78,7 @@ class HelpCenterScreen extends StatelessWidget {
                           ),
                           const SizedBox(height: 4),
                           Text(
-                            'Find answers to common questions below.',
+                                                      AppStrings.stFindAnswersBelow,
                             style: GoogleFonts.inter(
                               fontSize: 13,
                               color: AppColors.wsSubtext,
@@ -111,7 +91,7 @@ class HelpCenterScreen extends StatelessWidget {
                     const SizedBox(height: AppValues.paddingXl),
 
                     // ── FAQ section ──
-                    _SectionLabel('FREQUENTLY ASKED QUESTIONS'),
+                    _SectionLabel(AppStrings.stFrequentlyAskedQuestions),
                     const SizedBox(height: AppValues.paddingSm),
                     _listCard(
                       children: List.generate(_faqs.length, (i) {
@@ -134,7 +114,7 @@ class HelpCenterScreen extends StatelessWidget {
                     const SizedBox(height: AppValues.paddingXl),
 
                     // ── Contact section ──
-                    _SectionLabel('STILL NEED HELP?'),
+                    _SectionLabel(AppStrings.stStillNeedHelp),
                     const SizedBox(height: AppValues.paddingSm),
                     _listCard(
                       children: [
@@ -142,8 +122,8 @@ class HelpCenterScreen extends StatelessWidget {
                           icon: Icons.email_outlined,
                           iconColor: AppColors.primary,
                           iconBg: AppColors.primary.withOpacity(0.08),
-                          label: 'Email Support',
-                          subtitle: 'byteverse7510@gmail.com',
+                          label: AppStrings.stEmailSupport,
+                                                    subtitle: AppStrings.stSupportEmail,
                           onTap: () => _launchUrl('mailto:byteverse7510@gmail.com'),
                         ),
                         const Divider(
@@ -157,8 +137,8 @@ class HelpCenterScreen extends StatelessWidget {
                           icon: Icons.facebook_rounded,
                           iconColor: const Color(0xFF1877F2),
                           iconBg: const Color(0xFFE7F0FF),
-                          label: 'Facebook Page',
-                          subtitle: 'ByteVerse',
+                          label: AppStrings.stFacebook,
+                                                    subtitle: AppStrings.stByteVerse,
                           onTap: () => _launchUrl('https://www.facebook.com/ByteVerse7510'),
                         ),
                       ],

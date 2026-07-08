@@ -8,6 +8,7 @@ import 'package:go_router/go_router.dart';
 import '../../../../../config/routes/route_names.dart';
 import '../../../../../core/constants/app_colors.dart';
 import '../../../../../core/constants/app_icons.dart';
+import '../../../../../core/constants/app_strings.dart';
 import '../../../../../core/storage/secure_storage_service.dart';
 import '../../../../../core/widgets/app_bottom_nav.dart';
 import '../../../auth/presentation/widgets/auth_helpers.dart';
@@ -109,7 +110,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'Personal Information',
+                                                  AppStrings.prPersonalInformation,
                           style: AppTextStyles.profileSectionTitle,
                         ),
                         const SizedBox(height: 12),
@@ -144,6 +145,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
         currentIndex: _navIndex,
         onTap: (_) {},
         onHomeTap: () => context.go(RouteNames.home),
+        onAnalyticsTap: () => context.go(RouteNames.analytics),
         onWorkspacesTap: () => context.go(RouteNames.workspaces),
         onProfileTap: () {},
       ),
@@ -181,7 +183,7 @@ class _ActionsCard extends StatelessWidget {
           ProfileActionRow(
             icon: AppIcons.edit,
             iconColor: AppColors.primary,
-            label: 'Edit Profile',
+                      label: AppStrings.prEditProfile,
             onTap: onEditProfile,
           ),
           const Divider(
@@ -194,14 +196,14 @@ class _ActionsCard extends StatelessWidget {
           ProfileActionRow(
             icon: Icons.link_rounded,
             iconColor: AppColors.primary,
-            label: 'Connect Apps',
+                      label: AppStrings.prConnectApps,
             onTap: onConnectApps,
           ),
           const Divider(height: 1, thickness: 1, color: Color(0xFFF0EEF8), indent: 56),
           ProfileActionRow(
             icon: AppIcons.logout,
             iconColor: AppColors.error,
-            label: 'Sign Out',
+                      label: AppStrings.prSignOut,
             isDestructive: true,
             onTap: onSignOut,
           ),

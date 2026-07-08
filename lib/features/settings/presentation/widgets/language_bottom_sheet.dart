@@ -10,6 +10,7 @@ import 'package:google_fonts/google_fonts.dart';
 
 import '../../../../../core/constants/app_colors.dart';
 import '../../../../../core/constants/app_values.dart';
+import '../../../../../core/constants/app_strings.dart';
 import '../../../../../core/widgets/primary_button.dart';
 
 // ─────────────────────────────────────────────
@@ -19,13 +20,13 @@ enum AppLanguage { english, arabic }
 
 extension AppLanguageExt on AppLanguage {
   String get displayName => switch (this) {
-        AppLanguage.english => 'English',
-        AppLanguage.arabic => 'العربية',
+          AppLanguage.english => AppStrings.stEnglish,
+          AppLanguage.arabic => AppStrings.stArabic,
       };
 
   String get subtitle => switch (this) {
-        AppLanguage.english => 'Recommended',
-        AppLanguage.arabic => 'واجهة عربية بالكامل',
+          AppLanguage.english => AppStrings.stEnglishRecommended,
+          AppLanguage.arabic => AppStrings.stArabicSubtitle,
       };
 
   bool get isRecommended => this == AppLanguage.english;
@@ -102,10 +103,10 @@ class _LanguageBottomSheetState extends State<_LanguageBottomSheet> {
           // ── Header ──
           Row(
             children: [
-              const Text('🌐', style: TextStyle(fontSize: 24)),
+              Text(AppStrings.stGlobeEmoji, style: TextStyle(fontSize: 24)),
               const SizedBox(width: AppValues.paddingSm),
               Text(
-                'Language',
+                              AppStrings.stLanguage,
                 style: GoogleFonts.outfit(
                   fontSize: 22,
                   fontWeight: FontWeight.w700,
@@ -116,7 +117,7 @@ class _LanguageBottomSheetState extends State<_LanguageBottomSheet> {
           ),
           const SizedBox(height: 6),
           Text(
-            'Choose your preferred application language.',
+                      AppStrings.stChoosePreferredLanguage,
             style: GoogleFonts.outfit(
               fontSize: 14,
               fontWeight: FontWeight.w400,
@@ -138,7 +139,7 @@ class _LanguageBottomSheetState extends State<_LanguageBottomSheet> {
 
           // ── Apply button ──
           PrimaryButton(
-            text: 'Apply Language',
+                      text: AppStrings.stApplyLanguage,
             onPressed: () => Navigator.of(context).pop(_selected),
           ),
 

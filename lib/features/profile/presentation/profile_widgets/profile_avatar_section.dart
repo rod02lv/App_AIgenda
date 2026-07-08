@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import '../../../../../core/constants/app_colors.dart';
 import '../../../../../core/constants/app_icons.dart';
 import '../../../../../core/constants/app_text_styles.dart';
+import '../../../../../core/constants/app_strings.dart';
 
 class ProfileAvatarSection extends StatelessWidget {
   final dynamic profile;
@@ -91,10 +92,10 @@ class ProfileAvatarSection extends StatelessWidget {
           ],
         ),
         const SizedBox(height: 14),
-        Text('Change Photo', style: AppTextStyles.profileChangePhotoTitle),
+        Text(AppStrings.prChangePhoto, style: AppTextStyles.profileChangePhotoTitle),
         const SizedBox(height: 4),
         Text(
-          'Upload a new profile picture.',
+                  AppStrings.prUploadNewProfilePicture,
           style: AppTextStyles.profileChangePhotoSubtitle,
         ),
       ],

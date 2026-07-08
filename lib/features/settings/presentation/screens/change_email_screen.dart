@@ -11,6 +11,7 @@ import '../../../../../config/routes/route_names.dart';
 import '../../../../../core/constants/app_colors.dart';
 import '../../../../../core/constants/app_icons.dart';
 import '../../../../../core/constants/app_values.dart';
+import '../../../../../core/constants/app_strings.dart';
 import '../../../../../core/widgets/primary_button.dart';
 import '../../../auth/presentation/widgets/auth_helpers.dart';
 import '../widgets/info_banner.dart';
@@ -34,9 +35,9 @@ class _ChangeEmailScreenState extends State<ChangeEmailScreen> {
   }
 
   String? _validateEmail(String? v) {
-    if (v == null || v.trim().isEmpty) return 'Enter a new email address';
+    if (v == null || v.trim().isEmpty) return AppStrings.stEnterNewEmailAddress;
     final emailRegex = RegExp(r'^[\w\.\-]+@[\w\-]+\.\w{2,}$');
-    if (!emailRegex.hasMatch(v.trim())) return 'Enter a valid email address';
+        if (!emailRegex.hasMatch(v.trim())) return AppStrings.stEnterValidEmailAddress;
     return null;
   }
 
@@ -70,7 +71,7 @@ class _ChangeEmailScreenState extends State<ChangeEmailScreen> {
             child: Column(
               children: [
                 SettingsAppBar(
-                  title: 'Change Email',
+                                  title: AppStrings.stChangeEmail,
                   onBack: () => context.pop(),
                 ),
                 const Divider(height: 1, color: AppColors.cardBorder),
@@ -99,7 +100,7 @@ class _ChangeEmailScreenState extends State<ChangeEmailScreen> {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
-                                  'Current Email',
+                                                                  AppStrings.stCurrentEmail,
                                   style: GoogleFonts.inter(
                                     fontSize: 13,
                                     fontWeight: FontWeight.w500,
@@ -110,7 +111,7 @@ class _ChangeEmailScreenState extends State<ChangeEmailScreen> {
                                 _ReadOnlyEmailField(email: currentEmail),
                                 const SizedBox(height: AppValues.paddingMd),
                                 Text(
-                                  'New Email',
+                                                                  AppStrings.stNewEmail,
                                   style: GoogleFonts.inter(
                                     fontSize: 13,
                                     fontWeight: FontWeight.w600,
@@ -127,7 +128,7 @@ class _ChangeEmailScreenState extends State<ChangeEmailScreen> {
                                     color: AppColors.wsHeading,
                                   ),
                                   decoration: InputDecoration(
-                                    hintText: 'Enter new email address',
+                                    hintText: AppStrings.stEnterNewEmailAddress,
                                     hintStyle: GoogleFonts.outfit(
                                       fontSize: 14,
                                       color: AppColors.textHint,
@@ -190,13 +191,13 @@ class _ChangeEmailScreenState extends State<ChangeEmailScreen> {
                           ),
                           const SizedBox(height: AppValues.paddingLg),
 
-                          const InfoBanner(
-                            text: 'A verification code will be sent to your new email.',
+                          InfoBanner(
+                                                      text: AppStrings.stVerificationCodeSentInfo,
                           ),
                           const SizedBox(height: AppValues.paddingXl),
 
                           PrimaryButton(
-                            text: 'Send Verification Code',
+                                                      text: AppStrings.stSendVerificationCode,
                             isLoading: isLoading,
                             trailingWidget: isLoading
                                 ? null
@@ -223,9 +224,9 @@ class _ChangeEmailScreenState extends State<ChangeEmailScreen> {
                                   color: AppColors.wsSubtext,
                                 ),
                                 children: [
-                                  const TextSpan(text: 'Need help? '),
+                                  const TextSpan(text: AppStrings.stNeedHelp),
                                   TextSpan(
-                                    text: 'Contact Support',
+                                    text: AppStrings.stContactSupport,
                                     style: GoogleFonts.outfit(
                                       fontSize: 13,
                                       fontWeight: FontWeight.w600,
@@ -272,7 +273,7 @@ class _ReadOnlyEmailField extends StatelessWidget {
           const Icon(AppIcons.email, color: AppColors.wsSubtext, size: 20),
           const SizedBox(width: 10),
           Text(
-            email.isEmpty ? 'loading...' : email,
+                      email.isEmpty ? AppStrings.stLoading : email,
             style: GoogleFonts.outfit(
               fontSize: 14,
               color: AppColors.wsHeading,

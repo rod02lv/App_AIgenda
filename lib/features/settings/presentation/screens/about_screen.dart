@@ -7,6 +7,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../../core/constants/app_colors.dart';
 import '../../../../../core/constants/app_values.dart';
+import '../../../../../core/constants/app_strings.dart';
 import '../widgets/card_section_label.dart';
 import '../widgets/info_card.dart';
 import '../widgets/settings_app_bar.dart';
@@ -29,7 +30,7 @@ class AboutScreen extends StatelessWidget {
       body: SafeArea(
         child: Column(
           children: [
-            SettingsAppBar(title: 'About AIGENDA', onBack: () => context.pop()),
+            SettingsAppBar(title: AppStrings.stAboutAigenda, onBack: () => context.pop()),
             const Divider(height: 1, color: AppColors.cardBorder),
             Expanded(
               child: SingleChildScrollView(
@@ -48,7 +49,7 @@ class AboutScreen extends StatelessWidget {
                     ),
                     const SizedBox(height: AppValues.paddingMd),
                     Text(
-                      'AIGENDA',
+                                          AppStrings.stAboutTitle,
                       style: GoogleFonts.inter(
                         fontSize: 28,
                         fontWeight: FontWeight.w800,
@@ -58,7 +59,7 @@ class AboutScreen extends StatelessWidget {
                     ),
                     const SizedBox(height: 4),
                     Text(
-                      'Organize your mind, not just your tasks',
+                                          AppStrings.taglineEn,
                       style: GoogleFonts.inter(
                         fontSize: 13,
                         color: AppColors.wsSubtext,
@@ -72,7 +73,7 @@ class AboutScreen extends StatelessWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const CardSectionLabel('ABOUT'),
+                          CardSectionLabel(AppStrings.stAboutSection),
                           const SizedBox(height: 10),
                           Text(
                             'AIGENDA is an AI-powered productivity app designed to help you organize your workspaces, tasks, notes, and ideas — all in one place.\n\n'
@@ -93,7 +94,7 @@ class AboutScreen extends StatelessWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const CardSectionLabel('BUILT BY'),
+                          CardSectionLabel(AppStrings.stBuiltBy),
                           const SizedBox(height: 10),
                           Row(
                             children: [
@@ -145,14 +146,14 @@ class AboutScreen extends StatelessWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const CardSectionLabel('FIND US'),
+                          CardSectionLabel(AppStrings.stFindUs),
                           const SizedBox(height: 10),
                           SocialTile(
                             icon: Icons.facebook_rounded,
                             iconColor: const Color(0xFF1877F2),
                             iconBg: const Color(0xFFE7F0FF),
-                            label: 'Facebook',
-                            subtitle: 'ByteVerse',
+                            label: AppStrings.stFacebook,
+                                                        subtitle: AppStrings.stByteVerse,
                             onTap: () => _launchUrl(
                               'https://www.facebook.com/ByteVerse7510',
                             ),
@@ -163,7 +164,7 @@ class AboutScreen extends StatelessWidget {
                     const SizedBox(height: AppValues.paddingXl),
 
                     Text(
-                      '© 2026 AIGENDA · ByteVerse. All rights reserved.',
+                                          AppStrings.stAboutCopyrightFull,
                       style: GoogleFonts.inter(
                         fontSize: 12,
                         color: AppColors.wsSubtext,

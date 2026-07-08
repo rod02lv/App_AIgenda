@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import '../../../../../core/constants/app_colors.dart';
 import '../../../../../core/constants/app_icons.dart';
 import '../../../../../core/constants/app_values.dart';
+import '../../../../../core/constants/app_strings.dart';
 import 'profile_menu_item.dart';
 
 class ProfileMenuCard extends StatefulWidget {
@@ -48,29 +49,29 @@ class _ProfileMenuCardState extends State<ProfileMenuCard> {
               children: [
                 ProfileMenuItem(
                   icon: AppIcons.person,
-                  title: 'Accounts',
-                  subtitle: 'Manage your accounts',
+                                  title: AppStrings.prAccounts,
+                                  subtitle: AppStrings.prManageYourAccounts,
                   onTap: widget.onAccountsTap,
                 ),
                 _divider(),
                 ProfileMenuItem(
                   icon: AppIcons.language,
-                  title: 'Language',
-                  subtitle: 'You can change the app language',
+                                  title: AppStrings.prLanguage,
+                                  subtitle: AppStrings.prYouCanChangeAppLanguage,
                   onTap: () {},
                 ),
                 _divider(),
                 ProfileMenuItem(
                   icon: AppIcons.lockFilled,
-                  title: 'Screen Lock',
-                  subtitle: 'Manage Touch ID or Face ID',
+                                  title: AppStrings.prScreenLock,
+                                  subtitle: AppStrings.prManageBiometricLock,
                   onTap: () {},
                 ),
                 _divider(),
                 ProfileMenuItem(
                   icon: AppIcons.brightness,
-                  title: 'Light Mode',
-                  subtitle: 'Switch between light & dark mode',
+                                  title: AppStrings.prLightMode,
+                                  subtitle: AppStrings.prSwitchLightDarkMode,
                   trailing: Switch(
                     value: _lightMode,
                     onChanged: (v) => setState(() => _lightMode = v),
@@ -81,14 +82,14 @@ class _ProfileMenuCardState extends State<ProfileMenuCard> {
                 _divider(),
                 ProfileMenuItem(
                   icon: AppIcons.star,
-                  title: 'Rate',
-                  titleSuffix: ' AiGenda',
+                                  title: AppStrings.prRate,
+                                  titleSuffix: AppStrings.prRateSuffix,
                   onTap: () {},
                 ),
                 _divider(),
                 ProfileMenuItem(
                   icon: AppIcons.logout,
-                  title: 'Log Out',
+                                  title: AppStrings.prLogOut,
                   isDestructive: true,
                   onTap: widget.onLogoutTap,
                 ),

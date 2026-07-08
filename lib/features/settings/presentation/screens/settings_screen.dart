@@ -1,14 +1,17 @@
 // lib/features/settings/presentation/screens/settings_screen.dart
 
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../../../../config/localization/locale_cubit.dart';
+import '../../../../../config/localization/locale_state.dart';
 import '../../../../../config/routes/route_names.dart';
 import '../../../../../core/constants/app_colors.dart';
 import '../../../../../core/constants/app_icons.dart';
 import '../../../../../core/constants/app_values.dart';
+import '../../../../../core/constants/app_strings.dart';
 import '../../../../../core/widgets/primary_button.dart';
 import '../widgets/settings_app_bar.dart';
 import '../widgets/settings_appearance_toggle.dart';
@@ -16,30 +19,11 @@ import '../widgets/settings_badge.dart';
 import '../widgets/settings_section.dart';
 import '../widgets/settings_tile.dart';
 
-// ─────────────────────────────────────────────
-// Language Enum
-// ─────────────────────────────────────────────
-enum AppLanguage { english, arabic }
-
-extension AppLanguageExt on AppLanguage {
-  String get displayName => switch (this) {
-        AppLanguage.english => 'English',
-        AppLanguage.arabic => 'العربية',
-      };
-
-  String get subtitle => switch (this) {
-        AppLanguage.english => 'Recommended',
-        AppLanguage.arabic => 'واجهة عربية بالكامل',
-      };
-
-  String get storageKey => switch (this) {
-        AppLanguage.english => 'english',
-        AppLanguage.arabic => 'arabic',
-      };
-
-  static AppLanguage fromStorageKey(String key) =>
-      key == 'arabic' ? AppLanguage.arabic : AppLanguage.english;
-}
+// NOTE: `enum AppLanguage` used to be declared right here (and, separately,
+// again inside language_bottom_sheet.dart). Both copies are replaced by the
+// single canonical definition in config/localization/locale_state.dart,
+// imported above. Language state now lives in LocaleCubit instead of a
+// local field + manual SharedPreferences calls in this screen.
 
 // ─────────────────────────────────────────────
 // Screen
@@ -57,39 +41,17 @@ class _SettingsScreenState extends State<SettingsScreen> {
   bool _emailNotifications = false;
   bool _smartReminders     = true;
   bool _aiTaskGeneration   = true;
-  AppLanguage _language    = AppLanguage.english;
-
-  static const _kLanguageKey = 'app_language';
-
-  @override
-  void initState() {
-    super.initState();
-    _loadLanguage();
-  }
-
-  Future<void> _loadLanguage() async {
-    final prefs  = await SharedPreferences.getInstance();
-    final stored = prefs.getString(_kLanguageKey) ?? 'english';
-    if (mounted) {
-      setState(() => _language = AppLanguageExt.fromStorageKey(stored));
-    }
-  }
-
-  Future<void> _saveLanguage(AppLanguage lang) async {
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setString(_kLanguageKey, lang.storageKey);
-  }
 
   Future<void> _openLanguageSheet() async {
+    final currentLanguage = context.read<LocaleCubit>().state.language;
     final result = await showModalBottomSheet<AppLanguage>(
       context: context,
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
-      builder: (_) => _LanguageBottomSheet(current: _language),
+      builder: (_) => _LanguageBottomSheet(current: currentLanguage),
     );
-    if (result != null && result != _language) {
-      setState(() => _language = result);
-      await _saveLanguage(result);
+    if (result != null && result != currentLanguage) {
+      await context.read<LocaleCubit>().changeLocale(result);
     }
   }
 
@@ -112,7 +74,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
       body: SafeArea(
         child: Column(
           children: [
-            SettingsAppBar(title: 'Settings', onBack: () => context.pop()),
+            SettingsAppBar(title: AppStrings.stSettings, onBack: () => context.pop()),
             const Divider(height: 1, color: AppColors.cardBorder),
 
             Expanded(
@@ -127,21 +89,25 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   children: [
                     // ── GENERAL ──────────────────────────────
                     SettingsSection(
-                      label: 'General',
+                      label: AppStrings.stGeneral,
                       tiles: [
                         SettingsTile(
                           icon: AppIcons.language,
                           iconBgColor: const Color(0xFFE8F4FF),
                           iconColor: const Color(0xFF3B82F6),
-                          title: 'Language',
-                          subtitle: _language.displayName,
+                          title: AppStrings.stLanguage,
+                          subtitle: context
+                              .watch<LocaleCubit>()
+                              .state
+                              .language
+                              .displayName,
                           onTap: _openLanguageSheet,
                         ),
                         SettingsTile(
                           icon: AppIcons.brightness,
                           iconBgColor: const Color(0xFFF0EBFF),
                           iconColor: AppColors.primary,
-                          title: 'Appearance',
+                          title: AppStrings.stAppearance,
                           showChevron: false,
                           trailing: AppearanceToggle(
                             isLight: _isLightMode,
@@ -154,13 +120,13 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
                     // ── NOTIFICATIONS ─────────────────────────
                     SettingsSection(
-                      label: 'Notifications',
+                      label: AppStrings.stNotifications,
                       tiles: [
                         SettingsTile(
                           icon: AppIcons.notifications,
                           iconBgColor: const Color(0xFFFFF3E8),
                           iconColor: AppColors.ownerOrange,
-                          title: 'Push Notifications',
+                          title: AppStrings.stPushNotifications,
                           showChevron: false,
                           trailing: _buildSwitch(
                             _pushNotifications,
@@ -171,7 +137,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                           icon: AppIcons.email,
                           iconBgColor: const Color(0xFFFFF3E8),
                           iconColor: AppColors.ownerOrange,
-                          title: 'Email Notifications',
+                          title: AppStrings.stEmailNotifications,
                           showChevron: false,
                           trailing: _buildSwitch(
                             _emailNotifications,
@@ -182,7 +148,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                           icon: AppIcons.calendar,
                           iconBgColor: const Color(0xFFFFF3E8),
                           iconColor: AppColors.ownerOrange,
-                          title: 'Smart Reminders',
+                          title: AppStrings.stSmartReminders,
                           showChevron: false,
                           trailing: _buildSwitch(
                             _smartReminders,
@@ -195,13 +161,13 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
                     // ── ACCOUNT & SECURITY ────────────────────
                     SettingsSection(
-                      label: 'Account & Security',
+                      label: AppStrings.stAccountSecurity,
                       tiles: [
                         SettingsTile(
                           icon: AppIcons.lockFilled,
                           iconBgColor: const Color(0xFFF0EBFF),
                           iconColor: AppColors.primary,
-                          title: 'Password & Security',
+                          title: AppStrings.stPasswordSecurity,
                           subtitle: 'Last updated 3 months ago',
                           onTap: () => context.push(RouteNames.passwordSecurity),
                         ),
@@ -209,10 +175,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
                           icon: Icons.devices_rounded,
                           iconBgColor: const Color(0xFFF0EBFF),
                           iconColor: AppColors.primary,
-                          title: 'Active Devices',
+                          title: AppStrings.stActiveDevices,
                           showChevron: false,
-                          trailing: const SettingsBadge(
-                            label: '2 Active',
+                          trailing: SettingsBadge(
+                            label: AppStrings.stTwoActive,
                             isPrimary: true,
                           ),
                           onTap: () {},
@@ -223,14 +189,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
                     // ── AI PREFERENCES ────────────────────────
                     SettingsSection(
-                      label: 'AI Preferences',
+                      label: AppStrings.stAIPreferences,
                       cardColor: const Color(0xFFEDE8FA),
                       tiles: [
                         SettingsTile(
                           icon: Icons.auto_awesome_rounded,
                           iconBgColor: AppColors.primary.withOpacity(0.15),
                           iconColor: AppColors.primary,
-                          title: 'AI Task Generation',
+                          title: AppStrings.stAITaskGeneration,
                           showChevron: false,
                           trailing: _buildSwitch(
                             _aiTaskGeneration,
@@ -241,7 +207,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                           icon: Icons.psychology_rounded,
                           iconBgColor: AppColors.accentGreen.withOpacity(0.15),
                           iconColor: AppColors.accentGreen,
-                          title: 'Default Assistant',
+                          title: AppStrings.stDefaultAssistant,
                           showChevron: false,
                           onTap: () {},
                         ),
@@ -257,21 +223,21 @@ class _SettingsScreenState extends State<SettingsScreen> {
                           icon: Icons.help_outline_rounded,
                           iconBgColor: const Color(0xFFE8F4FF),
                           iconColor: const Color(0xFF3B82F6),
-                          title: 'Help Center',
+                          title: AppStrings.stHelpCenter,
                           onTap: () => context.push(RouteNames.helpCenter),
                         ),
                         SettingsTile(
                           icon: Icons.description_outlined,
                           iconBgColor: const Color(0xFFF0EBFF),
                           iconColor: AppColors.primary,
-                          title: 'Terms & Privacy',
+                          title: AppStrings.stTermsPrivacy,
                           onTap: () => context.push(RouteNames.termsPrivacy),
                         ),
                         SettingsTile(
                           icon: Icons.info_outline_rounded,
                           iconBgColor: const Color(0xFFFFF3E8),
                           iconColor: const Color(0xFFF97316),
-                          title: 'About AIGENDA',
+                          title: AppStrings.stAboutAigenda,
                           onTap: () => context.push(RouteNames.about),
                         ),
                       ],
@@ -283,13 +249,13 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       child: Column(
                         children: [
                           Text(
-                            'Version 2.4.1-Platinum',
+                            AppStrings.stVersionLabel,
                             style: GoogleFonts.outfit(
                                 fontSize: 12, color: AppColors.wsSubtext),
                           ),
                           const SizedBox(height: 2),
                           Text(
-                            '© 2026 AIGENDA ByteVerse.',
+                            AppStrings.stCopyright,
                             style: GoogleFonts.outfit(
                                 fontSize: 12, color: AppColors.wsSubtext),
                           ),
@@ -364,7 +330,7 @@ class _LanguageBottomSheetState extends State<_LanguageBottomSheet> {
           // ── Header ──
           Row(
             children: [
-              const Text('🌐', style: TextStyle(fontSize: 24)),
+              Text(AppStrings.stGlobeEmoji, style: TextStyle(fontSize: 24)),
               const SizedBox(width: AppValues.paddingSm),
               Text(
                 'Language',
@@ -378,7 +344,7 @@ class _LanguageBottomSheetState extends State<_LanguageBottomSheet> {
           ),
           const SizedBox(height: 6),
           Text(
-            'Choose your preferred application language.',
+            AppStrings.stChoosePreferredLanguage,
             style: GoogleFonts.outfit(fontSize: 14, color: AppColors.wsSubtext),
           ),
           const SizedBox(height: AppValues.paddingXl),
@@ -394,7 +360,7 @@ class _LanguageBottomSheetState extends State<_LanguageBottomSheet> {
 
           const SizedBox(height: AppValues.paddingXl),
           PrimaryButton(
-            text: 'Apply Language',
+            text: AppStrings.stApplyLanguage,
             onPressed: () => Navigator.of(context).pop(_selected),
           ),
           const SizedBox(height: AppValues.paddingSm),

@@ -3,6 +3,7 @@
 import 'package:flutter/material.dart';
 import '../../../../../core/constants/app_colors.dart';
 import '../../../../../core/constants/app_text_styles.dart';
+import '../../../../../core/constants/app_strings.dart';
 import '../../../../../core/constants/app_values.dart';
 
 class ProfileSaveButton extends StatelessWidget {
@@ -50,7 +51,7 @@ class ProfileSaveButton extends StatelessWidget {
                     strokeWidth: 2.5,
                   ),
                 )
-              : Text('Save Changes', style: AppTextStyles.profileSaveButton),
+              : Text(AppStrings.prSaveChanges, style: AppTextStyles.profileSaveButton),
         ),
       ),
     );

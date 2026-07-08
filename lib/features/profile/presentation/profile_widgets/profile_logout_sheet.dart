@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../../core/constants/app_colors.dart';
 import '../../../../../core/constants/app_text_styles.dart';
+import '../../../../../core/constants/app_strings.dart';
 import 'profile_avatar.dart';
 
 class ProfileLogoutSheet extends StatelessWidget {
@@ -37,10 +38,10 @@ class ProfileLogoutSheet extends StatelessWidget {
           const SizedBox(height: 28),
           _WaveIcon(),
           const SizedBox(height: 20),
-          Text('Leaving already?', style: AppTextStyles.profileLogoutTitle),
+          Text(AppStrings.prLeavingAlready, style: AppTextStyles.profileLogoutTitle),
           const SizedBox(height: 12),
           Text(
-            "You're about to sign out of your AIGENDA account. Your workspaces, notes and tasks will remain securely synced. You can sign in again anytime.",
+                      AppStrings.prSignOutWarning,
             textAlign: TextAlign.center,
             style: AppTextStyles.profileLogoutBody,
           ),
@@ -80,7 +81,7 @@ class _WaveIcon extends StatelessWidget {
         color: AppColors.primary.withOpacity(0.12),
         shape: BoxShape.circle,
       ),
-      child: const Center(child: Text('👋', style: TextStyle(fontSize: 28))),
+      child: Center(child: Text(AppStrings.prWaveEmoji, style: TextStyle(fontSize: 28))),
     );
   }
 }
@@ -148,7 +149,7 @@ class _SignOutButton extends StatelessWidget {
           children: [
             const Icon(Icons.logout_rounded, color: Colors.white, size: 20),
             const SizedBox(width: 8),
-            Text('Sign Out', style: AppTextStyles.profileSignOutButton),
+            Text(AppStrings.prSignOut, style: AppTextStyles.profileSignOutButton),
           ],
         ),
       ),
@@ -173,7 +174,7 @@ class _StayLoggedInButton extends StatelessWidget {
           borderRadius: BorderRadius.circular(100),
           border: Border.all(color: AppColors.primary, width: 1.5),
         ),
-        child: Center(child: Text('Stay Logged In', style: AppTextStyles.profileStayButton)),
+        child: Center(child: Text(AppStrings.prStayLoggedIn, style: AppTextStyles.profileStayButton)),
       ),
     );
   }
