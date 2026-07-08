@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../../../../core/constants/app_colors.dart';
+import '../../../../../core/constants/app_strings.dart';
 import '../../../../roles/models/workspce_role.dart';
 import '../../../../roles/utils/role_permissions_mapper.dart';
 
@@ -15,10 +16,10 @@ class WsMemberEntry {
 
   String get roleLabel {
     switch (role) {
-      case WorkspaceRole.viewer: return 'Viewer';
-      case WorkspaceRole.editor: return 'Editor';
-      case WorkspaceRole.admin: return 'Admin';
-      case WorkspaceRole.custom: return 'Custom';
+      case WorkspaceRole.viewer: return AppStrings.wsViewer;
+      case WorkspaceRole.editor: return AppStrings.wsEditor;
+      case WorkspaceRole.admin: return AppStrings.wsAdmin;
+      case WorkspaceRole.custom: return AppStrings.wsCustom;
     }
   }
 

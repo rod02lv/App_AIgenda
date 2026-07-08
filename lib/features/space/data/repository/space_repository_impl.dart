@@ -3,6 +3,7 @@ import '../../../../core/models/paginated_response.dart';
 import '../../../roles/utils/role_permissions_mapper.dart';
 import '../../domain/space_repository.dart';
 import '../data_source/space_remote_data_source.dart';
+import '../models/space_analytics_model.dart';
 import '../models/space_model.dart';
 
 class SpaceRepositoryImpl implements SpaceRepository {
@@ -12,7 +13,7 @@ class SpaceRepositoryImpl implements SpaceRepository {
 
   @override
   Future<PaginatedResponse<SpaceModel>> getSpaces(int workspaceId,{
-  FilterRequest filter = const FilterRequest(),
+    FilterRequest filter = const FilterRequest(),
   }) =>
       remote.getSpaces(workspaceId, filter: filter);
 
@@ -77,4 +78,24 @@ class SpaceRepositoryImpl implements SpaceRepository {
   @override
   Future<void> restoreSpace(int workspaceId, String spaceId) =>
       remote.restoreSpace(workspaceId, spaceId);
+
+  // ── ANALYTICS (NEW) ─────────────────────────────────────────
+  @override
+  Future<SpaceAnalyticsModel> getAnalytics(
+      int workspaceId,
+      String spaceId, {
+        int days = 30,
+        String? search,
+      }) =>
+      remote.getAnalytics(workspaceId, spaceId, days: days, search: search);
+
+  @override
+  Future<SpaceAnalyticsExportResult> exportAnalytics(
+      int workspaceId,
+      String spaceId, {
+        int days = 30,
+        String? search,
+      }) =>
+      remote.exportAnalytics(workspaceId, spaceId,
+          days: days, search: search);
 }

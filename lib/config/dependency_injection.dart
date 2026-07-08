@@ -1,3 +1,10 @@
+// lib/config/dependency_injection.dart
+// FIXED: note -> note casing on the 4 imports below (was "features/note/",
+// the actual folder on disk is lowercase "features/note/" per
+// note_repository.dart and the Notes flow package). Capital-N imports work
+// on case-insensitive filesystems (Windows/default macOS) but fail on
+// case-sensitive ones (Linux, most CI). Keep this lowercase everywhere.
+
 import 'package:ajenda_app/features/app-connections/data/data_source/app_connections_remote_data_source.dart';
 import 'package:ajenda_app/features/app-connections/data/repository/app_connections_repository_impl.dart';
 import 'package:ajenda_app/features/app-connections/domain/repositories/app_connections_repository.dart';
@@ -13,11 +20,15 @@ import '../core/network/dio_client.dart';
 import '../core/storage/secure_storage_service.dart';
 
 // Auth
-import '../features/Note/data/data_source/note_remote_data_source.dart';
-import '../features/Note/data/repository/note_repository_impl.dart';
-import '../features/Note/domain/note_repository.dart';
+import '../features/analytics/data/data_source/global_analytics_remote_data_source.dart';
+import '../features/analytics/data/repository/global_analytics_repository_impl.dart';
+import '../features/analytics/domain/global_analytics_repository.dart';
+import '../features/analytics/logic/global_analytics_cubit/global_analytics_cubit.dart';
+import '../features/note/data/data_source/note_remote_data_source.dart';
+import '../features/note/data/repository/note_repository_impl.dart';
+import '../features/note/domain/note_repository.dart';
 
-import '../features/Note/logic/note_cubit/note_cubit.dart';
+import '../features/note/logic/note_cubit/note_cubit.dart';
 
 import '../features/auth/data/repositories/auth_repository_impl.dart';
 import '../features/auth/domain/repositories/auth_repository.dart';
@@ -38,6 +49,7 @@ import '../features/task/logic/task_cubit/task_cubit.dart';
 import '../features/workspace/data/data_source/workspace_remote_data_source.dart';
 import '../features/workspace/data/repository/workspace_repository_impl.dart';
 import '../features/workspace/domain/workspace_repository.dart';
+
 
 // Space
 import '../features/space/data/data_source/space_remote_data_source.dart';
@@ -175,6 +187,8 @@ Future<void> setupDependencyInjection() async {
   getIt.registerFactory<NoteCubit>(
         () => NoteCubit(getIt<NoteRepository>()),
   );
+
+
   getIt.registerLazySingleton<AppConnectionsRemoteDataSource>(
         () => AppConnectionsRemoteDataSource(getIt<ApiService>()),
   );
@@ -187,6 +201,17 @@ Future<void> setupDependencyInjection() async {
         () => AppConnectionsCubit(getIt<AppConnectionsRepository>()),
   );
 
+
+// ── Global Analytics ─────────────────────────────────────────
+  getIt.registerLazySingleton<GlobalAnalyticsRemoteDataSource>(
+        () => GlobalAnalyticsRemoteDataSource(getIt<ApiService>()),
+  );
+  getIt.registerLazySingleton<GlobalAnalyticsRepository>(
+        () => GlobalAnalyticsRepositoryImpl(getIt<GlobalAnalyticsRemoteDataSource>()),
+  );
+  getIt.registerFactory<GlobalAnalyticsCubit>(
+        () => GlobalAnalyticsCubit(getIt<GlobalAnalyticsRepository>()),
+  );
 
 
   // ══════════════════════════════════════════════════

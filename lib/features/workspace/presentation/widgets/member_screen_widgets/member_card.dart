@@ -7,6 +7,7 @@ import 'package:google_fonts/google_fonts.dart';
 import '../../../../../config/routes/route_names.dart';
 import '../../../../../core/constants/app_colors.dart';
 import '../../../../../core/constants/app_values.dart';
+import '../../../../../core/constants/app_strings.dart';
 import '../../../data/models/member_model.dart';
 import 'permission_badge.dart';
 
@@ -201,7 +202,7 @@ class _OwnerBadge extends StatelessWidget {
           const Icon(Icons.star_rounded, color: Colors.white, size: 10),
           const SizedBox(width: 3),
           Text(
-            'Owner',
+            AppStrings.wsOwnerBadge,
             style: GoogleFonts.poppins(
               fontSize: 9.5,
               fontWeight: FontWeight.w700,

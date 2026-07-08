@@ -63,10 +63,13 @@ class ApiKeys {
   // Dashboard - Weekly Focus Time
   static const String weeklyFocusTime = 'weeklyFocusTime';
   static const String days = 'days';
+  static const overdueTasks = "overdueTasks";
+  static const focusSessionsThisWeek = "focusSessionsThisWeek";
+  static const focusCompletionRate = "focusCompletionRate";
 
   // Dashboard - Lists
   static const String recentActivities = 'recentActivities';
-  static const String priorityTasks = 'priorityTasks';
+  static const String priorityTasks = 'priority';
   static const String spaces = 'spaces';
 
   // member
@@ -95,7 +98,7 @@ class ApiKeys {
   static const String subTasks = 'subTasks';
 
   // api_keys.dart
-  // ── Note Response keys (camelCase — للـ fromJson) ──────────
+  // ── note Response keys (camelCase — للـ fromJson) ──────────
   static const String isPinned        = 'isPinned';    // ✅ response
   static const String type            = 'type';        // ✅ response
   static const String text            = 'text';        // ✅ response
@@ -118,7 +121,7 @@ class ApiKeys {
   // response schema. لما تتأكدي من شكل الـ response الحقيقي حدّثي المفتاح ده.
   static const String noteAssetsResponse = 'assets'; // ⚠️ تخمين مبدئي
 
-  // ── Note Form Request keys (PascalCase — للـ createNote/updateNote) ──
+  // ── note Form Request keys (PascalCase — للـ createNote/updateNote) ──
   static const String noteTitle           = 'Title';
   static const String noteType            = 'Type';
   static const String noteIsPinned        = 'IsPinned';
@@ -131,7 +134,7 @@ class ApiKeys {
   static const String noteDrawJson        = 'HandDraw.DrawingJson';
   static const String noteDrawText        = 'HandDraw.ExtractedText';
 
-  // ── Note Assets — multipart file upload ──────────────────────
+  // ── note Assets — multipart file upload ──────────────────────
   // مبنية على AssetPayload في الـ swagger:
   //   Assets[i].AssetType (int, 0 أو 1 — enum غير مسمّى في الـ swagger)
   //   Assets[i].File (binary)
@@ -314,7 +317,7 @@ class ApiKeys {
 
 // // api_keys.dart
 
-// // ── Note Response keys (camelCase — للـ fromJson) ──────────
+// // ── note Response keys (camelCase — للـ fromJson) ──────────
 //   static const String isPinned        = 'isPinned';    // ✅ response
 //   static const String type            = 'type';        // ✅ response
 //   static const String text            = 'text';        // ✅ response
@@ -332,7 +335,7 @@ class ApiKeys {
 //   static const String createdAt       = 'createdAt';   // ✅ response
 //   static const String updatedAt       = 'updatedAt';   // ✅ response
 
-// // ── Note Form Request keys (PascalCase — للـ createNote/updateNote) ──
+// // ── note Form Request keys (PascalCase — للـ createNote/updateNote) ──
 //   static const String noteTitle           = 'Title';
 //   static const String noteType            = 'Type';
 //   static const String noteIsPinned        = 'IsPinned';

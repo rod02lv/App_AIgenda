@@ -10,6 +10,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../../../../core/constants/app_colors.dart';
+import '../../../../core/constants/app_strings.dart';
 import '../../../../core/constants/app_values.dart';
 
 class HomeAiInsightCard extends StatelessWidget {
@@ -73,7 +74,7 @@ class HomeAiInsightCard extends StatelessWidget {
                                   color: AppColors.primary, size: 12),
                               const SizedBox(width: 4),
                               Text(
-                                'AI INSIGHT',
+                                AppStrings.hAiInsightBadge,
                                 style: GoogleFonts.poppins(
                                   fontSize: 10,
                                   fontWeight: FontWeight.w700,
@@ -86,7 +87,7 @@ class HomeAiInsightCard extends StatelessWidget {
                         ),
                         const SizedBox(height: 10),
                         Text(
-                          'Focus on Project\nOrion today.',
+                          AppStrings.hFocusMessage,
                           style: GoogleFonts.poppins(
                             fontSize: 18,
                             fontWeight: FontWeight.w700,
@@ -109,13 +110,13 @@ class HomeAiInsightCard extends StatelessWidget {
               Row(
                 children: [
                   _InsightStat(
-                    label: 'DUE TODAY',
+                    label: AppStrings.hDueToday,
                     value: '$dueToday Tasks',
                     valueColor: AppColors.textDark,
                   ),
                   const SizedBox(width: 10),
                   _InsightStat(
-                    label: 'HIGH PRIORITY',
+                    label: AppStrings.hHighPriority,
                     value: '$highPriority Task',
                     valueColor: AppColors.error,
                   ),
@@ -183,7 +184,7 @@ class _FocusRing extends StatelessWidget {
                 ),
               ),
               Text(
-                'focus',
+                AppStrings.hFocusLabel,
                 style: GoogleFonts.poppins(
                   fontSize: 8,
                   color: AppColors.textMuted,

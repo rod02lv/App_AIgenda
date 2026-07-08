@@ -9,6 +9,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../../../../config/dependency_injection.dart';
 import '../../../../config/routes/route_names.dart';
 import '../../../../core/constants/app_colors.dart';
+import '../../../../core/constants/app_strings.dart';
 import '../../../../core/constants/app_values.dart';
 import '../../../../core/utils/permission_checker.dart';
 import '../../../../core/widgets/app_bottom_nav.dart';
@@ -151,6 +152,10 @@ class _DashboardBodyState extends State<_DashboardBody> {
             'isCurrentUserOwner': widget.isCurrentUserOwner,
           },
         ),
+        onAnalytics: () => context.push(
+          RouteNames.workspaceAnalytics,
+          extra: {'workspaceId': widget.workspaceId, 'avatarUrl': null},
+        ),
         onDelete: () {
           // TODO: delete workspace
         },
@@ -231,7 +236,7 @@ class _DashboardBodyState extends State<_DashboardBody> {
                         child: Row(
                           children: [
                             Text(
-                              'Spaces',
+                              AppStrings.wsSpaces,
                               style: GoogleFonts.outfit(
                                 fontSize: 20,
                                 fontWeight: FontWeight.w800,
@@ -271,7 +276,7 @@ class _DashboardBodyState extends State<_DashboardBody> {
                                     ),
                                     const SizedBox(width: 5),
                                     Text(
-                                      'New Space',
+                                      AppStrings.wsNewSpace,
                                       style: GoogleFonts.outfit(
                                         fontSize: 13,
                                         fontWeight: FontWeight.w600,

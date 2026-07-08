@@ -14,6 +14,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../../../../../core/constants/app_colors.dart';
+import '../../../../../core/constants/app_strings.dart';
 import '../../../../../core/constants/app_values.dart';
 import '../../../../../features/task/data/models/task_model.dart';
 import '../../../../../features/task/enums/task_status.dart';
@@ -151,7 +152,7 @@ class _TasksListViewState extends State<TasksListView> {
                     color: widget.accentColor,
                     borderRadius: BorderRadius.circular(7),
                   ),
-                  child: Text('List',
+                  child: Text(AppStrings.tkList,
                       style: GoogleFonts.poppins(
                           fontSize: 10,
                           fontWeight: FontWeight.w700,
@@ -163,7 +164,7 @@ class _TasksListViewState extends State<TasksListView> {
                   child: Padding(
                     padding: const EdgeInsets.symmetric(
                         horizontal: 10, vertical: 5),
-                    child: Text('Board',
+                    child: Text(AppStrings.tkBoard,
                         style: GoogleFonts.poppins(
                             fontSize: 10,
                             fontWeight: FontWeight.w600,
@@ -200,7 +201,7 @@ class _TasksListViewState extends State<TasksListView> {
             const Icon(Icons.add_rounded,
                 color: AppColors.white, size: 15),
             const SizedBox(width: 6),
-            Text('Create New Task',
+            Text(AppStrings.tkCreateNewTask,
                 style: GoogleFonts.poppins(
                     fontSize: 12,
                     fontWeight: FontWeight.w700,
@@ -345,7 +346,7 @@ class _TasksListViewState extends State<TasksListView> {
             Icon(Icons.add_rounded,
                 size: 12, color: AppColors.textMuted),
             const SizedBox(width: 4),
-            Text('Add task',
+            Text(AppStrings.tkAddTask,
                 style: GoogleFonts.poppins(
                     fontSize: 9.5,
                     color: AppColors.textMuted)),

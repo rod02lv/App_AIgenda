@@ -1,9 +1,10 @@
-// lib/features/Note/presentation/widgets/edit_note_sheet.dart
+// lib/features/note/presentation/widgets/edit_note_sheet.dart
 
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../../../../core/constants/app_colors.dart';
+import '../../../../core/constants/app_strings.dart';
 import '../../data/models/note_model.dart';
 
 class EditNoteSheet extends StatefulWidget {
@@ -104,7 +105,7 @@ class _EditNoteSheetState extends State<EditNoteSheet> {
                 ),
                 const SizedBox(width: 11),
                 Text(
-                  'Edit Note',
+                  'Edit note',
                   style: GoogleFonts.poppins(
                     fontSize: 16,
                     fontWeight: FontWeight.w700,
@@ -168,14 +169,14 @@ class _EditNoteSheetState extends State<EditNoteSheet> {
             const SizedBox(height: 16),
 
             // Title
-            _SLabel('Note Title *'),
+            _SLabel('note Title *'),
             const SizedBox(height: 6),
             TextField(
               controller: _titleCtrl,
               style: GoogleFonts.poppins(
                   fontSize: 13, color: const Color(0xFF1A1035)),
               decoration: _fieldDecoration(
-                  hint: 'Note title...', accent: _accent),
+                  hint: 'note title...', accent: _accent),
             ),
             const SizedBox(height: 14),
 
@@ -211,7 +212,7 @@ class _EditNoteSheetState extends State<EditNoteSheet> {
                       ),
                       child: Center(
                         child: Text(
-                          'Cancel',
+                          AppStrings.ntCancel,
                           style: GoogleFonts.poppins(
                             fontSize: 14,
                             fontWeight: FontWeight.w600,

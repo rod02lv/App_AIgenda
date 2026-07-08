@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../../../../core/constants/app_colors.dart';
+import '../../../../core/constants/app_strings.dart';
 import '../../../../core/constants/app_values.dart';
 
 class HomeNotePreview {
@@ -47,7 +48,7 @@ class HomeRecentNotesSection extends StatelessWidget {
           child: Row(
             children: [
               Text(
-                'Recent Notes',
+                AppStrings.hRecentNotesSection,
                 style: GoogleFonts.poppins(
                   fontSize: 15,
                   fontWeight: FontWeight.w700,
@@ -59,7 +60,7 @@ class HomeRecentNotesSection extends StatelessWidget {
                 GestureDetector(
                   onTap: onViewAll,
                   child: Text(
-                    'View all notes',
+                    AppStrings.hViewAllNotes,
                     style: GoogleFonts.poppins(
                       fontSize: 12,
                       fontWeight: FontWeight.w600,

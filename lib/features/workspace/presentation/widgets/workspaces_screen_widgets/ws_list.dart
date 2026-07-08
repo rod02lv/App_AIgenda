@@ -8,8 +8,9 @@ import 'package:google_fonts/google_fonts.dart';
 import '../../../../../config/routes/route_names.dart';
 import '../../../../../core/constants/app_colors.dart';
 import '../../../../../core/constants/app_values.dart';
+import '../../../../../core/constants/app_strings.dart';
 import '../../../../../core/storage/secure_storage_service.dart';
-import '../../../../../core/theme/app_icons.dart' show AppIcons;
+import '../../../../workspace/utils/workspace_icon_mapper.dart';
 import '../../../../workspace/data/models/workspace_model.dart';
 import 'sheets/ws_actions_sheet.dart';
 import 'sheets/ws_edit_sheet.dart';
@@ -115,7 +116,7 @@ class _WsListItemState extends State<WsListItem>
 
   @override
   Widget build(BuildContext context) {
-    final emoji = AppIcons.displayFromCode(widget.workspace.iconCode);
+    final emoji = WorkspaceIconMapper.fromCode(widget.workspace.iconCode)?.display ?? '💼';
 
     return AnimatedBuilder(
       animation: _scale,
@@ -188,7 +189,7 @@ class _WsListItemState extends State<WsListItem>
                             overflow: TextOverflow.ellipsis,
                           ),
                           Text(
-                            'Last edited 2m ago',
+                            AppStrings.wsLastEditedRecently,
                             style: GoogleFonts.outfit(
                               fontSize: 12,
                               color: AppColors.black.withOpacity(0.5),
@@ -228,7 +229,7 @@ class _WsListItemState extends State<WsListItem>
                 padding: const EdgeInsets.symmetric(horizontal: 16),
                 child: Row(
                   children: [
-                    Text('Progress',
+                    Text(AppStrings.wsProgress,
                         style: GoogleFonts.outfit(
                             fontSize: 12,
                             fontWeight: FontWeight.w700,
@@ -336,9 +337,9 @@ class _WsListItemState extends State<WsListItem>
       context: context,
       barrierDismissible: false,
       builder: (d) => WsConfirmDialog(
-        title: 'Delete Workspace?',
-        body: '"$name" and all its data will be permanently removed.',
-        confirmLabel: 'Delete',
+        title: AppStrings.wsDeleteWorkspaceDialog,
+        body: '"$name" ${AppStrings.wsDeleteWorkspaceConfirm}',
+        confirmLabel: AppStrings.wsDeleteButton,
         confirmColor: AppColors.error,
         onConfirm: () async {
           Navigator.of(d).pop();
@@ -347,7 +348,7 @@ class _WsListItemState extends State<WsListItem>
           sm
             ..clearSnackBars()
             ..showSnackBar(_snack(
-              ok ? '"$name" deleted.' : 'Failed to delete.',
+              ok ? '"$name" ${AppStrings.wsWorkspaceDeleted}' : AppStrings.wsDeleteFailed,
               ok ? AppColors.success : AppColors.error,
             ));
         },
@@ -366,9 +367,9 @@ class _WsListItemState extends State<WsListItem>
       context: context,
       barrierDismissible: false,
       builder: (d) => WsConfirmDialog(
-        title: 'Leave Workspace?',
-        body: 'You will lose access to "$name".',
-        confirmLabel: 'Leave',
+        title: AppStrings.wsLeaveWorkspaceDialog,
+        body: '${AppStrings.wsLeaveWorkspaceConfirm} "$name".',
+        confirmLabel: AppStrings.wsLeaveButton,
         confirmColor: AppColors.warning,
         onConfirm: () async {
           Navigator.of(d).pop();
@@ -377,7 +378,7 @@ class _WsListItemState extends State<WsListItem>
           sm
             ..clearSnackBars()
             ..showSnackBar(_snack(
-              ok ? 'Left "$name".' : 'Failed to leave.',
+              ok ? '${AppStrings.wsWorkspaceLeft} "$name".' : AppStrings.wsLeaveFailed,
               ok ? AppColors.success : AppColors.error,
             ));
         },

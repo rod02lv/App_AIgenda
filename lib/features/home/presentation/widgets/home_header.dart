@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../../../../core/constants/app_colors.dart';
+import '../../../../core/constants/app_strings.dart';
 import '../../../../core/constants/app_values.dart';
 
 class HomeHeader extends StatelessWidget {
@@ -30,7 +31,7 @@ class HomeHeader extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Hi $firstName! 👋',
+                  '${AppStrings.hGreeting} $firstName! 👋',
                   style: GoogleFonts.poppins(
                     fontSize: 22,
                     fontWeight: FontWeight.w700,
@@ -40,7 +41,7 @@ class HomeHeader extends StatelessWidget {
                 ),
                 const SizedBox(height: 2),
                 Text(
-                  'Welcome back to your dashboard',
+                  AppStrings.hWelcomeBackSubtitle,
                   style: GoogleFonts.poppins(
                     fontSize: 12,
                     color: AppColors.textMuted,

@@ -4,6 +4,7 @@ import 'package:google_fonts/google_fonts.dart';
 
 import '../../../../../../core/constants/app_colors.dart';
 import '../../../../../../core/constants/app_values.dart';
+import '../../../../../../core/constants/app_strings.dart';
 import '../../../../../roles/models/workspce_role.dart';
 import '../shared/ws_handle.dart';
 
@@ -11,13 +12,13 @@ class WsRolePickerSheet extends StatelessWidget {
   final Color accent;
   const WsRolePickerSheet({super.key, required this.accent});
 
-  static const _roles = [
-    (WorkspaceRole.viewer, 'Viewer', Icons.visibility_outlined,
-        'Read only — can view content', AppColors.primary),
-    (WorkspaceRole.editor, 'Editor', Icons.edit_outlined,
-        'Can create & edit content', AppColors.gradientBlue),
-    (WorkspaceRole.admin, 'Admin', Icons.admin_panel_settings_outlined,
-        'Full access, including delete', AppColors.success),
+  static final _roles = [
+    (WorkspaceRole.viewer, AppStrings.wsViewer, Icons.visibility_outlined,
+        AppStrings.wsViewerSubtitle, AppColors.primary),
+    (WorkspaceRole.editor, AppStrings.wsEditor, Icons.edit_outlined,
+        AppStrings.wsEditorSubtitle, AppColors.gradientBlue),
+    (WorkspaceRole.admin, AppStrings.wsAdmin, Icons.admin_panel_settings_outlined,
+        AppStrings.wsAdminSubtitle, AppColors.success),
   ];
 
   @override

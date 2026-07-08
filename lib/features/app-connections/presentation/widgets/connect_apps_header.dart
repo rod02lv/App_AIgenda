@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../../../core/constants/app_colors.dart';
 import '../../../../core/constants/app_text_styles.dart';
+import '../../../../core/constants/app_strings.dart';
 
 class ConnectAppsHeader extends StatelessWidget {
   const ConnectAppsHeader({super.key});
@@ -12,10 +13,10 @@ class ConnectAppsHeader extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Connect Apps', style: AppTextStyles.headlineMedium),
+          Text(AppStrings.acConnectAppsTitle, style: AppTextStyles.headlineMedium),
           const SizedBox(height: 6),
           Text(
-            'Integrate your favorite tools to streamline your workflow and boost productivity.',
+            AppStrings.acConnectAppsDescription,
             style: AppTextStyles.bodySmall.copyWith(
               color: AppColors.textSecondary,
             ),

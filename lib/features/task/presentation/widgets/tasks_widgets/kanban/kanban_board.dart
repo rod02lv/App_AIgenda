@@ -11,6 +11,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../../../../../../core/constants/app_colors.dart';
+import '../../../../../../../core/constants/app_strings.dart';
 import '../../../../../../../core/constants/app_values.dart';
 import '../create_task_sheet.dart';
 import '../../../../data/models/task_model.dart';
@@ -69,7 +70,7 @@ class KanbanBoard extends StatelessWidget {
               Icon(Icons.swap_horiz_rounded, size: 12, color: AppColors.textMuted.withOpacity(0.6)),
               const SizedBox(width: 4),
               Text(
-                'Swipe columns left/right to navigate',
+                AppStrings.tkSwipeColumnsHint,
                 style: GoogleFonts.poppins(
                   fontSize: 9,
                   color: AppColors.textMuted.withOpacity(0.6),
@@ -91,7 +92,7 @@ class KanbanBoard extends StatelessWidget {
                 SizedBox(
                   width: 210,
                   child: KanbanColumn(
-                    title: 'To Do',
+                    title: AppStrings.tkToDo,
                     icon: Icons.radio_button_unchecked_rounded,
                     color: AppColors.error,
                     tasks: todo,
@@ -107,7 +108,7 @@ class KanbanBoard extends StatelessWidget {
                 SizedBox(
                   width: 210,
                   child: KanbanColumn(
-                    title: 'In Progress',
+                    title: AppStrings.tkInProgress,
                     icon: Icons.timelapse_rounded,
                     color: AppColors.warning,
                     tasks: inProgress,
@@ -123,7 +124,7 @@ class KanbanBoard extends StatelessWidget {
                 SizedBox(
                   width: 210,
                   child: KanbanColumn(
-                    title: 'Done',
+                    title: AppStrings.tkCompleted,
                     icon: Icons.check_circle_outline_rounded,
                     color: AppColors.success,
                     tasks: done,

@@ -167,6 +167,8 @@ class _HomeScreenState extends State<HomeScreen> {
         currentIndex: _navIndex,
         onTap: (i) => setState(() => _navIndex = i),
         onHomeTap: () {},
+        onAnalyticsTap: () => context.go(RouteNames.analytics),   // ← دي
+
         // context.go عشان تمسح الـ stack وترجع لـ Home نظيف
         onWorkspacesTap: () => context.go(RouteNames.workspaces),
         onProfileTap: () => context.go(RouteNames.profile),

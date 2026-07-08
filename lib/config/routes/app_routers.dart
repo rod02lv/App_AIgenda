@@ -14,6 +14,7 @@ import 'package:ajenda_app/features/settings/presentation/screens/verify_email_s
 import 'package:go_router/go_router.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../features/analytics/presentation/screens/global_analytics_screen.dart';
 import '../../features/app_startup/onboarding/presentation/screens/onboarding_screen.dart';
 import '../../features/app_startup/splash/presentation/screens/splash_screen.dart';
 import '../../features/auth/logic/auth_cubit/auth_cubit.dart';
@@ -31,6 +32,7 @@ import '../../features/workspace/presentation/screens/member_screen.dart';
 import '../../features/workspace/presentation/screens/permission_screen.dart';
 import '../../features/space/presentation/screens/space_detail_screen.dart';
 import '../../features/workspace/presentation/screens/workspace_dashboard_screen.dart';
+import '../../features/workspace/presentation/screens/workspace_analytics_screen.dart';
 import '../../features/workspace/presentation/screens/workspaces_screen.dart';
 import '../dependency_injection.dart';
 import 'route_names.dart';
@@ -102,6 +104,12 @@ final GoRouter appRouter = GoRouter(
         create: (_) => getIt<WorkspaceCubit>(),
         child: const HomeScreen(),
       ),
+    ),
+
+    // Analytics
+    GoRoute(
+      path: RouteNames.analytics,
+      builder: (_, __) => const GlobalAnalyticsScreen(),
     ),
 
     // ── Profile ───────────────────────────────────────────────
@@ -206,6 +214,19 @@ final workspaceRoutes = [
         workspaceId: extra['workspaceId'] as int,
         workspaceName: extra['workspaceName'] as String,
         isCurrentUserOwner: extra['isCurrentUserOwner'] as bool,
+      );
+    },
+  ),
+  GoRoute(
+    path: RouteNames.workspaceAnalytics,
+    builder: (_, state) {
+      final extra = state.extra as Map<String, dynamic>;
+      return BlocProvider(
+        create: (_) => getIt<WorkspaceCubit>()..getDashboard(extra['workspaceId'] as int),
+        child: WorkspaceAnalyticsScreen(
+          workspaceId: extra['workspaceId'] as int,
+          avatarUrl: extra['avatarUrl'] as String?,
+        ),
       );
     },
   ),

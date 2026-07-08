@@ -17,6 +17,7 @@ import 'package:google_fonts/google_fonts.dart';
 
 import '../constants/app_colors.dart';
 import '../constants/app_values.dart';
+import '../constants/app_strings.dart';
 
 class AppBottomNav extends StatelessWidget {
   final int currentIndex;
@@ -92,7 +93,7 @@ class AppBottomNav extends StatelessWidget {
                   children: [
                     _NavItem(
                       icon: Icons.home_rounded,
-                      label: 'Home',
+                      label: AppStrings.bnHome,
                       isSelected: currentIndex == 0,
                       onTap: () {
                         onTap(0);
@@ -101,7 +102,7 @@ class AppBottomNav extends StatelessWidget {
                     ),
                     _NavItem(
                       icon: Icons.bar_chart_rounded,
-                      label: 'Analytics',
+                      label: AppStrings.bnAnalytics,
                       isSelected: currentIndex == 1,
                       onTap: () {
                         onTap(1);
@@ -112,7 +113,7 @@ class AppBottomNav extends StatelessWidget {
                     const Expanded(child: SizedBox()),
                     _NavItem(
                       icon: Icons.grid_view_rounded,
-                      label: 'Workspaces',
+                      label: AppStrings.bnWorkspaces,
                       isSelected: currentIndex == 3,
                       onTap: () {
                         onTap(3);
@@ -121,7 +122,7 @@ class AppBottomNav extends StatelessWidget {
                     ),
                     _NavItem(
                       icon: Icons.person_outline_rounded,
-                      label: 'Profile',
+                      label: AppStrings.bnProfile,
                       isSelected: currentIndex == 4,
                       onTap: () {
                         onTap(4);

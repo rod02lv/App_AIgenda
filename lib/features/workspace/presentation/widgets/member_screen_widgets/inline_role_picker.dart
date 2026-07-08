@@ -6,6 +6,7 @@ import 'package:google_fonts/google_fonts.dart';
 
 import '../../../../../core/constants/app_colors.dart';
 import '../../../../../core/constants/app_values.dart';
+import '../../../../../core/constants/app_strings.dart';
 
 class InlineRolePicker extends StatelessWidget {
   final WorkspaceRole selected;
@@ -17,17 +18,26 @@ class InlineRolePicker extends StatelessWidget {
     required this.onChanged,
   });
 
+  String _getRoleLabel(WorkspaceRole role) {
+    switch (role) {
+      case WorkspaceRole.viewer: return AppStrings.wsViewer;
+      case WorkspaceRole.editor: return AppStrings.wsEditor;
+      case WorkspaceRole.admin: return AppStrings.wsAdmin;
+      case WorkspaceRole.custom: return AppStrings.wsCustom;
+    }
+  }
+
   static const _roles = [
-    (WorkspaceRole.viewer, 'Viewer', Icons.visibility_outlined, AppColors.roleViewer),
-    (WorkspaceRole.editor, 'Editor', Icons.edit_outlined, AppColors.gradientBlue),
-    (WorkspaceRole.admin, 'Admin', Icons.admin_panel_settings_outlined, AppColors.accentGreen),
+    (WorkspaceRole.viewer, Icons.visibility_outlined, AppColors.roleViewer),
+    (WorkspaceRole.editor, Icons.edit_outlined, AppColors.gradientBlue),
+    (WorkspaceRole.admin, Icons.admin_panel_settings_outlined, AppColors.accentGreen),
   ];
 
   @override
   Widget build(BuildContext context) {
     return Row(
       children: List.generate(_roles.length, (i) {
-        final (role, label, icon, color) = _roles[i];
+        final (role, icon, color) = _roles[i];
         final isLast = i == _roles.length - 1;
         final isSelected = selected == role;
 
@@ -56,7 +66,7 @@ class InlineRolePicker extends StatelessWidget {
                     ),
                     const SizedBox(height: 4),
                     Text(
-                      label,
+                      _getRoleLabel(role),
                       style: GoogleFonts.poppins(
                         fontSize: 11,
                         fontWeight: FontWeight.w600,

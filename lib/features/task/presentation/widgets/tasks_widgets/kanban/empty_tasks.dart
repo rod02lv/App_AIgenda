@@ -3,6 +3,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../../../../../../core/constants/app_colors.dart';
+import '../../../../../../../core/constants/app_strings.dart';
 import '../../../../../../../core/constants/app_values.dart';
 import '../../../../../../../core/constants/app_widget_styles.dart';
 
@@ -31,7 +32,7 @@ class EmptyTasks extends StatelessWidget {
             ),
             const SizedBox(height: 24),
             Text(
-              'No Tasks Yet',
+              AppStrings.tkNoTasksYet,
               style: GoogleFonts.poppins(
                 fontSize: 18,
                 fontWeight: FontWeight.w800,
@@ -40,7 +41,7 @@ class EmptyTasks extends StatelessWidget {
             ),
             const SizedBox(height: 8),
             Text(
-              'Start by creating your first task\nto track your progress.',
+              AppStrings.tkStartByCreating,
               textAlign: TextAlign.center,
               style: GoogleFonts.poppins(
                 fontSize: 13,
@@ -61,7 +62,7 @@ class EmptyTasks extends StatelessWidget {
                       const Icon(Icons.add_rounded, color: Colors.white, size: 20),
                       const SizedBox(width: 8),
                       Text(
-                        'Add First Task',
+                        AppStrings.tkAddFirstTask,
                         style: GoogleFonts.poppins(
                           fontSize: 14,
                           fontWeight: FontWeight.w700,

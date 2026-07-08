@@ -5,10 +5,11 @@ import 'package:google_fonts/google_fonts.dart';
 
 import '../../../../../core/constants/app_colors.dart';
 import '../../../../../core/constants/app_values.dart';
-import '../../../../../core/theme/app_icons.dart';
+import '../../../../../core/constants/app_strings.dart';
 import '../../../../../core/pickers/icon_picker.dart';
 import '../../../../space/data/models/space_model.dart';
 import '../../../../space/presentation/utils/space_color_service.dart';
+import '../../../../space/utils/space_icon_mapper.dart';
 import '../../../../workspace/presentation/widgets/workspace_dash_widgets/color_dot.dart';
 import '../../../../workspace/presentation/widgets/workspace_dash_widgets/sheet_field.dart';
 import '../../../../workspace/presentation/widgets/workspace_dash_widgets/sheet_handle.dart';
@@ -116,7 +117,7 @@ class _EditSpaceSheetState extends State<EditSpaceSheet> {
                       color: AppColors.gradientBlue, size: 18),
                 ),
                 const SizedBox(width: 11),
-                Text('Edit Space',
+                Text(AppStrings.spEditSpaceTitle,
                     style: GoogleFonts.poppins(
                         fontSize: 16,
                         fontWeight: FontWeight.w700,
@@ -132,7 +133,7 @@ class _EditSpaceSheetState extends State<EditSpaceSheet> {
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const SheetLabel('Icon'),
+                    SheetLabel(AppStrings.spIcon),
                     const SizedBox(height: 8),
                     GestureDetector(
                       onTap: _pickIcon,
@@ -140,26 +141,27 @@ class _EditSpaceSheetState extends State<EditSpaceSheet> {
                         width: 70,
                         height: 70,
                         decoration: BoxDecoration(
-                          color: _accent.withOpacity(0.09),
+                          color: _accent.withValues(alpha: 0.09),
                           borderRadius: BorderRadius.circular(
                               AppValues.radiusLg + 2),
                           border: Border.all(
-                              color: _accent.withOpacity(0.3),
+                              color: _accent.withValues(alpha: 0.3),
                               width: 1.5),
                         ),
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Text(AppIcons.displayFromCode(_iconCode),
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Text(
+                                SpaceIconMapper.fromCode(_iconCode)?.display ?? '📁',
                                 style: const TextStyle(fontSize: 30)),
-                            Text('CHANGE',
-                                style: GoogleFonts.poppins(
-                                    fontSize: 7,
-                                    color: _accent,
-                                    fontWeight: FontWeight.w700,
-                                    letterSpacing: 0.4)),
-                          ],
-                        ),
+                              Text(AppStrings.spChange,
+                                  style: GoogleFonts.poppins(
+                                      fontSize: 7,
+                                      color: _accent,
+                                      fontWeight: FontWeight.w700,
+                                      letterSpacing: 0.4)),
+                            ],
+                          ),
                       ),
                     ),
                   ],
@@ -169,7 +171,7 @@ class _EditSpaceSheetState extends State<EditSpaceSheet> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const SheetLabel('Color'),
+                      SheetLabel(AppStrings.spColor),
                       const SizedBox(height: 8),
                       Wrap(
                         spacing: 8,
@@ -189,22 +191,22 @@ class _EditSpaceSheetState extends State<EditSpaceSheet> {
               ],
             ),
             const SizedBox(height: 18),
-            const SheetLabel('Space Name'),
+            SheetLabel(AppStrings.spSpaceName),
             const SizedBox(height: 6),
             SheetField(
                 ctrl: _nameCtrl,
-                hint: 'Space name',
+                hint: AppStrings.spSpaceNameHint,
                 accent: _accent),
             const SizedBox(height: 14),
-            const SheetLabel('Description'),
+            SheetLabel(AppStrings.spDescription),
             const SizedBox(height: 6),
             SheetField(
                 ctrl: _descCtrl,
-                hint: 'Short description...',
+                hint: AppStrings.spDescriptionHint,
                 accent: _accent,
                 maxLines: 2),
             const SizedBox(height: 18),
-            const SheetLabel('Visibility'),
+            SheetLabel(AppStrings.spVisibility),
             const SizedBox(height: 10),
             SpaceVisibilityPicker(
               selected: _visibility,
@@ -227,7 +229,7 @@ class _EditSpaceSheetState extends State<EditSpaceSheet> {
                             color: _accent.withOpacity(0.2)),
                       ),
                       child: Center(
-                        child: Text('Cancel',
+                        child: Text(AppStrings.spCancel,
                             style: GoogleFonts.poppins(
                                 fontSize: 14,
                                 fontWeight: FontWeight.w600,
@@ -255,7 +257,7 @@ class _EditSpaceSheetState extends State<EditSpaceSheet> {
                         ],
                       ),
                       child: Center(
-                        child: Text('Save Changes',
+                        child: Text(AppStrings.spSaveChanges,
                             style: GoogleFonts.poppins(
                                 fontSize: 14,
                                 fontWeight: FontWeight.w700,
@@ -278,10 +280,10 @@ class _EditSpaceSheetState extends State<EditSpaceSheet> {
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
       builder: (_) => IconPicker(
-        icons: AppIcons.space,
+        icons: SpaceIconMapper.icons,
         selectedCode: _iconCode,
         accentColor: _accent,
-        title: 'Choose Space Icon',
+        title: AppStrings.spChooseSpaceIcon,
         onSelected: (icon) => setState(() => _iconCode = icon.code),
       ),
     );

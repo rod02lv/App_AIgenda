@@ -39,7 +39,7 @@ class DashHeader extends StatelessWidget {
               width: 40,
               height: 40,
               decoration: BoxDecoration(
-                color: AppColors.primary.withOpacity(0.2),
+                color: AppColors.primary.withValues(alpha: 0.2),
                 shape: BoxShape.circle,
               ),
               child: const Icon(
@@ -66,16 +66,16 @@ class DashHeader extends StatelessWidget {
             ),
           ),
 
-          // ── More (3 dots) — نفس ستايل الدائرة ────
-          GestureDetector(
-            onTap: onMoreTap,
-            child: Container(
-              width: 40,
-              height: 40,
-              decoration: BoxDecoration(
-                color: AppColors.primary.withOpacity(0.2),
-                shape: BoxShape.circle,
-              ),
+           // ── More (3 dots) — نفس ستايل الدائرة ────
+           GestureDetector(
+             onTap: onMoreTap,
+             child: Container(
+               width: 40,
+               height: 40,
+               decoration: BoxDecoration(
+                 color: AppColors.primary.withValues(alpha: 0.2),
+                 shape: BoxShape.circle,
+               ),
               child: const Icon(
                 Icons.more_vert_rounded,
                 color: AppColors.primary,

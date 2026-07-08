@@ -18,6 +18,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../../../../../core/constants/app_colors.dart';
+import '../../../../../../core/constants/app_strings.dart';
 
     import '../../../data/models/task_model.dart';
 import '../../../enums/task_priority.dart';
@@ -119,7 +120,7 @@ class _SwipeableTaskRowState extends State<SwipeableTaskRow>
       case TaskPriority.high:     return AppColors.error;
       case TaskPriority.medium:   return AppColors.warning;
       case TaskPriority.low:      return AppColors.success;
-      case TaskPriority.none:     return AppColors.textMuted;
+      //case TaskPriority.none:     return AppColors.textMuted;
     }
   }
 
@@ -127,11 +128,11 @@ class _SwipeableTaskRowState extends State<SwipeableTaskRow>
 
   String _priorityLabel(TaskPriority p) {
     switch (p) {
-      case TaskPriority.critical: return 'Critical';
-      case TaskPriority.high:     return 'High';
-      case TaskPriority.medium:   return 'Medium';
-      case TaskPriority.low:      return 'Low';
-      case TaskPriority.none:     return '';
+      case TaskPriority.critical: return AppStrings.tkCritical;
+      case TaskPriority.high:     return AppStrings.tkHigh;
+      case TaskPriority.medium:   return AppStrings.tkMedium;
+      case TaskPriority.low:      return AppStrings.tkLow;
+      //case TaskPriority.none:     return '';
     }
   }
 
@@ -166,7 +167,7 @@ class _SwipeableTaskRowState extends State<SwipeableTaskRow>
                 top: 0, bottom: 0, left: 0,
                 width: _kActionWidth,
                 child: _ActionButton(
-                  label: '✓ Done',
+                  label: AppStrings.tkDone,
                   color: AppColors.success,
                   bg: AppColors.success.withOpacity(0.12),
                   onTap: () {
@@ -184,7 +185,7 @@ class _SwipeableTaskRowState extends State<SwipeableTaskRow>
                   children: [
                     Expanded(
                       child: _ActionButton(
-                        label: '✏ Edit',
+                        label: AppStrings.tkEdit,
                         color: widget.accentColor,
                         bg: widget.accentColor.withOpacity(0.12),
                         onTap: () {
@@ -195,7 +196,7 @@ class _SwipeableTaskRowState extends State<SwipeableTaskRow>
                     ),
                     Expanded(
                       child: _ActionButton(
-                        label: '🗑 Del',
+                        label: AppStrings.tkDel,
                         color: AppColors.error,
                         bg: AppColors.error.withOpacity(0.10),
                         onTap: () {
@@ -354,7 +355,7 @@ class _TaskRowCard extends StatelessWidget {
                     ],
                     if (dueLabel.isNotEmpty)
                       Text(
-                        isOverdue ? '⏰ Overdue' : '📅 $dueLabel',
+                        isOverdue ? AppStrings.tkOverdue : '📅 $dueLabel',
                         style: GoogleFonts.poppins(
                           fontSize: 8.5,
                           color: isOverdue ? AppColors.error : AppColors.textMuted,

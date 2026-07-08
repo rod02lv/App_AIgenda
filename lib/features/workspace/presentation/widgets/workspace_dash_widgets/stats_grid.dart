@@ -5,6 +5,7 @@ import 'package:google_fonts/google_fonts.dart';
 
 import '../../../../../core/constants/app_colors.dart';
 import '../../../../../core/constants/app_values.dart';
+import '../../../../../core/constants/app_strings.dart';
 
 class StatsGrid extends StatelessWidget {
   final int totalTasks;
@@ -35,7 +36,7 @@ class StatsGrid extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: 8),
-              Text('Overview',
+              Text(AppStrings.wsOverview,
                   style: GoogleFonts.poppins(
                       fontSize: 16,
                       fontWeight: FontWeight.w700,
@@ -50,7 +51,7 @@ class StatsGrid extends StatelessWidget {
               child: _StatCard(
                 icon: Icons.task_alt_rounded,
                 value: '$totalTasks',
-                label: 'Total Tasks',
+                label: AppStrings.wsTotalTasks,
                 color: AppColors.gradientBlue,
               ),
             ),
@@ -59,7 +60,7 @@ class StatsGrid extends StatelessWidget {
               child: _StatCard(
                 icon: Icons.timer_rounded,
                 value: '2h 30m',
-                label: 'Focus Time',
+                label: AppStrings.wsFocusTime,
                 color: const Color(0xFF7C3AED),
                 isComingSoon: true,
               ),
@@ -73,7 +74,7 @@ class StatsGrid extends StatelessWidget {
               child: _StatCard(
                 icon: Icons.folder_open_rounded,
                 value: '$activeSpaces',
-                label: 'Active Spaces',
+                label: AppStrings.wsActiveSpaces,
                 color: AppColors.success,
               ),
             ),
@@ -141,7 +142,7 @@ class _StatCard extends StatelessWidget {
                     color: color.withValues(alpha: 0.1),
                     borderRadius: BorderRadius.circular(6),
                   ),
-                  child: Text('Soon',
+                  child: Text(AppStrings.wsSoon,
                       style: GoogleFonts.poppins(
                           fontSize: 9,
                           fontWeight: FontWeight.w600,
@@ -234,7 +235,7 @@ class _ProductivityCard extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 4),
-          Text('Productivity',
+          Text(AppStrings.wsProductivity,
               style: GoogleFonts.poppins(
                   fontSize: 11,
                   color: AppColors.textMuted,

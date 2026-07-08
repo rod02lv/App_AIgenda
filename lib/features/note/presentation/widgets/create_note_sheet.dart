@@ -1,4 +1,4 @@
-// lib/features/Note/presentation/widgets/create_note_sheet.dart
+// lib/features/note/presentation/widgets/create_note_sheet.dart
 //
 // FIXES:
 //  1. Added HandDraw option to the type selector row (2x2 grid layout)
@@ -15,6 +15,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../../../../core/constants/app_colors.dart';
 import '../../data/models/note_model.dart';
+import '../../../../core/constants/app_strings.dart';
 import 'hand_draw_canvas.dart'; // NEW
 
 class CreateNoteSheet extends StatefulWidget {
@@ -118,7 +119,7 @@ class _CreateNoteSheetState extends State<CreateNoteSheet> {
                   child: Icon(Icons.note_add_rounded, color: _accent, size: 25),
                 ),
                 const SizedBox(width: 11),
-                Text('Create Note',
+                Text(AppStrings.ntCreateNote,
                     style: GoogleFonts.poppins(
                         fontSize: 19, fontWeight: FontWeight.w700,
                         color: const Color(0xFF1A1035))),
@@ -129,19 +130,19 @@ class _CreateNoteSheetState extends State<CreateNoteSheet> {
             const SizedBox(height: 18),
 
             // ── Note Type — 2×2 grid to fit HandDraw ────────
-            _SLabel('Note Type'),
+            _SLabel('note Type'),
             const SizedBox(height: 10),
             _buildTypeGrid(),
             const SizedBox(height: 18),
 
             // ── Note Color ───────────────────────────────────
-            _SLabel('Note Color'),
+            _SLabel('note Color'),
             const SizedBox(height: 8),
             _buildColorPicker(),
             const SizedBox(height: 18),
 
             // ── Title ────────────────────────────────────────
-            _SLabel('Note Title '),
+            _SLabel('note Title '),
             const SizedBox(height: 6),
             TextField(
               controller: _titleCtrl,
@@ -170,7 +171,7 @@ class _CreateNoteSheetState extends State<CreateNoteSheet> {
                         border: Border.all(color: _accent.withOpacity(0.2)),
                       ),
                       child: Center(
-                        child: Text('Cancel',
+                        child: Text(AppStrings.ntCancel,
                             style: GoogleFonts.poppins(
                                 fontSize: 17,
                                 fontWeight: FontWeight.w600,
@@ -197,7 +198,7 @@ class _CreateNoteSheetState extends State<CreateNoteSheet> {
                         ],
                       ),
                       child: Center(
-                        child: Text('Create Note',
+                        child: Text(AppStrings.ntCreateNote,
                             style: GoogleFonts.poppins(
                                 fontSize: 17,
                                 fontWeight: FontWeight.w700,
@@ -348,7 +349,7 @@ class _CreateNoteSheetState extends State<CreateNoteSheet> {
                 _SLabel('Drawing Canvas'),
                 GestureDetector(
                   onTap: () => setState(() => _drawStrokes = []),
-                  child: Text('Clear',
+                  child: Text(AppStrings.ntClear,
                       style: GoogleFonts.poppins(
                           fontSize: 12,
                           color: AppColors.error,

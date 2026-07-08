@@ -224,7 +224,7 @@ class _ChangeEmailScreenState extends State<ChangeEmailScreen> {
                                   color: AppColors.wsSubtext,
                                 ),
                                 children: [
-                                  const TextSpan(text: AppStrings.stNeedHelp),
+                                   TextSpan(text: AppStrings.stNeedHelp),
                                   TextSpan(
                                     text: AppStrings.stContactSupport,
                                     style: GoogleFonts.outfit(

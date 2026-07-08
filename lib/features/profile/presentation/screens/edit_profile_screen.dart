@@ -11,6 +11,7 @@ import '../../../../../core/constants/app_colors.dart';
 import '../../../../../core/constants/app_icons.dart';
 import '../../../../../core/constants/app_text_styles.dart';
 import '../../../../../core/utils/date_utils.dart';
+import '../../../../core/constants/app_strings.dart';
 import '../../../auth/presentation/widgets/auth_helpers.dart';
 import '../../logic/profile_cubit/profile_cubit.dart';
 import '../../logic/profile_cubit/profile_state.dart';
@@ -100,7 +101,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                     TextButton(
                       onPressed: () => Navigator.pop(ctx),
                       child: Text(
-                        'Cancel',
+                      AppStrings.prCancel,
                         style: AppTextStyles.profileDiscardButton,
                       ),
                     ),
@@ -117,7 +118,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                           borderRadius: BorderRadius.circular(15),
                         ),
                         child: Text(
-                          'Done',
+                          AppStrings.prDone,
                           style: AppTextStyles.profileSaveButton,
                         ),
                       ),
@@ -157,7 +158,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
     if (!isValid) return;
 
     if (_selectedDate == null) {
-      showAuthError(context, 'Please select your date of birth.');
+      showAuthError(context, AppStrings.prSelectDobRequired);
       return;
     }
 
@@ -177,7 +178,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
         listener: (context, state) {
           if (state is ProfileLoaded) _fillControllers(state.profile);
           if (state is UpdateProfileSuccess) {
-            showSuccessMessage(context, 'Profile updated successfully!');
+            showSuccessMessage(context, AppStrings.prProfileUpdatedSuccess);
             context.pop();
           }
           if (state is UpdateProfileFailure) {
@@ -223,7 +224,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                           Align(
                             alignment: Alignment.centerLeft,
                             child: Text(
-                              'Personal Information',
+                              AppStrings.prPersonalInformation,
                               style: AppTextStyles.profileSectionTitle,
                             ),
                           ),
@@ -246,7 +247,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                             child: Padding(
                               padding: const EdgeInsets.only(bottom: 32),
                               child: Text(
-                                'Discard Changes',
+                                AppStrings.prDiscardChanges,
                                 style: AppTextStyles.profileDiscardButton,
                               ),
                             ),
@@ -296,7 +297,7 @@ class _EditProfileAppBar extends StatelessWidget {
           Expanded(
             child: Center(
               child: Text(
-                'Edit Profile',
+                AppStrings.prEditProfile,
                 style: AppTextStyles.profileScreenTitle,
               ),
             ),

@@ -27,7 +27,7 @@ extension DeleteTypeX on DeleteType {
   String get title {
     switch (this) {
       case DeleteType.task:  return 'Delete Task?';
-      case DeleteType.note:  return 'Delete Note?';
+      case DeleteType.note:  return 'Delete note?';
       case DeleteType.space: return 'Delete Space?';
     }
   }

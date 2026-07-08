@@ -41,7 +41,15 @@ class TaskModel {
       spaceId: json[ApiKeys.spaceId]?.toString() ?? '',
       workspaceId: json[ApiKeys.workspaceId] ?? 0,
       assignees: json[ApiKeys.assignees] != null
-          ? List<String>.from(json[ApiKeys.assignees])
+          ? (json[ApiKeys.assignees] as List).map((e) {
+              // Handle both string and object formats
+              if (e is String) {
+                return e;
+              } else if (e is Map<String, dynamic>) {
+                return e[ApiKeys.email]?.toString() ?? '';
+              }
+              return '';
+            }).where((e) => e.isNotEmpty).toList()
           : [],
       subTasks: json[ApiKeys.subTasks] != null
           ? (json[ApiKeys.subTasks] as List)

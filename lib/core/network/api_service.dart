@@ -64,6 +64,26 @@ class ApiService {
     }
   }
 
+
+
+  Future<Response<List<int>>> getBytes(
+      String path, {
+        Map<String, dynamic>? queryParameters,
+      }) async {
+    try {
+      return await _dio.get<List<int>>(
+        path,
+        queryParameters: queryParameters,
+        options: Options(
+          responseType: ResponseType.bytes,
+        ),
+      );
+    } on DioException catch (e) {
+      throw e;
+    }
+  }
+
+
   Future<dynamic> delete(
       String path, {
         Object? data,

@@ -1,4 +1,4 @@
-// lib/features/Note/presentation/utils/note_color_service.dart
+// lib/features/note/presentation/utils/note_color_service.dart
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 

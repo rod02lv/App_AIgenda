@@ -6,7 +6,21 @@
 // دلوقتي صفحة واحدة سكرول: Header+Stats → Tasks preview → Notes preview
 // كل section فيه "View all" بيودّي لشاشة كاملة.
 
-import 'package:ajenda_app/features/space/presentation/utils/note_color_service.dart';
+// FIXED (integration pass):
+//   • note_color_service.dart import removed — the real Notes package (v2)
+//     has no per-note color picker, so nothing here ever called it. If you
+//     add a color-picker to the note create screens later, wire it back in
+//     the same way SpaceColorService is used below.
+//   • features/note/... -> features/note/... (case mismatch — see
+//     dependency_injection.dart for the full explanation).
+//   • CreateNoteSheet / NotesTab / TasksListView / CreateTaskSheet don't
+//     exist in either real package — they were the old, unbuilt integration
+//     surface. Swapped for the actual entry points:
+//       Notes  -> NotesListScreen (full screen, self-contained)
+//       Tasks  -> TasksListScreen (full screen, self-contained)
+//                 + CreateTaskScreen for the FAB's "New Task" action
+//                 (was expecting a CreateTaskSheet bottom sheet; the real
+//                 Task package builds a full page instead)
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -14,14 +28,15 @@ import 'package:google_fonts/google_fonts.dart';
 
 import '../../../../config/dependency_injection.dart';
 import '../../../../core/constants/app_colors.dart';
+import '../../../../core/constants/app_strings.dart';
 import '../../../../core/constants/app_values.dart';
 import '../../../../core/utils/permission_checker.dart';
 
-import '../../../Note/logic/note_cubit/note_cubit.dart';
-import '../../../Note/logic/note_cubit/note_state.dart';
-import '../../../Note/presentation/widgets/create_note_sheet.dart';
-import '../../../Note/presentation/widgets/notes_tab.dart';
-import '../../../Note/data/models/note_model.dart';
+import '../../../note/logic/note_cubit/note_cubit.dart';
+import '../../../note/logic/note_cubit/note_state.dart';
+import '../../../note/presentation/widgets/create_note_bottom_sheet.dart';
+import '../../../note/presentation/screens/notes_list_screen.dart';
+import '../../../note/data/models/note_model.dart';
 
 import '../../data/models/space_model.dart';
 import '../utils/space_color_service.dart';
@@ -33,8 +48,8 @@ import '../widgets/space_details/overview/note_preview_card.dart';
 import '../../../task/logic/task_cubit/task_cubit.dart';
 import '../../../task/logic/task_cubit/task_state.dart';
 import '../../../task/logic/subtask_cubit/subtask_cubit.dart';
-import '../../../task/presentation/screens/tasks_list_view.dart';
-import '../../../task/presentation/widgets/tasks_widgets/create_task_sheet.dart';
+import '../../../task/presentation/screens/tasks_list_screen.dart';
+import '../../../task/presentation/screens/create_task_screen.dart';
 import '../../../task/enums/task_status.dart';
 import '../../../task/data/models/task_model.dart';
 
@@ -66,6 +81,11 @@ class SpaceDetailScreen extends StatelessWidget {
         BlocProvider(
           create: (_) => getIt<TaskCubit>()..getTasks(workspaceId, space.id),
         ),
+        // NOTE: nothing in this file reads this SubTaskCubit anymore after
+        // the integration fixes (CreateTaskScreen owns its own instance).
+        // Left in place in case `task_preview_card.dart` or another widget
+        // not included in what you shared reads it from context — remove
+        // if you confirm it's unused.
         BlocProvider(
           create: (ctx) => getIt<SubTaskCubit>(param1: ctx.read<TaskCubit>()),
         ),
@@ -115,6 +135,7 @@ class _SpaceDetailBodyState extends State<_SpaceDetailBody> {
     _loadColor();
   }
 
+
   Future<void> _loadColor() async {
     final c = await SpaceColorService.load(widget.space.id);
     if (mounted) setState(() => _color = c);
@@ -122,64 +143,49 @@ class _SpaceDetailBodyState extends State<_SpaceDetailBody> {
 
   // ── Task actions ───────────────────────────────────────────
 
-  void _openAddTask(BuildContext context) {
+  // FIXED: `CreateTaskSheet` (a bottom sheet with an `onCreated` callback)
+  // doesn't exist in the real Task package — it builds a full-page
+  // `CreateTaskScreen` instead, which owns its own TaskCubit/SubTaskCubit
+  // internally and does the create + subtasks + assignees itself. So this
+  // pushes that screen instead of showing a sheet, then refreshes THIS
+  // screen's shared TaskCubit on return (CreateTaskScreen has no idea this
+  // space-overview TaskCubit exists — it's a separate instance).
+  Future<void> _openAddTask(BuildContext context) async {
     if (!widget.checker.canCreateTask) return;
     final taskCubit = context.read<TaskCubit>();
-    final subtaskCubit = context.read<SubTaskCubit>();
-
-    showModalBottomSheet(
-      context: context,
-      isScrollControlled: true,
-      backgroundColor: Colors.transparent,
-      useSafeArea: true,
-      builder: (_) => CreateTaskSheet(
-        accentColor: _color,
-        onCreated: (title, description, priority, dueDate, subtasks) async {
-          final newTask = await taskCubit.createTaskAndReturn(
-            workspaceId: widget.workspaceId,
-            spaceId: widget.space.id,
-            title: title,
-            description: description,
-            priority: priority.toInt(),
-            dueDate: dueDate,
-          );
-          for (final sub in subtasks) {
-            await subtaskCubit.createSubTask(
-              workspaceId: widget.workspaceId,
-              spaceId: widget.space.id,
-              taskId: newTask.id,
-              title: sub,
-            );
-          }
-        },
+    final created = await Navigator.push<bool>(
+      context,
+      MaterialPageRoute(
+        builder: (_) => CreateTaskScreen(
+          workspaceId: widget.workspaceId,
+          spaceId: widget.space.id,
+          accentColor: _color,
+        ),
       ),
     );
+    if (created == true) {
+      taskCubit.getTasks(widget.workspaceId, widget.space.id);
+    }
   }
 
-  // ── Note actions ───────────────────────────────────────────
+  // ── note actions ───────────────────────────────────────────
 
-  void _openAddNoteWithType(BuildContext context, String type) {
+  // FIXED: `CreateNoteSheet` (unified sheet, `onCreated(title, plainText,
+  // noteType, colorIndex)` callback + local color picking) doesn't exist in
+  // the real Notes package (v2). The real entry point is
+  // `showCreateNoteSheet()`, which shows its own Text/Voice/Image/Canvas
+  // picker and pushes the matching full-screen create flow — it reads
+  // `NoteCubit` from context itself and already refreshes the notes list
+  // internally, so no manual `getNotes()`/color-saving call is needed here.
+  // NoteColorService is gone (see CHANGELOG) — v2 has no per-note color
+  // picker, only `accentColor` (the space's color) threaded through below.
+  void _openAddNote(BuildContext context) {
     if (!widget.checker.canCreateNote) return;
-    final cubit = context.read<NoteCubit>();
-    showModalBottomSheet(
-      context: context,
-      isScrollControlled: true,
-      backgroundColor: Colors.transparent,
-      useSafeArea: true,
-      builder: (_) => CreateNoteSheet(
-        accentColor: _color,
-        onCreated: (title, plainText, noteType, colorIndex) async {
-          final newNote = await cubit.createNoteAndReturn(
-            workspaceId: widget.workspaceId,
-            spaceId: widget.space.id,
-            title: title,
-            type: noteType,
-            plainText: plainText.isEmpty ? null : plainText,
-          );
-          // نخزّن اللون اللي اليوزر اختاره مربوط بالنوت اللي اتعملت فعلاً
-          await NoteColorService.save(newNote.id, colorIndex);
-        },
-      ),
+    showCreateNoteSheet(
+      context,
+      workspaceId: widget.workspaceId,
+      spaceId: widget.space.id,
+      accentColor: _color,
     );
   }
 
@@ -197,9 +203,9 @@ class _SpaceDetailBodyState extends State<_SpaceDetailBody> {
           Navigator.pop(sheetCtx);
           _openAddTask(context);
         },
-        onNote: (type) {
+        onNote: () {
           Navigator.pop(sheetCtx);
-          _openAddNoteWithType(context, type);
+          _openAddNote(context);
         },
       ),
     );
@@ -216,18 +222,18 @@ class _SpaceDetailBodyState extends State<_SpaceDetailBody> {
       builder: (_) => AlertDialog(
         shape:
             RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-        title: Text('Delete Space?',
+        title: Text(AppStrings.spDeleteSpaceTitle,
             style:
                 GoogleFonts.poppins(fontSize: 15, fontWeight: FontWeight.w700)),
         content: Text(
-          'All tasks and notes inside this space will be permanently deleted. This cannot be undone.',
+          AppStrings.spDeleteSpaceMessage,
           style:
               GoogleFonts.poppins(fontSize: 12, color: AppColors.textMuted),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: Text('Cancel',
+            child: Text(AppStrings.spCancel,
                 style: GoogleFonts.poppins(
                     fontSize: 13, color: AppColors.textMuted)),
           ),
@@ -236,7 +242,7 @@ class _SpaceDetailBodyState extends State<_SpaceDetailBody> {
               Navigator.pop(context);
               // TODO: call SpaceCubit.deleteSpace
             },
-            child: Text('Delete',
+            child: Text(AppStrings.spDelete,
                 style: GoogleFonts.poppins(
                     fontSize: 13,
                     fontWeight: FontWeight.w700,
@@ -262,46 +268,47 @@ class _SpaceDetailBodyState extends State<_SpaceDetailBody> {
   }
 
   // ── View all navigation ─────────────────────────────────────
+  // FIXED: both `_AllTasksScreen`/`TasksListView` and `_AllNotesScreen`/
+  // `NotesTab` were wrappers around widgets that don't exist in the real
+  // packages. `TasksListScreen` and `NotesListScreen` are already complete,
+  // self-contained pages (their own header, list, FAB, create/details
+  // navigation) — no wrapper needed, just push them directly. Each owns its
+  // own TaskCubit/NoteCubit instance, so this space-overview's shared
+  // cubits are refreshed on return to keep the preview section in sync.
 
-  void _openAllTasks(BuildContext context) {
+  Future<void> _openAllTasks(BuildContext context) async {
     final taskCubit = context.read<TaskCubit>();
-    final subtaskCubit = context.read<SubTaskCubit>();
-    Navigator.push(
+    await Navigator.push(
       context,
       MaterialPageRoute(
-        builder: (_) => MultiBlocProvider(
-          providers: [
-            BlocProvider.value(value: taskCubit),
-            BlocProvider.value(value: subtaskCubit),
-          ],
-          child: _AllTasksScreen(
-            workspaceId: widget.workspaceId,
-            space: widget.space,
-            checker: widget.checker,
-            accentColor: _color,
-            onAddTask: () => _openAddTask(context),
-          ),
+        builder: (_) => TasksListScreen(
+          workspaceId: widget.workspaceId,
+          spaceId: widget.space.id,
+          accentColor: _color,
         ),
       ),
     );
+    if (context.mounted) {
+      taskCubit.getTasks(widget.workspaceId, widget.space.id);
+    }
   }
 
-  void _openAllNotes(BuildContext context) {
+  Future<void> _openAllNotes(BuildContext context) async {
     final noteCubit = context.read<NoteCubit>();
-    Navigator.push(
+    await Navigator.push(
       context,
       MaterialPageRoute(
-        builder: (_) => BlocProvider.value(
-          value: noteCubit,
-          child: _AllNotesScreen(
-            workspaceId: widget.workspaceId,
-            space: widget.space,
-            checker: widget.checker,
-            accentColor: _color,
-          ),
+        builder: (_) => NotesListScreen(
+          workspaceId: widget.workspaceId,
+          spaceId: widget.space.id,
+          spaceName: widget.space.name,
+          accentColor: _color,
         ),
       ),
     );
+    if (context.mounted) {
+      noteCubit.getNotes(widget.workspaceId, widget.space.id);
+    }
   }
 
   // ── Build ──────────────────────────────────────────────────
@@ -392,7 +399,7 @@ class _SpaceDetailBodyState extends State<_SpaceDetailBody> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         SectionHeaderLink(
-          title: 'Tasks',
+          title: AppStrings.spTasksSection,
           onViewAll: () => _openAllTasks(context),
         ),
         const SizedBox(height: AppValues.paddingMd),
@@ -405,7 +412,7 @@ class _SpaceDetailBodyState extends State<_SpaceDetailBody> {
           )
         else if (preview.isEmpty)
           _EmptyHint(
-            text: 'No tasks yet. Tap + to add one.',
+            text: AppStrings.spNoTasksYet,
             color: _color,
           )
         else
@@ -439,7 +446,7 @@ class _SpaceDetailBodyState extends State<_SpaceDetailBody> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         SectionHeaderLink(
-          title: 'Notes',
+          title: AppStrings.spNotesSection,
           onViewAll: () => _openAllNotes(context),
         ),
         const SizedBox(height: AppValues.paddingMd),
@@ -452,7 +459,7 @@ class _SpaceDetailBodyState extends State<_SpaceDetailBody> {
           )
         else if (preview.isEmpty)
           _EmptyHint(
-            text: 'No notes yet. Tap + to add one.',
+            text: AppStrings.spNoNotesYet,
             color: _color,
           )
         else
@@ -484,7 +491,7 @@ class _EmptyHint extends StatelessWidget {
       decoration: BoxDecoration(
         color: AppColors.white,
         borderRadius: BorderRadius.circular(AppValues.radiusLg + 4),
-        border: Border.all(color: color.withOpacity(0.1)),
+        border: Border.all(color: color.withValues(alpha: 0.1)),
       ),
       alignment: Alignment.center,
       child: Text(
@@ -496,188 +503,18 @@ class _EmptyHint extends StatelessWidget {
 }
 
 // ─────────────────────────────────────────────────────────────
-// "View all" — Full Tasks screen
+// "View all" screens: FIXED — used to be _AllTasksScreen (wrapping
+// a non-existent TasksListView) and _AllNotesScreen (wrapping a
+// non-existent NotesTab). Both are now just direct pushes to the real
+// TasksListScreen/NotesListScreen in _openAllTasks/_openAllNotes above
+// — see those methods. _SimpleHeader is no longer needed either since
+// TasksListScreen/NotesListScreen both already have their own header.
 // ─────────────────────────────────────────────────────────────
-class _AllTasksScreen extends StatelessWidget {
-  final int workspaceId;
-  final SpaceModel space;
-  final PermissionChecker checker;
-  final Color accentColor;
-  final VoidCallback onAddTask;
 
-  const _AllTasksScreen({
-    required this.workspaceId,
-    required this.space,
-    required this.checker,
-    required this.accentColor,
-    required this.onAddTask,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: AppColors.background,
-      body: SafeArea(
-        child: Column(
-          children: [
-            _SimpleHeader(title: '${space.name} · Tasks'),
-            Expanded(
-              child: BlocBuilder<TaskCubit, TaskState>(
-                builder: (context, state) {
-                  final tasks =
-                      state is TasksSuccess ? state.data.items : <TaskModel>[];
-                  if (state is TaskLoading) {
-                    return Center(
-                      child: CircularProgressIndicator(
-                          color: accentColor, strokeWidth: 2),
-                    );
-                  }
-                  return TasksListView(
-                    tasks: tasks,
-                    accentColor: accentColor,
-                    workspaceId: workspaceId,
-                    spaceId: space.id,
-                    canCreate: checker.canCreateTask,
-                    onAddTask: onAddTask,
-                    onEdit: (task) {
-                      // TODO: open EditTaskSheet
-                    },
-                    onDelete: (task) => context.read<TaskCubit>().deleteTask(
-                          workspaceId,
-                          space.id,
-                          task.id,
-                        ),
-                    onStatusChanged: (task, status) =>
-                        context.read<TaskCubit>().updateTaskStatus(
-                              workspaceId: workspaceId,
-                              spaceId: space.id,
-                              taskId: task.id,
-                              status: status.index,
-                            ),
-                    onViewSwitch: () {},
-                  );
-                },
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
 
 // ─────────────────────────────────────────────────────────────
-// "View all" — Full Notes screen
-// ─────────────────────────────────────────────────────────────
-class _AllNotesScreen extends StatelessWidget {
-  final int workspaceId;
-  final SpaceModel space;
-  final PermissionChecker checker;
-  final Color accentColor;
-
-  const _AllNotesScreen({
-    required this.workspaceId,
-    required this.space,
-    required this.checker,
-    required this.accentColor,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: AppColors.background,
-      body: SafeArea(
-        child: Column(
-          children: [
-            _SimpleHeader(title: '${space.name} · Notes'),
-            Expanded(
-              child: NotesTab(
-                workspaceId: workspaceId,
-                spaceId: space.id,
-                accentColor: accentColor,
-                canCreate: checker.canCreateNote,
-                onAddNote: () {
-                  final cubit = context.read<NoteCubit>();
-                  showModalBottomSheet(
-                    context: context,
-                    isScrollControlled: true,
-                    backgroundColor: Colors.transparent,
-                    useSafeArea: true,
-                    builder: (_) => CreateNoteSheet(
-                      accentColor: accentColor,
-                      onCreated: (title, plainText, type, colorIndex) async {
-                        final newNote = await cubit.createNoteAndReturn(
-                          workspaceId: workspaceId,
-                          spaceId: space.id,
-                          title: title,
-                          type: type,
-                          plainText: plainText.isEmpty ? null : plainText,
-                        );
-                        await NoteColorService.save(newNote.id, colorIndex);
-                      },
-                    ),
-                  );
-                },
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-// ─────────────────────────────────────────────────────────────
-// Simple header للـ "View all" screens — back دائري + title
-// ─────────────────────────────────────────────────────────────
-class _SimpleHeader extends StatelessWidget {
-  final String title;
-
-  const _SimpleHeader({required this.title});
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(
-          AppValues.horizontalPadding, 14, AppValues.horizontalPadding, 12),
-      child: Row(
-        children: [
-          GestureDetector(
-            onTap: () => Navigator.pop(context),
-            child: Container(
-              width: 40,
-              height: 40,
-              decoration: BoxDecoration(
-                color: AppColors.primary.withOpacity(0.14),
-                shape: BoxShape.circle,
-              ),
-              child: const Icon(Icons.arrow_back_rounded,
-                  color: AppColors.primary, size: 19),
-            ),
-          ),
-          Expanded(
-            child: Text(
-              title,
-              textAlign: TextAlign.center,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: GoogleFonts.poppins(
-                fontSize: 16,
-                fontWeight: FontWeight.w800,
-                color: AppColors.primary,
-              ),
-            ),
-          ),
-          const SizedBox(width: 40),
-        ],
-      ),
-    );
-  }
-}
-
-// ─────────────────────────────────────────────────────────────
-// Unified Creation Sheet — FAB → Task / Note options
-// ✅ عدّلنا الشيت بحيث تبقى كارت واحدة للـ Task وكارت واحدة للـ Note
+// Unified Creation Sheet — FAB → Task / note options
+// ✅ عدّلنا الشيت بحيث تبقى كارت واحدة للـ Task وكارت واحدة للـ note
 //    (اختيار نوع النوت Text/Voice/Draw بقى جوه شاشة إنشاء النوت نفسها)
 // ─────────────────────────────────────────────────────────────
 class _CreationSheet extends StatelessWidget {
@@ -685,7 +522,10 @@ class _CreationSheet extends StatelessWidget {
   final bool canCreateTask;
   final bool canCreateNote;
   final VoidCallback onTask;
-  final void Function(String type) onNote;
+  // Was `void Function(String type)` — the old unified sheet picked the
+  // note type itself. The real Notes package's own bottom sheet
+  // (`showCreateNoteSheet`) now owns that choice, so this just opens it.
+  final VoidCallback onNote;
 
   const _CreationSheet({
     required this.accentColor,
@@ -742,11 +582,11 @@ class _CreationSheet extends StatelessWidget {
               ),
               _SheetOption(
                 icon: Icons.notes_rounded,
-                label: 'New Note',
+                label: 'New note',
                 desc: 'Text, voice or draw',
                 tint: const Color.fromARGB(255, 24, 109, 165),
                 enabled: canCreateNote,
-                onTap: () => onNote('Text'),
+                onTap: onNote,
               ),
             ],
           ),
@@ -799,40 +639,48 @@ class _SheetOption extends StatelessWidget {
             gradient: LinearGradient(
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
-              colors: [tint.withOpacity(0.16), AppColors.white],
+              colors: [tint.withValues(alpha: 0.16), AppColors.white],
             ),
             borderRadius: BorderRadius.circular(AppValues.radiusLg + 4),
-            border: Border.all(color: tint.withOpacity(0.18)),
+            border: Border.all(color: tint.withValues(alpha: 0.18)),
           ),
           child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Container(
-                width: 36,
-                height: 36,
-                decoration: BoxDecoration(
-                  color: tint,
-                  borderRadius: BorderRadius.circular(11),
-                ),
-                child: Icon(icon, color: AppColors.white, size: 20),
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisAlignment: MainAxisAlignment.start,
+          children: [
+            Container(
+              width: 36,
+              height: 36,
+              decoration: BoxDecoration(
+                color: tint,
+                borderRadius: BorderRadius.circular(11),
               ),
-              const SizedBox(height: 10),
-              Text(label,
-                  style: GoogleFonts.poppins(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w700,
-                      color: AppColors.textDark)),
-              const SizedBox(height: 2),
-              Text(desc,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: GoogleFonts.poppins(
-                      fontSize: 11, color: AppColors.black.withOpacity(0.55))),
-            ],
+              child: Icon(icon, color: AppColors.white, size: 20),
+            ),
+            const SizedBox(height: 6),
+            Text(
+              label,
+              style: GoogleFonts.poppins(
+                fontSize: 12,
+                fontWeight: FontWeight.w700,
+                color: AppColors.textDark,
+              ),
+            ),
+            const SizedBox(height: 1),
+            Text(
+              desc,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: GoogleFonts.poppins(
+                fontSize: 11,
+                color: AppColors.black.withValues(alpha: 0.55),
+              ),
+            ),
+          ],
+        )
           ),
         ),
-      ),
+      
     );
   }
 }

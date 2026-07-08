@@ -1,148 +1,260 @@
 // lib/features/note/presentation/widgets/note_card.dart
 //
-// ✅ مصلح — بيستخدم NoteModel الحقيقي من features/note/data/models/note_model.dart
+// Card used inside the Notes List screen.
 //
-// التغييرات:
-//   • note.content → note.previewText  (getter موجود في NoteModel)
-//   • note.color   → _typeColor(note.type)  (NoteModel مفيش فيه color field)
-//   • note.type    → String ('Text' | 'Voice' | 'Image' | 'HandDraw')
-//   • note.createdAt → DateTime? (nullable)
+// Design note (read before "fixing" this to match the mockup 1:1):
+// The "Notes List (Semantic System)" mockup shows a real audio waveform
+// with a duration ("04:12") on Voice cards, a real thumbnail on Image
+// cards, and a creator avatar + name on every card.
+//
+// NoteModel does not carry any of that:
+//   - no audio URL / duration for Voice notes (only `voiceTranscriptText`)
+//   - no image URL for Image notes (only `imageCaption` / `imageOcrText`)
+//   - no author/creator field at all
+//
+// Rather than fabricating fake durations, thumbnails or names, this card:
+//   - shows a colored type-icon tile instead of a fake waveform/thumbnail
+//   - shows the real preview text (NoteModel.previewText)
+//   - shows the real relative time (createdAt/updatedAt)
+//   - drops the creator row entirely
+//
+// If the backend adds `authorName`/`authorAvatarUrl`, `audioUrl`+`durationMs`,
+// or `imageUrl`, wire them in at the marked TODOs and the richer visuals
+// (waveform / thumbnail / avatar) can come back.
 
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
-import '../../../../core/constants/app_colors.dart';
-import '../../../../core/constants/app_values.dart';
+
 import '../../data/models/note_model.dart';
+import '../note_ui_types.dart';
 
 class NoteCard extends StatelessWidget {
+  const NoteCard({
+    super.key,
+    required this.note,
+    required this.onTap,
+    this.onLongPress,
+  });
+
   final NoteModel note;
-
-  const NoteCard({super.key, required this.note});
-
-  // ✅ لون بناءً على الـ type String (مش enum)
-  Color _typeColor() {
-    switch (note.type) {
-      case 'Voice':    return AppColors.error;
-      case 'Image':    return const Color(0xFF0984E3);
-      case 'HandDraw': return AppColors.warning;
-      default:         return AppColors.primary; // Text
-    }
-  }
-
-  IconData _typeIcon() {
-    switch (note.type) {
-      case 'Voice':    return Icons.mic_rounded;
-      case 'Image':    return Icons.image_rounded;
-      case 'HandDraw': return Icons.draw_outlined;
-      default:         return Icons.text_fields_rounded; // Text
-    }
-  }
-
-  String _typeLabel() {
-    switch (note.type) {
-      case 'Voice':    return 'Voice';
-      case 'Image':    return 'Image';
-      case 'HandDraw': return 'Draw';
-      default:         return 'Text';
-    }
-  }
-
-  String _dateLabel() {
-    final d = note.createdAt;
-    if (d == null) return '';
-    return '${d.day}/${d.month}';
-  }
+  final VoidCallback onTap;
+  final VoidCallback? onLongPress;
 
   @override
   Widget build(BuildContext context) {
-    final color = _typeColor();
-    // ✅ note.previewText — getter في NoteModel يرجع أول محتوى متاح
-    final preview = note.previewText;
+    final uiType = noteUiTypeFromBackend(note.type);
+    return uiType == NoteUiType.text
+        ? _TextNoteCard(note: note, uiType: uiType, onTap: onTap, onLongPress: onLongPress)
+        : _MediaNoteCard(note: note, uiType: uiType, onTap: onTap, onLongPress: onLongPress);
+  }
+}
 
-    return Container(
-      padding: const EdgeInsets.all(AppValues.paddingLg - 6),
-      decoration: BoxDecoration(
-        color: color.withOpacity(0.08),
-        borderRadius: BorderRadius.circular(AppValues.radiusLg + 2),
-        border: Border.all(color: color.withOpacity(0.2)),
-        boxShadow: [
-          BoxShadow(
-            color: color.withOpacity(0.08),
-            blurRadius: 12,
-            offset: const Offset(0, 4),
-          ),
-        ],
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Container(
-                width: 30, height: 30,
-                decoration: BoxDecoration(
-                  color: color.withOpacity(0.15),
-                  borderRadius: BorderRadius.circular(AppValues.radiusXs),
+/// Matches the "Text" card in the mockup: colored left border, small
+/// uppercase badge, title, 2-line preview, pin dot.
+class _TextNoteCard extends StatelessWidget {
+  const _TextNoteCard({
+    required this.note,
+    required this.uiType,
+    required this.onTap,
+    required this.onLongPress,
+  });
+
+  final NoteModel note;
+  final NoteUiType uiType;
+  final VoidCallback onTap;
+  final VoidCallback? onLongPress;
+
+  @override
+  Widget build(BuildContext context) {
+    return _CardShell(
+      onTap: onTap,
+      onLongPress: onLongPress,
+      leftBorderColor: uiType.color,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Icon(uiType.icon, size: 14, color: uiType.color),
+                const SizedBox(width: 6),
+                Text(
+                  uiType.label.toUpperCase(),
+                  style: TextStyle(
+                    fontSize: 11,
+                    fontWeight: FontWeight.w700,
+                    letterSpacing: 0.6,
+                    color: uiType.color,
+                  ),
                 ),
-                child: Icon(_typeIcon(), color: color, size: 16),
-              ),
-              const Spacer(),
-              Text(
-                _dateLabel(),
-                style: GoogleFonts.poppins(fontSize: 10, color: AppColors.textMuted),
-              ),
-            ],
-          ),
-          const SizedBox(height: AppValues.paddingSm),
-
-          // ✅ note.title
-          Text(
-            note.title,
-            style: GoogleFonts.poppins(
-              fontSize: 13,
-              fontWeight: FontWeight.w700,
-              color: AppColors.textDark,
+                const Spacer(),
+                if (note.isPinned)
+                  Container(
+                    width: 8,
+                    height: 8,
+                    decoration: BoxDecoration(color: uiType.color, shape: BoxShape.circle),
+                  ),
+              ],
             ),
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
-          ),
-
-          // ✅ note.previewText بدل note.content
-          if (preview.isNotEmpty) ...[
-            const SizedBox(height: AppValues.paddingXs),
+            const SizedBox(height: 8),
             Text(
-              preview,
-              style: GoogleFonts.poppins(
-                fontSize: 11,
-                color: AppColors.textMuted,
-                height: 1.4,
-              ),
-              maxLines: 3,
+              note.title.isNotEmpty ? note.title : 'Untitled note',
+              style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700, color: Color(0xFF1A1A2E)),
+              maxLines: 1,
               overflow: TextOverflow.ellipsis,
             ),
+            if (note.previewText.isNotEmpty) ...[
+              const SizedBox(height: 6),
+              Text(
+                note.previewText,
+                style: const TextStyle(fontSize: 13.5, height: 1.35, color: Color(0xFF8E8EA8)),
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+              ),
+            ],
+            const SizedBox(height: 10),
+            Text(
+              timeAgo(note.updatedAt ?? note.createdAt),
+              style: const TextStyle(fontSize: 12, color: Color(0xFFB0B0C3)),
+            ),
           ],
+        ),
+      ),
+    );
+  }
+}
 
-          const Spacer(),
+/// Shared layout for Voice / Image / Canvas cards — icon tile instead of
+/// a fake waveform/thumbnail (see file header for why).
+class _MediaNoteCard extends StatelessWidget {
+  const _MediaNoteCard({
+    required this.note,
+    required this.uiType,
+    required this.onTap,
+    required this.onLongPress,
+  });
 
-          // Type badge
-          Container(
-            padding: const EdgeInsets.symmetric(
-              horizontal: AppValues.paddingXs - 1, vertical: 3,
+  final NoteModel note;
+  final NoteUiType uiType;
+  final VoidCallback onTap;
+  final VoidCallback? onLongPress;
+
+  @override
+  Widget build(BuildContext context) {
+    return _CardShell(
+      onTap: onTap,
+      onLongPress: onLongPress,
+      leftBorderColor: uiType.color,
+      child: Padding(
+        padding: const EdgeInsets.all(14),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Container(
+              width: 52,
+              height: 52,
+              decoration: BoxDecoration(
+                color: uiType.color.withOpacity(0.12),
+                borderRadius: BorderRadius.circular(14),
+              ),
+              child: Icon(uiType.icon, color: uiType.color, size: 24),
             ),
-            decoration: BoxDecoration(
-              color: color.withOpacity(0.15),
-              borderRadius: BorderRadius.circular(AppValues.radiusXs),
-            ),
-            child: Text(
-              _typeLabel(),
-              style: GoogleFonts.poppins(
-                fontSize: 9,
-                fontWeight: FontWeight.w700,
-                color: color,
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Text(
+                        uiType.label.toUpperCase(),
+                        style: TextStyle(
+                          fontSize: 11,
+                          fontWeight: FontWeight.w700,
+                          letterSpacing: 0.6,
+                          color: uiType.color,
+                        ),
+                      ),
+                      const Spacer(),
+                      if (note.isPinned)
+                        Container(
+                          width: 8,
+                          height: 8,
+                          decoration: BoxDecoration(color: uiType.color, shape: BoxShape.circle),
+                        ),
+                    ],
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    note.title.isNotEmpty ? note.title : uiType.createScreenTitle,
+                    style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: Color(0xFF1A1A2E)),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  if (note.previewText.isNotEmpty) ...[
+                    const SizedBox(height: 4),
+                    Text(
+                      note.previewText,
+                      style: const TextStyle(fontSize: 13, color: Color(0xFF8E8EA8)),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ],
+                  const SizedBox(height: 6),
+                  Text(
+                    timeAgo(note.updatedAt ?? note.createdAt),
+                    style: const TextStyle(fontSize: 12, color: Color(0xFFB0B0C3)),
+                  ),
+                ],
               ),
             ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _CardShell extends StatelessWidget {
+  const _CardShell({
+    required this.child,
+    required this.onTap,
+    required this.leftBorderColor,
+    this.onLongPress,
+  });
+
+  final Widget child;
+  final VoidCallback onTap;
+  final VoidCallback? onLongPress;
+  final Color leftBorderColor;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 14),
+      child: Material(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(18),
+        clipBehavior: Clip.antiAlias,
+        elevation: 0,
+        child: InkWell(
+          onTap: onTap,
+          onLongPress: onLongPress,
+          child: Container(
+            decoration: BoxDecoration(
+              border: Border(left: BorderSide(color: leftBorderColor, width: 4)),
+              borderRadius: BorderRadius.circular(18),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withOpacity(0.04),
+                  blurRadius: 12,
+                  offset: const Offset(0, 4),
+                ),
+              ],
+            ),
+            child: child,
           ),
-        ],
+        ),
       ),
     );
   }

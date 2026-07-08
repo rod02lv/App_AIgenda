@@ -9,9 +9,10 @@ import 'package:google_fonts/google_fonts.dart';
 
 import '../../../../../../core/constants/app_colors.dart';
 import '../../../../../../core/constants/app_values.dart';
-import '../../../../../../core/theme/app_icons.dart';
+import '../../../../../../core/constants/app_strings.dart';
 import '../../../../../../core/pickers/icon_picker.dart';
 import '../../../../../workspace/data/models/workspace_model.dart';
+import '../../../../../workspace/utils/workspace_icon_mapper.dart';
 import '../shared/ws_handle.dart';
 import '../shared/ws_label.dart';
 import '../shared/ws_text_field.dart';
@@ -62,7 +63,7 @@ class _WsEditSheetState extends State<WsEditSheet> {
     _nameCtrl = TextEditingController(text: widget.workspace.name);
     _descCtrl = TextEditingController(text: widget.workspace.description);
     _emojiCode = widget.workspace.iconCode;
-    _emoji = AppIcons.displayFromCode(_emojiCode);
+    _emoji = WorkspaceIconMapper.fromCode(_emojiCode)?.display ?? '💼';
     _colorIdx = WsColorService.palette
         .indexWhere((c) => c.value == widget.currentColor.value);
     if (_colorIdx == -1) _colorIdx = 0;
@@ -95,7 +96,7 @@ class _WsEditSheetState extends State<WsEditSheet> {
       Navigator.pop(context);
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(
         content: Text(
-          ok ? 'Workspace updated' : 'Failed to update.',
+          ok ? AppStrings.wsWorkspaceUpdated : AppStrings.wsUpdateFailed,
           style: GoogleFonts.poppins(fontSize: 13, color: AppColors.white),
         ),
         backgroundColor: ok ? AppColors.success : AppColors.error,
@@ -114,14 +115,14 @@ class _WsEditSheetState extends State<WsEditSheet> {
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
       builder: (_) => IconPicker(
-        icons: AppIcons.workspace,
+        icons: WorkspaceIconMapper.icons,
         selectedCode: _emojiCode,
         accentColor: _accent,        
         onSelected: (icon) => setState(() {
           _emoji = icon.display;
           _emojiCode = icon.code;
         }),
-        title: 'Choose Icon',
+        title: AppStrings.wsChooseIcon,
       ),
     );
   }
@@ -153,19 +154,19 @@ class _WsEditSheetState extends State<WsEditSheet> {
             const SizedBox(height: 18),
             _buildIconAndColorRow(),
             const SizedBox(height: 18),
-            const WsLabel('Workspace Name'),
+             WsLabel(AppStrings.wsWorkspaceNameLabel),
             const SizedBox(height: 6),
             WsTextField(
               controller: _nameCtrl,
-              hint: 'Workspace name',
+              hint: AppStrings.wsWorkspaceNameLabel,
               accentColor: _accent,
             ),
             const SizedBox(height: 14),
-            const WsLabel('Description'),
+             WsLabel(AppStrings.wsWorkspaceDesc),
             const SizedBox(height: 6),
             WsTextField(
               controller: _descCtrl,
-              hint: 'Short description...',
+              hint: AppStrings.wsEditWorkspaceDesc,
               accentColor: _accent,
               maxLines: 2,
             ),
@@ -195,7 +196,7 @@ class _WsEditSheetState extends State<WsEditSheet> {
         ),
         const SizedBox(width: 11),
         Text(
-          'Edit Workspace',
+          AppStrings.wsEditWorkspace,
           style: GoogleFonts.poppins(
             fontSize: 16,
             fontWeight: FontWeight.w700,
@@ -213,7 +214,7 @@ class _WsEditSheetState extends State<WsEditSheet> {
         Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const WsLabel('Icon'),
+             WsLabel(AppStrings.wsSpaceIcon),
             const SizedBox(height: 8),
             GestureDetector(
               onTap: _pickEmoji,
@@ -232,7 +233,7 @@ class _WsEditSheetState extends State<WsEditSheet> {
                     Text(_emoji,
                         style: const TextStyle(fontSize: 30)),
                     Text(
-                      'CHANGE',
+                      AppStrings.wsChangeButton,
                       style: GoogleFonts.poppins(
                         fontSize: 8.5,
                         color: _accent,
@@ -251,7 +252,7 @@ class _WsEditSheetState extends State<WsEditSheet> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const WsLabel('Color'),
+               WsLabel(AppStrings.wsColor),
               const SizedBox(height: 8),
               Wrap(
                 spacing: 8,
@@ -289,7 +290,7 @@ class _WsEditSheetState extends State<WsEditSheet> {
               ),
               child: Center(
                 child: Text(
-                  'Cancel',
+                  AppStrings.wsCancelButton,
                   style: GoogleFonts.poppins(
                     fontSize: 15,
                     fontWeight: FontWeight.w600,

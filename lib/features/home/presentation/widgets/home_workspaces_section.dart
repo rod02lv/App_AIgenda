@@ -5,8 +5,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../../../../core/constants/app_colors.dart';
+import '../../../../core/constants/app_strings.dart';
 import '../../../../core/constants/app_values.dart';
-import '../../../../core/theme/app_icons.dart' as theme_icons;
+import '../../../workspace/utils/workspace_icon_mapper.dart';
 import '../../../workspace/data/models/workspace_model.dart';
 import '../../../workspace/logic/workspace_cubit/workspace_cubit.dart';
 import '../../../workspace/logic/workspace_cubit/workspace_state.dart';
@@ -14,14 +15,14 @@ import '../../../workspace/presentation/widgets/workspaces_screen_widgets/ws_col
 import '../../../workspace/presentation/widgets/workspaces_screen_widgets/ws_screen_extras.dart';
 
 class HomeWorkspacesSection extends StatelessWidget {
-  final String seeAllLabel;
+  final String? seeAllLabel;
   final VoidCallback? onSeeAll;
   final VoidCallback? onCreateNew;
   final void Function(WorkspaceModel workspace)? onWorkspaceTap;
 
   const HomeWorkspacesSection({
     super.key,
-    this.seeAllLabel = 'See all',
+    this.seeAllLabel,
     this.onSeeAll,
     this.onCreateNew,
     this.onWorkspaceTap,
@@ -38,7 +39,7 @@ class HomeWorkspacesSection extends StatelessWidget {
           child: Row(
             children: [
               Text(
-                'Recent Workspaces',
+                AppStrings.hRecentWorkspacesSection,
                 style: GoogleFonts.poppins(
                   fontSize: 15,
                   fontWeight: FontWeight.w700,
@@ -49,7 +50,7 @@ class HomeWorkspacesSection extends StatelessWidget {
               GestureDetector(
                 onTap: onSeeAll,
                 child: Text(
-                  seeAllLabel,
+                  seeAllLabel ?? AppStrings.hSeeAll,
                   style: GoogleFonts.poppins(
                     fontSize: 12,
                     fontWeight: FontWeight.w600,
@@ -135,8 +136,8 @@ class _HomeWsCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     // ✅ استخدام الأيقون الحقيقية بتاعة الـ workspace
-    final emoji = theme_icons.AppIcons.displayFromCode(workspace.iconCode);
-
+    final emoji = WorkspaceIconMapper.fromCode(workspace.iconCode)?.display ?? '💼';
+    
     return FutureBuilder<Color>(
       future: WsColorService.load(workspace.id),
       initialData: AppColors.primary,
@@ -243,7 +244,7 @@ class _EmptyWorkspaceCard extends StatelessWidget {
                     color: AppColors.primary, size: 18),
                 const SizedBox(width: 8),
                 Text(
-                  'Create your first workspace',
+                  AppStrings.hCreateFirstWorkspace,
                   style: GoogleFonts.poppins(
                     fontSize: 12,
                     fontWeight: FontWeight.w600,

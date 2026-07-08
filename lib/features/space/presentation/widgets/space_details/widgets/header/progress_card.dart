@@ -2,8 +2,8 @@
 
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import '../../../../../../../core/constants/app_colors.dart';
 import '../../../../../../../core/constants/app_values.dart';
+import '../../../../../../../core/constants/app_strings.dart';
 
 class ProgressCard extends StatelessWidget {
   final double completion;
@@ -80,7 +80,7 @@ class ProgressCard extends StatelessWidget {
             ),
             const SizedBox(height: 4),
             Text(
-              'Overall completion',
+              AppStrings.spOverallCompletion,
               style: GoogleFonts.poppins(
                 fontSize: 9,
                 fontWeight: FontWeight.w500,

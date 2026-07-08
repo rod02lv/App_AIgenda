@@ -1,8 +1,8 @@
 // lib/features/space/data/models/space_model.dart
 
 import 'package:flutter/material.dart';
-import '../../../../core/theme/app_icons.dart';
 import '../../../../core/network/api_keys.dart';
+import '../../../space/utils/space_icon_mapper.dart';
 
 class SpaceModel {
   final String id;
@@ -55,7 +55,7 @@ class SpaceModel {
     return colors[id.hashCode.abs() % colors.length];
   }
 
-  String get display => AppIcons.displayFromCode(iconCode);
+  String get display => SpaceIconMapper.fromCode(iconCode)?.display ?? '📁';
 
   double get completionRate =>
       totalTasks == 0 ? 0.0 : completedTasks / totalTasks;

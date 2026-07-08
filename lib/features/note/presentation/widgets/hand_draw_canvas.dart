@@ -1,4 +1,4 @@
-// lib/features/Note/presentation/widgets/hand_draw_canvas.dart
+// lib/features/note/presentation/widgets/hand_draw_canvas.dart
 //
 // A finger-drawing canvas widget for HandDraw notes.
 // Uses GestureDetector + CustomPainter.

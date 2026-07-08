@@ -14,6 +14,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../../../../../core/constants/app_colors.dart';
+import '../../../../../core/constants/app_strings.dart';
 import '../../../../../core/constants/app_values.dart';
 
 import '../../../enums/task_priority.dart';
@@ -159,7 +160,7 @@ class _CreateTaskSheetState extends State<CreateTaskSheet> {
                       color: _accent, size: AppValues.iconSize),
                 ),
                 const SizedBox(width: AppValues.paddingSm - 1),
-                Text('Create Task',
+                Text(AppStrings.tkCreateTaskSheet,
                     style: GoogleFonts.poppins(
                         fontSize: 19,
                         fontWeight: FontWeight.w700,
@@ -395,61 +396,61 @@ class _CreateTaskSheetState extends State<CreateTaskSheet> {
             const SizedBox(height: AppValues.paddingXl - 2),
 
             // Buttons
-            Row(
-              children: [
-                Expanded(
-                  child: GestureDetector(
-                    onTap: () => Navigator.pop(context),
-                    child: Container(
-                      height: AppValues.buttonHeight - 8,
-                      decoration: BoxDecoration(
-                        color: AppColors.roleViewer.withOpacity(0.10),
-                        borderRadius: BorderRadius.circular(
-                            AppValues.radiusMd - 1),
-                        border: Border.all(
-                            color: _accent.withOpacity(0.2)),
-                      ),
-                      child: Center(
-                        child: Text('Cancel',
-                            style: GoogleFonts.poppins(
-                                fontSize: 17,
-                                fontWeight: FontWeight.w600,
-                                color: AppColors.textSecondary)),
-                      ),
-                    ),
-                  ),
-                ),
-                const SizedBox(width: AppValues.paddingSm),
-                Expanded(
-                  flex: 2,
-                  child: GestureDetector(
-                    onTap: _create,
-                    child: Container(
-                      height: AppValues.buttonHeight - 8,
-                      decoration: BoxDecoration(
-                        color: _accent,
-                        borderRadius: BorderRadius.circular(
-                            AppValues.radiusMd - 1),
-                        boxShadow: [
-                          BoxShadow(
-                            color: _accent.withOpacity(0.35),
-                            blurRadius: 16,
-                            offset: const Offset(0, 6),
-                          ),
-                        ],
-                      ),
-                      child: Center(
-                        child: Text('Create Task',
-                            style: GoogleFonts.poppins(
-                                fontSize: 17,
-                                fontWeight: FontWeight.w700,
-                                color: AppColors.white)),
-                      ),
-                    ),
-                  ),
-                ),
-              ],
-            ),
+             Row(
+               children: [
+                 Expanded(
+                   child: GestureDetector(
+                     onTap: () => Navigator.pop(context),
+                     child: Container(
+                       height: AppValues.buttonHeight - 8,
+                       decoration: BoxDecoration(
+                         color: AppColors.roleViewer.withOpacity(0.10),
+                         borderRadius: BorderRadius.circular(
+                             AppValues.radiusMd - 1),
+                         border: Border.all(
+                             color: _accent.withOpacity(0.2)),
+                       ),
+                       child: Center(
+                         child: Text(AppStrings.tkCancel,
+                             style: GoogleFonts.poppins(
+                                 fontSize: 17,
+                                 fontWeight: FontWeight.w600,
+                                 color: AppColors.textSecondary)),
+                       ),
+                     ),
+                   ),
+                 ),
+                 const SizedBox(width: AppValues.paddingSm),
+                 Expanded(
+                   flex: 2,
+                   child: GestureDetector(
+                     onTap: _create,
+                     child: Container(
+                       height: AppValues.buttonHeight - 8,
+                       decoration: BoxDecoration(
+                         color: _accent,
+                         borderRadius: BorderRadius.circular(
+                             AppValues.radiusMd - 1),
+                         boxShadow: [
+                           BoxShadow(
+                             color: _accent.withOpacity(0.35),
+                             blurRadius: 16,
+                             offset: const Offset(0, 6),
+                           ),
+                         ],
+                       ),
+                       child: Center(
+                         child: Text(AppStrings.tkCreateTaskSheet,
+                             style: GoogleFonts.poppins(
+                                 fontSize: 17,
+                                 fontWeight: FontWeight.w700,
+                                 color: AppColors.white)),
+                       ),
+                     ),
+                   ),
+                 ),
+               ],
+             ),
           ],
         ),
       ),

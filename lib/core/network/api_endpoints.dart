@@ -35,6 +35,7 @@ class ApiEndpoints {
 
   //  Workspaces - Dashboard
   static String workspaceDashboard(int id) => '/api/WorkSpaces/$id/dashboard';
+  static const String globalDashboard = '/api/WorkSpaces/dashboard';
   static String workspaceRestore(int id) => '/api/WorkSpaces/$id/restore';
 
   //  Members
@@ -65,6 +66,13 @@ class ApiEndpoints {
   static String restoreSpace(int workspaceId, String spaceId) =>
       '/api/workspaces/$workspaceId/Spaces/$spaceId/restore';
 
+  // Analytics
+  static String spaceAnalytics(int workspaceId, String spaceId) =>
+      '/api/WorkSpaces/$workspaceId/Spaces/$spaceId/analytics';
+
+  static String spaceAnalyticsExport(int workspaceId, String spaceId) =>
+      '/api/WorkSpaces/$workspaceId/Spaces/$spaceId/analytics/export';
+
   // Tasks
   static String tasks(int workspaceId, String spaceId) =>
       '/api/workspaces/$workspaceId/spaces/$spaceId/Tasks';
@@ -89,19 +97,19 @@ class ApiEndpoints {
       '/api/workspaces/$workspaceId/spaces/$spaceId/Tasks/$taskId/SubTasks';
 
   static String subTaskById(
-      int workspaceId,
-      String spaceId,
-      String taskId,
-      String subTaskId,
-      ) =>
+    int workspaceId,
+    String spaceId,
+    String taskId,
+    String subTaskId,
+  ) =>
       '/api/workspaces/$workspaceId/spaces/$spaceId/Tasks/$taskId/SubTasks/$subTaskId';
 
   static String subTaskStatus(
-      int workspaceId,
-      String spaceId,
-      String taskId,
-      String subTaskId,
-      ) =>
+    int workspaceId,
+    String spaceId,
+    String taskId,
+    String subTaskId,
+  ) =>
       '/api/workspaces/$workspaceId/spaces/$spaceId/Tasks/$taskId/SubTasks/$subTaskId/status';
 
   static String notes(int workspaceId, String spaceId) =>
@@ -109,7 +117,6 @@ class ApiEndpoints {
 
   static String noteById(int workspaceId, String spaceId, String noteId) =>
       '/api/WorkSpaces/$workspaceId/Spaces/$spaceId/Notes/$noteId';
-
 
   //  App Connections (Connect Apps / Integrations)
   // GET -> list all connections for current user
@@ -245,7 +252,6 @@ class ApiEndpoints {
 //     String subTaskId,
 //   ) =>
 //       '/api/workspaces/$workspaceId/spaces/$spaceId/Tasks/$taskId/SubTasks/$subTaskId/status';
-
 
 //   static String notes(int workspaceId, String spaceId) =>
 //       '/api/WorkSpaces/$workspaceId/Spaces/$spaceId/Notes';

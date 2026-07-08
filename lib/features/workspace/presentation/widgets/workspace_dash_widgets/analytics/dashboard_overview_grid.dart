@@ -1,26 +1,34 @@
 // lib/features/workspace/presentation/widgets/workspace_dash_widgets/dashboard_overview_grid.dart
 //
 // شبكة الـ 4 كروت (Total Tasks / New Today / Active Spaces / Collaborators)
-// البيانات جايه من WorkspaceDashboardModel.cards
+// البيانات جايه من WorkspaceDashboardModel.stats
+//
+// FIXED: `WorkspaceDashboardModel.stats` (the real, current model) only has
+// totalTasks/focusTimeHours/activeSpaces/productivityScore — there's no
+// `newTasksToday` or `activeCollaborators` field on the backend yet.
+// `newTasksToday` and `activeCollaborators` are now nullable and show "—"
+// until those fields exist, instead of requiring fabricated data.
 
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-import '../../../../../core/constants/app_colors.dart';
-import '../../../../../core/constants/app_values.dart';
+import '../../../../../../core/constants/app_colors.dart';
+import '../../../../../../core/constants/app_values.dart';
+import '../../../../../../core/constants/app_strings.dart';
+
 
 class DashboardOverviewGrid extends StatelessWidget {
   final int totalTasks;
-  final int newTasksToday;
+  final int? newTasksToday;
   final int activeSpaces;
-  final int activeCollaborators;
+  final int? activeCollaborators;
 
   const DashboardOverviewGrid({
     super.key,
     required this.totalTasks,
-    required this.newTasksToday,
+    this.newTasksToday,
     required this.activeSpaces,
-    required this.activeCollaborators,
+    this.activeCollaborators,
   });
 
   @override
@@ -33,7 +41,7 @@ class DashboardOverviewGrid extends StatelessWidget {
               child: _OverviewStatCard(
                 icon: Icons.checklist_rounded,
                 value: '$totalTasks',
-                label: 'Total Tasks',
+                label: AppStrings.wsTotalTasks,
                 color: AppColors.primary,
               ),
             ),
@@ -41,8 +49,8 @@ class DashboardOverviewGrid extends StatelessWidget {
             Expanded(
               child: _OverviewStatCard(
                 icon: Icons.add_task_rounded,
-                value: '$newTasksToday',
-                label: 'New Today',
+                value: newTasksToday != null ? '$newTasksToday' : '—',
+                label: AppStrings.wsNewToday,
                 color: AppColors.warning,
               ),
             ),
@@ -55,7 +63,7 @@ class DashboardOverviewGrid extends StatelessWidget {
               child: _OverviewStatCard(
                 icon: Icons.hub_rounded,
                 value: '$activeSpaces',
-                label: 'Active Spaces',
+                label: AppStrings.wsActiveSpaces,
                 color: AppColors.gradientBlue,
               ),
             ),
@@ -63,8 +71,9 @@ class DashboardOverviewGrid extends StatelessWidget {
             Expanded(
               child: _OverviewStatCard(
                 icon: Icons.people_alt_rounded,
-                value: '$activeCollaborators',
-                label: 'Collaborators',
+                value:
+                activeCollaborators != null ? '$activeCollaborators' : '—',
+                label: AppStrings.wsCollaborators,
                 color: AppColors.success,
               ),
             ),

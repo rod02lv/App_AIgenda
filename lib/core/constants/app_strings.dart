@@ -228,6 +228,12 @@ class AppStrings {
   static String get hWorkspaceOverviewSection => _t('hWorkspaceOverviewSection');
   static String get hCompletePercent => _t('hCompletePercent');
 
+  // --- Bottom Navigation ---
+  static String get bnHome => _t('bnHome');
+  static String get bnAnalytics => _t('bnAnalytics');
+  static String get bnWorkspaces => _t('bnWorkspaces');
+  static String get bnProfile => _t('bnProfile');
+
   // --- Space ---
   static String get spDeleteSpaceTitle => _t('spDeleteSpaceTitle');
   static String get spDeleteSpaceMessage => _t('spDeleteSpaceMessage');
@@ -412,10 +418,90 @@ class AppStrings {
   static String get prScreenLock => _t('prScreenLock');
   static String get prManageBiometricLock => _t('prManageBiometricLock');
   static String get prLightMode => _t('prLightMode');
+  static String get prCancel => _t('prCancel');
+  static String get prDone => _t('prDone');
+  static String get prUnknownUser => _t('prUnknownUser');
+  static String get prFirstNameLabel => _t('prFirstNameLabel');
+  static String get prLastNameLabel => _t('prLastNameLabel');
+  static String get prJobTitleLabel => _t('prJobTitleLabel');
+  static String get prDateOfBirthLabel => _t('prDateOfBirthLabel');
+  static String get prNotSetYet => _t('prNotSetYet');
+  static String get prNotSet => _t('prNotSet');
+  static String get prJobTitleHint => _t('prJobTitleHint');
+  static String get prSelectDateOfBirth => _t('prSelectDateOfBirth');
+  static String get prSelectDobRequired => _t('prSelectDobRequired');
+  static String get prProfileUpdatedSuccess => _t('prProfileUpdatedSuccess');
+  static String get prDiscardChanges => _t('prDiscardChanges');
+
   static String get prSwitchLightDarkMode => _t('prSwitchLightDarkMode');
   static String get prRate => _t('prRate');
   static String get prRateSuffix => _t('prRateSuffix');
   static String get prLogOut => _t('prLogOut');
+
+  // --- App Connections ---
+  static String get acConnectAppsTitle => _t('acConnectAppsTitle');
+  static String get acConnectAppsDescription => _t('acConnectAppsDescription');
+  static String get acGoogleCalendarGmail => _t('acGoogleCalendarGmail');
+  static String get acGoogleDescription => _t('acGoogleDescription');
+  static String get acProductivityTag => _t('acProductivityTag');
+  static String get acGithub => _t('acGithub');
+  static String get acGithubDescription => _t('acGithubDescription');
+  static String get acDevelopmentTag => _t('acDevelopmentTag');
+  static String get acNotion => _t('acNotion');
+  static String get acNotionDescription => _t('acNotionDescription');
+  static String get acSlack => _t('acSlack');
+  static String get acSlackDescription => _t('acSlackDescription');
+  static String get acOutlook => _t('acOutlook');
+  static String get acOutlookDescription => _t('acOutlookDescription');
+  static String get acTrello => _t('acTrello');
+  static String get acTrelloDescription => _t('acTrelloDescription');
+  static String get acComingSoonBadge => _t('acComingSoonBadge');
+  static String get acConnectedBadge => _t('acConnectedBadge');
+  static String get acNotConnectedBadge => _t('acNotConnectedBadge');
+  static String get acNotifyMe => _t('acNotifyMe');
+  static String get acDisconnect => _t('acDisconnect');
+  static String get acConnect => _t('acConnect');
+  static String get acRetry => _t('acRetry');
+
+  // --- Analytics ---
+  static String get anAnalyticsTitle => _t('anAnalyticsTitle');
+  static String get anYourWorkspaces => _t('anYourWorkspaces');
+  static String get anPreview => _t('anPreview');
+  static String get anTopPriorities => _t('anTopPriorities');
+  static String get anNoPriorityTasks => _t('anNoPriorityTasks');
+  static String get anWeeklyFocusTime => _t('anWeeklyFocusTime');
+  static String get anHTotal => _t('anHTotal');
+  static String get anNoFocusSessionsThisWeek => _t('anNoFocusSessionsThisWeek');
+  static String get anAvgFocusHours => _t('anAvgFocusHours');
+  static String get anFocusSessions => _t('anFocusSessions');
+  static String get anRecentActivity => _t('anRecentActivity');
+  static String get anViewAll => _t('anViewAll');
+  static String get anNoRecentActivityYet => _t('anNoRecentActivityYet');
+  static String get anTotalTasks => _t('anTotalTasks');
+  static String get anCompleted => _t('anCompleted');
+  static String get anInProgress => _t('anInProgress');
+  static String get anOverdue => _t('anOverdue');
+  static String get anRetry => _t('anRetry');
+  static String get anTaskBreakdown => _t('anTaskBreakdown');
+  static String get anNoTasksYetCreate => _t('anNoTasksYetCreate');
+  static String get anCrushingIt => _t('anCrushingIt');
+  static String get anSolidProgress => _t('anSolidProgress');
+  static String get anLetsGetMoreDone => _t('anLetsGetMoreDone');
+  static String get anTotalTasksCaps => _t('anTotalTasksCaps');
+  static String get anToDo => _t('anToDo');
+  static String get anTasksOverdueSingle => _t('anTasksOverdueSingle');
+  static String get anTasksOverduePlural => _t('anTasksOverduePlural');
+  static String get anAllCaughtUp => _t('anAllCaughtUp');
+  static String get anNoDueDate => _t('anNoDueDate');
+  static String get anDueInHours => _t('anDueInHours');
+  static String get anTomorrow => _t('anTomorrow');
+  static String get anInDays => _t('anInDays');
+  static String get anJustNow => _t('anJustNow');
+  static String get anMinutesAgo => _t('anMinutesAgo');
+  static String get anHoursAgo => _t('anHoursAgo');
+  static String get anYesterday => _t('anYesterday');
+  static String get anDaysAgo => _t('anDaysAgo');
+
 
   // --- Settings ---
   static String get stSettings => _t('stSettings');

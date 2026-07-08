@@ -9,33 +9,34 @@ import 'package:google_fonts/google_fonts.dart';
 
 import '../../../../../core/constants/app_colors.dart';
 import '../../../../../core/constants/app_values.dart';
+import '../../../../../core/constants/app_strings.dart';
 
 // Role card metadata — لون مخصص لكل role زي ألوان الجروبات في PermissionGroupCard
 typedef _RoleMeta = ({String label, IconData icon, String subtitle, Color color});
 
-const Map<WorkspaceRole, _RoleMeta> _roleMeta = {
+ Map<WorkspaceRole, _RoleMeta> _roleMeta = {
   WorkspaceRole.viewer: (
-    label: 'Viewer',
+    label: AppStrings.wsViewer,
     icon: Icons.visibility_outlined,
-    subtitle: 'Read only',
+    subtitle: AppStrings.wsViewerSubtitle,
     color: AppColors.roleViewer,
   ),
   WorkspaceRole.editor: (
-    label: 'Editor',
+    label: AppStrings.wsEditor,
     icon: Icons.edit_outlined,
-    subtitle: 'Can edit ',
+    subtitle: AppStrings.wsEditorSubtitle,
     color: AppColors.gradientBlue,
   ),
   WorkspaceRole.admin: (
-    label: 'Admin',
+    label: AppStrings.wsAdmin,
     icon: Icons.admin_panel_settings_outlined,
-    subtitle: 'Full access',
+    subtitle: AppStrings.wsAdminSubtitle,
     color: AppColors.accentGreen,
   ),
   WorkspaceRole.custom: (
-    label: 'Custom',
+    label: AppStrings.wsCustom,
     icon: Icons.tune_rounded,
-    subtitle: 'Manual setup',
+    subtitle: AppStrings.wsCustomSubtitle,
     color: AppColors.roleCustom,
   ),
 };
@@ -51,7 +52,7 @@ class RoleSelector extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'Quick Role',
+          AppStrings.wsQuickRole,
           style: GoogleFonts.poppins(
             fontSize: 16,
             fontWeight: FontWeight.w700,
@@ -61,7 +62,7 @@ class RoleSelector extends StatelessWidget {
         ),
         const SizedBox(height: 2),
         Text(
-          'Apply a preset or customize below.',
+          AppStrings.wsRolePresetSubtitle,
           style: GoogleFonts.poppins(
             fontSize: 13,
             fontWeight: FontWeight.w400,

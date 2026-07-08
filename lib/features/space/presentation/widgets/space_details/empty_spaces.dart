@@ -5,6 +5,7 @@ import 'package:google_fonts/google_fonts.dart';
 
 import '../../../../../core/constants/app_colors.dart';
 import '../../../../../core/constants/app_values.dart';
+import '../../../../../core/constants/app_strings.dart';
 
 class EmptySpaces extends StatelessWidget {
   final VoidCallback? onCreateTap;
@@ -35,7 +36,7 @@ class EmptySpaces extends StatelessWidget {
                 color: AppColors.white, size: 40),
           ),
           const SizedBox(height: 20),
-          Text('No Spaces Yet',
+          Text(AppStrings.spNoSpacesYet,
               style: GoogleFonts.poppins(
                   fontSize: 20,
                   fontWeight: FontWeight.w800,
@@ -43,7 +44,7 @@ class EmptySpaces extends StatelessWidget {
                   letterSpacing: -0.3)),
           const SizedBox(height: 8),
           Text(
-            'Create your first space to organize\nyour tasks_widgets and notes.',
+            AppStrings.spCreateFirstSpaceSubtitle,
             textAlign: TextAlign.center,
             style: GoogleFonts.poppins(
                 fontSize: 13.5, color: AppColors.primary, height: 1.6),
@@ -73,7 +74,7 @@ class EmptySpaces extends StatelessWidget {
                     const Icon(Icons.add_rounded,
                         color: AppColors.white, size: 18),
                     const SizedBox(width: 8),
-                    Text('Create First Space',
+                    Text(AppStrings.spCreateFirstSpace,
                         style: GoogleFonts.poppins(
                             fontSize: 14,
                             fontWeight: FontWeight.w700,

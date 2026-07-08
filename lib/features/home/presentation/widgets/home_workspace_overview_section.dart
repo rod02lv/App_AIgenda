@@ -8,6 +8,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../../../../core/constants/app_colors.dart';
+import '../../../../core/constants/app_strings.dart';
 import '../../../../core/constants/app_values.dart';
 import '../../../workspace/data/models/workspace_model.dart';
 import '../../../workspace/logic/workspace_cubit/workspace_cubit.dart';
@@ -36,7 +37,7 @@ class HomeWorkspaceOverviewSection extends StatelessWidget {
               padding: const EdgeInsets.symmetric(
                   horizontal: AppValues.horizontalPadding),
               child: Text(
-                'Workspace Overview',
+                AppStrings.hWorkspaceOverviewSection,
                 style: GoogleFonts.poppins(
                   fontSize: 15,
                   fontWeight: FontWeight.w700,
@@ -155,7 +156,7 @@ class _WsOverviewRow extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          '${(mockProgress * 100).toInt()}% Complete',
+                          '${(mockProgress * 100).toInt()}${AppStrings.hCompletePercent}',
                           style: GoogleFonts.poppins(
                             fontSize: 10,
                             fontWeight: FontWeight.w500,

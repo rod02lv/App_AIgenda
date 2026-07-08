@@ -4,7 +4,7 @@ import 'package:ajenda_app/features/space/presentation/utils/note_color_service.
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../../../../../core/constants/app_values.dart';
-import '../../../../../Note/data/models/note_model.dart';
+import '../../../../../note/data/models/note_model.dart';
 import '../../../../../../core/constants/app_colors.dart';
 
 class NotePreviewCard extends StatefulWidget {

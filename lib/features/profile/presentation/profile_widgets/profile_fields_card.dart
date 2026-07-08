@@ -6,6 +6,7 @@ import '../../../../../core/constants/app_icons.dart';
 import '../../../../../core/constants/app_text_styles.dart';
 import '../../../../../core/utils/date_utils.dart';
 import '../../../../../core/utils/validators.dart';
+import '../../../../core/constants/app_strings.dart';
 
 class ProfileFieldsCard extends StatelessWidget {
   final TextEditingController firstNameCtrl;
@@ -34,7 +35,7 @@ class ProfileFieldsCard extends StatelessWidget {
         children: [
           _EditFieldRow(
             icon: AppIcons.person,
-            label: 'FIRST NAME',
+          label: AppStrings.prFirstNameLabel,
             controller: firstNameCtrl,
             validator: AppValidators.validateUsername,
             isFirst: true,
@@ -42,16 +43,16 @@ class ProfileFieldsCard extends StatelessWidget {
           _divider(),
           _EditFieldRow(
             icon: AppIcons.person,
-            label: 'LAST NAME',
+            label: AppStrings.prLastNameLabel,
             controller: lastNameCtrl,
             validator: AppValidators.validateUsername,
           ),
           _divider(),
           _EditFieldRow(
             icon: AppIcons.work,
-            label: 'JOB TITLE',
+            label: AppStrings.prJobTitleLabel,
             controller: jobTitleCtrl,
-            hint: 'Senior Product Designer',
+            hint: AppStrings.prJobTitleHint,
           ),
           _divider(),
           _EditDateRow(
@@ -166,7 +167,7 @@ class _EditDateRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final displayValue = selectedDate != null
         ? AppDateUtils.toDisplayFormat(selectedDate!)
-        : 'Select date of birth';
+        : AppStrings.prSelectDateOfBirth;
 
     return Padding(
       // ✅ نفس padding

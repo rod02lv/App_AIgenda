@@ -1,11 +1,21 @@
 // lib/features/workspace/presentation/widgets/workspace_dash_widgets/top_priorities_card.dart
+//
+// FIXED: `tasks` is now typed as `List<WorkspaceDashboardPriorityTask>`
+// (that class lives in workspace_dashboard_model.dart — it didn't exist
+// before, which is why this didn't compile). Verify the import path below
+// actually matches where workspace_dashboard_model.dart lives in your
+// project. `priority` is now a plain non-nullable `int` straight from the
+// model (parsing/fallback already happens in `.fromJson`).
 
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-import '../../../../../core/constants/app_colors.dart';
-import '../../../../../core/constants/app_values.dart';
-import '../../../data/models/workspace_dashboard_model.dart';
+import '../../../../../../core/constants/app_colors.dart';
+import '../../../../../../core/constants/app_values.dart';
+import '../../../../../../core/constants/app_strings.dart';
+import '../../../../data/models/workspace_dashboard_model.dart';
+
+
 
 class TopPrioritiesCard extends StatelessWidget {
   final List<WorkspaceDashboardPriorityTask> tasks;
@@ -32,7 +42,7 @@ class TopPrioritiesCard extends StatelessWidget {
   }
 
   String _formatDueDate(DateTime? due) {
-    if (due == null) return 'No due date';
+    if (due == null) return AppStrings.wsNoDueDate;
     final now = DateTime.now();
     final today = DateTime(now.year, now.month, now.day);
     final dueDay = DateTime(due.year, due.month, due.day);
@@ -100,7 +110,7 @@ class TopPrioritiesCard extends StatelessWidget {
                   color: AppColors.warning, size: 18),
               const SizedBox(width: 6),
               Text(
-                'Top Priorities',
+                AppStrings.wsTopPriorities,
                 style: GoogleFonts.outfit(
                   fontSize: 16,
                   fontWeight: FontWeight.w700,
@@ -114,7 +124,7 @@ class TopPrioritiesCard extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 12),
               child: Text(
-                'No priority tasks right now 🎉',
+                AppStrings.wsNoPriorityTasks,
                 style: GoogleFonts.poppins(
                   fontSize: 12,
                   color: AppColors.textMuted,
@@ -168,7 +178,7 @@ class _PriorityRow extends StatelessWidget {
                   width: 8,
                   height: 8,
                   decoration:
-                      BoxDecoration(color: dotColor, shape: BoxShape.circle),
+                  BoxDecoration(color: dotColor, shape: BoxShape.circle),
                 ),
                 const SizedBox(width: 12),
                 Expanded(

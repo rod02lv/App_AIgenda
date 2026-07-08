@@ -1,16 +1,22 @@
 // lib/features/workspace/presentation/widgets/workspace_dash_widgets/recent_activity_card.dart
 //
+// FIXED: `activities` is now typed as `List<WorkspaceRecentActivity>` (that
+// class lives in workspace_dashboard_model.dart — it didn't exist before,
+// which is why this didn't compile). Verify the import path below actually
+// matches where workspace_dashboard_model.dart lives in your project.
+//
 // ⚠️ ملحوظة عن "accent": الباك بيرجع string ("success" / "warning" / وغيرها)
-// بس مفيش عندنا تأكيد كامل لكل القيم الممكنة. الـ mapping تحت أفضل تخمين
-// معقول (success=أخضر/تم, warning=برتقالي/تنبيه, غير كده=بنفسجي افتراضي).
-// لو الـ backend بيرجع قيم تانية، سهل تضيفيها في _iconFor/_colorFor.
+// بس مفيش عندنا تأكيد كامل لكل القيم الممكنة، ولا حتى تأكيد إن اسم الحقل
+// نفسه "accent" (شوفي الـ comment في WorkspaceRecentActivity.fromJson).
+// الـ mapping تحت أفضل تخمين معقول. لو الـ backend بيرجع قيم تانية، سهل
+// تضيفيها في _iconFor/_colorFor.
 
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-import '../../../../../core/constants/app_colors.dart';
-import '../../../../../core/constants/app_values.dart';
-import '../../../data/models/workspace_dashboard_model.dart';
+import '../../../../../../core/constants/app_colors.dart';
+import '../../../../../../core/constants/app_values.dart';
+import '../../../../data/models/workspace_dashboard_model.dart';
 
 class RecentActivityCard extends StatelessWidget {
   final List<WorkspaceRecentActivity> activities;
@@ -115,47 +121,47 @@ class RecentActivityCard extends StatelessWidget {
             )
           else
             ...activities.map((a) => Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 8),
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Container(
-                        width: 30,
-                        height: 30,
-                        decoration: BoxDecoration(
-                          color: _colorFor(a.accent),
-                          shape: BoxShape.circle,
-                        ),
-                        child: Icon(_iconFor(a.accent),
-                            color: AppColors.white, size: 15),
-                      ),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              a.message,
-                              style: GoogleFonts.poppins(
-                                fontSize: 13,
-                                fontWeight: FontWeight.w600,
-                                color: AppColors.textDark,
-                              ),
-                            ),
-                            const SizedBox(height: 2),
-                            Text(
-                              _timeAgo(a.occurredAt),
-                              style: GoogleFonts.poppins(
-                                fontSize: 11,
-                                color: AppColors.textMuted,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ],
+              padding: const EdgeInsets.symmetric(vertical: 8),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Container(
+                    width: 30,
+                    height: 30,
+                    decoration: BoxDecoration(
+                      color: _colorFor(a.accent),
+                      shape: BoxShape.circle,
+                    ),
+                    child: Icon(_iconFor(a.accent),
+                        color: AppColors.white, size: 15),
                   ),
-                )),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          a.message,
+                          style: GoogleFonts.poppins(
+                            fontSize: 13,
+                            fontWeight: FontWeight.w600,
+                            color: AppColors.textDark,
+                          ),
+                        ),
+                        const SizedBox(height: 2),
+                        Text(
+                          _timeAgo(a.occurredAt),
+                          style: GoogleFonts.poppins(
+                            fontSize: 11,
+                            color: AppColors.textMuted,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            )),
         ],
       ),
     );

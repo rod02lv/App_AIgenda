@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../../../core/constants/app_colors.dart';
 import '../../../../core/constants/app_text_styles.dart';
+import '../../../../core/constants/app_strings.dart';
 import '../../data/models/app_connection_enums.dart';
 
 /// كارت واحد في شاشة Connect Apps.
@@ -121,21 +122,21 @@ class _StatusBadge extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (isComingSoon) {
-      return const _Badge(
-        label: 'COMING SOON',
+      return _Badge(
+        label: AppStrings.acComingSoonBadge,
         background: AppColors.borderLight,
         textColor: AppColors.textMuted,
       );
     }
     if (isConnected) {
-      return const _Badge(
-        label: '• CONNECTED',
+      return _Badge(
+        label: AppStrings.acConnectedBadge,
         background: AppColors.actionBgGreen,
         textColor: AppColors.success,
       );
     }
-    return const _Badge(
-      label: 'NOT CONNECTED',
+    return _Badge(
+      label: AppStrings.acNotConnectedBadge,
       background: AppColors.surface,
       textColor: AppColors.textMuted,
     );
@@ -201,7 +202,7 @@ class _ActionButton extends StatelessWidget {
           ),
         ),
         child: Text(
-          'Notify Me',
+          AppStrings.acNotifyMe,
           style: AppTextStyles.bodySmall.copyWith(color: AppColors.textMuted),
         ),
       );
@@ -232,7 +233,7 @@ class _ActionButton extends StatelessWidget {
           ),
         ),
         child: Text(
-          'Disconnect',
+          AppStrings.acDisconnect,
           style: AppTextStyles.bodySmall.copyWith(color: AppColors.primary),
         ),
       );
@@ -250,7 +251,7 @@ class _ActionButton extends StatelessWidget {
         elevation: 0,
       ),
       child: Text(
-        'Connect',
+        AppStrings.acConnect,
         style: AppTextStyles.bodySmall.copyWith(color: AppColors.white),
       ),
     );

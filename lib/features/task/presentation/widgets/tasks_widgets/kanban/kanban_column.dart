@@ -10,6 +10,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../../../../../../core/constants/app_colors.dart';
+import '../../../../../../../core/constants/app_strings.dart';
 import '../../../../../../../core/constants/app_values.dart';
 import '../../../../data/models/task_model.dart';
 import '../task_card.dart';
@@ -138,7 +139,7 @@ class KanbanColumn extends StatelessWidget {
                             Icon(Icons.add_rounded, size: 12, color: color),
                             const SizedBox(width: 4),
                             Text(
-                              'Add task',
+                              AppStrings.tkAddTaskColumn,
                               style: GoogleFonts.poppins(
                                 fontSize: 9,
                                 fontWeight: FontWeight.w600,

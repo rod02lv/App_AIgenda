@@ -6,6 +6,7 @@ import 'package:google_fonts/google_fonts.dart';
 
 import '../../../../../core/constants/app_colors.dart';
 import '../../../../../core/constants/app_values.dart';
+import '../../../../../core/constants/app_strings.dart';
 import 'inline_role_picker.dart';
 
 /// Pure sheet — لا يعرف عن MembersCubit.
@@ -36,11 +37,11 @@ class _InviteSheetState extends State<InviteSheet> {
     final email = _emailController.text.trim();
 
     if (email.isEmpty) {
-      setState(() => _error = 'Enter an email address.');
+      setState(() => _error = AppStrings.wsEnterEmailError);
       return;
     }
     if (!email.contains('@')) {
-      setState(() => _error = 'Enter a valid email address.');
+      setState(() => _error = AppStrings.wsInvalidEmailError);
       return;
     }
 
@@ -87,7 +88,7 @@ class _InviteSheetState extends State<InviteSheet> {
           ],
           const SizedBox(height: 20),
           Text(
-            'Member Role',
+            AppStrings.wsMemberRole,
             style: GoogleFonts.poppins(
               fontSize: 15,
               fontWeight: FontWeight.w600,
@@ -151,7 +152,7 @@ class _SheetTitle extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              'Invite Member',
+              AppStrings.wsInviteMember,
               style: GoogleFonts.poppins(
                 fontSize: 17,
                 fontWeight: FontWeight.w700,
@@ -160,7 +161,7 @@ class _SheetTitle extends StatelessWidget {
               ),
             ),
             Text(
-              "They'll receive an email invite.",
+              AppStrings.wsInviteMemberSubtitle,
               style: GoogleFonts.poppins(fontSize: 11.5, color: AppColors.primary),
             ),
           ],
@@ -187,7 +188,7 @@ class _EmailField extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'Email Address',
+          AppStrings.wsEmailAddressLabel,
           style: GoogleFonts.poppins(
             fontSize: 15,
             fontWeight: FontWeight.w600,
@@ -211,7 +212,7 @@ class _EmailField extends StatelessWidget {
             autofocus: true,
             style: GoogleFonts.poppins(fontSize: 14, color: AppColors.wsHeading),
             decoration: InputDecoration(
-              hintText: 'member@example.com',
+              hintText: AppStrings.wsEmailHint,
               hintStyle: GoogleFonts.poppins(fontSize: 13, color: AppColors.textHint),
               prefixIcon: Icon(
                 Icons.email_outlined,
@@ -291,7 +292,7 @@ class _SubmitButton extends StatelessWidget {
               const Icon(Icons.send_rounded, color: Colors.white, size: 17),
               const SizedBox(width: 8),
               Text(
-                'Send Invitation',
+                AppStrings.wsSendInvitation,
                 style: GoogleFonts.outfit(
                   fontSize: 15,
                   fontWeight: FontWeight.w700,

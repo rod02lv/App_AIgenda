@@ -1,4 +1,10 @@
 // lib/features/note/domain/note_repository.dart
+//
+// UPDATED — added the Voice/Image/HandDraw params so NoteCubit can call
+// through this abstract type with them (see note_remote_data_source.dart
+// header for the full backend contract these map to).
+
+import 'dart:io';
 
 import '../../../core/models/filter_request.dart';
 import '../../../core/models/paginated_response.dart';
@@ -26,6 +32,14 @@ abstract class NoteRepository {
     String? plainText,
     String? htmlContent,
     String? richTextJson,
+    String? voiceTranscriptText,
+    File? audioFile,
+    int? audioDurationSeconds,
+    String? imageCaption,
+    String? imageOcrText,
+    List<File>? imageFiles,
+    String? handDrawJson,
+    String? handDrawExtractedText,
   });
 
   Future<void> updateNote({
@@ -38,6 +52,14 @@ abstract class NoteRepository {
     String? plainText,
     String? htmlContent,
     String? richTextJson,
+    String? voiceTranscriptText,
+    File? audioFile,
+    int? audioDurationSeconds,
+    String? imageCaption,
+    String? imageOcrText,
+    List<File>? imageFiles,
+    String? handDrawJson,
+    String? handDrawExtractedText,
   });
 
   Future<void> deleteNote(

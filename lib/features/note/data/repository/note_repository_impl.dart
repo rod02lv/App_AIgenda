@@ -1,4 +1,12 @@
 // lib/features/note/data/repositories/note_repository_impl.dart
+//
+// UPDATED — threads the new Voice/Image/HandDraw params through to
+// NoteRemoteDataSource. Also update `NoteRepository` (the abstract class in
+// domain/note_repository.dart) with the same new optional params on
+// `createNote`/`updateNote`, or Dart will complain about the `@override`
+// signature no longer matching.
+
+import 'dart:io';
 
 import '../../../../core/models/filter_request.dart';
 import '../../../../core/models/paginated_response.dart';
@@ -35,6 +43,14 @@ class NoteRepositoryImpl implements NoteRepository {
     String? plainText,
     String? htmlContent,
     String? richTextJson,
+    String? voiceTranscriptText,
+    File? audioFile,
+    int? audioDurationSeconds,
+    String? imageCaption,
+    String? imageOcrText,
+    List<File>? imageFiles,
+    String? handDrawJson,
+    String? handDrawExtractedText,
   }) => remote.createNote(
     workspaceId:  workspaceId,
     spaceId:      spaceId,
@@ -44,6 +60,14 @@ class NoteRepositoryImpl implements NoteRepository {
     plainText:    plainText,
     htmlContent:  htmlContent,
     richTextJson: richTextJson,
+    voiceTranscriptText: voiceTranscriptText,
+    audioFile: audioFile,
+    audioDurationSeconds: audioDurationSeconds,
+    imageCaption: imageCaption,
+    imageOcrText: imageOcrText,
+    imageFiles: imageFiles,
+    handDrawJson: handDrawJson,
+    handDrawExtractedText: handDrawExtractedText,
   );
 
   @override
@@ -52,11 +76,19 @@ class NoteRepositoryImpl implements NoteRepository {
     required String spaceId,
     required String noteId,
     required String title,
-    String type = 'Text',      // [FIX] مش nullable
-    bool isPinned = false,     // [FIX] مش nullable
+    String type = 'Text',
+    bool isPinned = false,
     String? plainText,
     String? htmlContent,
     String? richTextJson,
+    String? voiceTranscriptText,
+    File? audioFile,
+    int? audioDurationSeconds,
+    String? imageCaption,
+    String? imageOcrText,
+    List<File>? imageFiles,
+    String? handDrawJson,
+    String? handDrawExtractedText,
   }) => remote.updateNote(
     workspaceId:  workspaceId,
     spaceId:      spaceId,
@@ -67,6 +99,14 @@ class NoteRepositoryImpl implements NoteRepository {
     plainText:    plainText,
     htmlContent:  htmlContent,
     richTextJson: richTextJson,
+    voiceTranscriptText: voiceTranscriptText,
+    audioFile: audioFile,
+    audioDurationSeconds: audioDurationSeconds,
+    imageCaption: imageCaption,
+    imageOcrText: imageOcrText,
+    imageFiles: imageFiles,
+    handDrawJson: handDrawJson,
+    handDrawExtractedText: handDrawExtractedText,
   );
 
   @override

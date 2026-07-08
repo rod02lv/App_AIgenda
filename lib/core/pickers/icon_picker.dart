@@ -2,21 +2,22 @@
 
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import '../theme/app_icons.dart';
 import '../theme/app_colors.dart';
 
-class IconPicker extends StatelessWidget {
-  final List<AppIcon> icons;
+/// Generic icon picker that works with any icon model
+/// The icon model must have 'code' and 'display' properties
+class IconPicker<T extends dynamic> extends StatelessWidget {
+  final List<T> icons;
   final String selectedCode;
-  final Color accentColor;          // ← Color مش String
-  final ValueChanged<AppIcon> onSelected;
+  final Color accentColor;
+  final ValueChanged<T> onSelected;
   final String title;
 
   const IconPicker({
     super.key,
     required this.icons,
     required this.selectedCode,
-    required this.accentColor,      // ←
+    required this.accentColor,
     required this.onSelected,
     this.title = 'Choose Icon',
   });
@@ -60,35 +61,37 @@ class IconPicker extends StatelessWidget {
                 crossAxisSpacing: 10,
               ),
               itemCount: icons.length,
-              itemBuilder: (ctx, i) {
-                final item = icons[i];
-                final isSelected = item.code == selectedCode;
+               itemBuilder: (ctx, i) {
+                 final item = icons[i];
+                 final itemCode = (item as dynamic).code as String;
+                 final itemDisplay = (item as dynamic).display as String;
+                 final isSelected = itemCode == selectedCode;
 
-                return GestureDetector(
-                  onTap: () {
-                    onSelected(item);
-                    Navigator.pop(ctx);
-                  },
-                  child: AnimatedContainer(
-                    duration: const Duration(milliseconds: 180),
-                    decoration: BoxDecoration(
-                      color: isSelected
-                          ? accent.withOpacity(0.12)
-                          : AppColors.background,
-                      borderRadius: BorderRadius.circular(8),
-                      border: Border.all(
-                        color: isSelected ? accent : Colors.transparent,
-                        width: 2,
-                      ),
-                    ),
-                    alignment: Alignment.center,
-                    child: Text(
-                      item.display,
-                      style: const TextStyle(fontSize: 26),
-                    ),
-                  ),
-                );
-              },
+                 return GestureDetector(
+                   onTap: () {
+                     onSelected(item);
+                     Navigator.pop(ctx);
+                   },
+                   child: AnimatedContainer(
+                     duration: const Duration(milliseconds: 180),
+                     decoration: BoxDecoration(
+                       color: isSelected
+                           ? accent.withValues(alpha: 0.12)
+                           : AppColors.background,
+                       borderRadius: BorderRadius.circular(8),
+                       border: Border.all(
+                         color: isSelected ? accent : Colors.transparent,
+                         width: 2,
+                       ),
+                     ),
+                     alignment: Alignment.center,
+                     child: Text(
+                       itemDisplay,
+                       style: const TextStyle(fontSize: 26),
+                     ),
+                   ),
+                 );
+               },
             ),
           ),
         ],

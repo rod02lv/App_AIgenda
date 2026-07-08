@@ -10,7 +10,8 @@ import 'package:google_fonts/google_fonts.dart';
 import '../../../../../../config/routes/route_names.dart';
 import '../../../../../../core/constants/app_colors.dart';
 import '../../../../../../core/constants/app_values.dart';
-import '../../../../../../core/theme/app_icons.dart';
+import '../../../../../../core/constants/app_strings.dart';
+import '../../../../../workspace/utils/workspace_icon_mapper.dart';
 import '../../../../../workspace/data/models/workspace_model.dart';
 import '../shared/ws_handle.dart';
 import '../shared/ws_action_row.dart';
@@ -35,7 +36,7 @@ class WsActionsSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final emoji = AppIcons.displayFromCode(workspace.iconCode);
+    final emoji = WorkspaceIconMapper.fromCode(workspace.iconCode)?.display ?? '💼';
 
     return Container(
       decoration: const BoxDecoration(
@@ -113,7 +114,7 @@ class WsActionsSheet extends StatelessWidget {
             BorderRadius.circular(AppValues.paddingXs),
           ),
           child: Text(
-            isOwner ? 'Owner' : 'Member',
+            isOwner ? AppStrings.wsOwnerBadge : AppStrings.wsMemberBadge,
             style: GoogleFonts.poppins(
               fontSize: 11,
               fontWeight: FontWeight.w600,
@@ -130,8 +131,8 @@ class WsActionsSheet extends StatelessWidget {
       icon: Icons.edit_outlined,
       iconColor: AppColors.gradientBlue,
       iconBg: AppColors.gradientBlue.withOpacity(0.1),
-      label: 'Edit Workspace',
-      sub: 'Change name, icon or color',
+      label: AppStrings.wsEditWorkspace,
+      sub: AppStrings.wsChangeNameIcon,
       onTap: () {
         Navigator.of(context).pop();
         onEditTap?.call();
@@ -141,8 +142,8 @@ class WsActionsSheet extends StatelessWidget {
       icon: Icons.people_outline_rounded,
       iconColor: AppColors.success,
       iconBg: AppColors.success.withOpacity(0.1),
-      label: 'Manage Members',
-      sub: 'View and invite team',
+      label: AppStrings.wsManageMembers,
+      sub: AppStrings.wsViewAndInviteTeam,
       onTap: () {
         Navigator.of(context).pop();
         context.push(RouteNames.members, extra: {
@@ -157,8 +158,8 @@ class WsActionsSheet extends StatelessWidget {
       icon: Icons.delete_outline_rounded,
       iconColor: AppColors.error,
       iconBg: AppColors.error.withOpacity(0.1),
-      label: 'Delete Workspace',
-      sub: 'Cannot be undone',
+      label: AppStrings.wsDeleteWorkspace,
+      sub: AppStrings.wsCannotBeUndone,
       isDestructive: true,
       onTap: () {
         Navigator.of(context).pop();
@@ -172,8 +173,8 @@ class WsActionsSheet extends StatelessWidget {
       icon: Icons.people_outline_rounded,
       iconColor: AppColors.primary,
       iconBg: AppColors.primary.withOpacity(0.08),
-      label: 'View Members',
-      sub: "See who's in this workspace",
+      label: AppStrings.wsViewMembers,
+      sub: AppStrings.wsSeeWhoInWorkspace,
       onTap: () {
         Navigator.of(context).pop();
         context.push(RouteNames.members, extra: {
@@ -188,8 +189,8 @@ class WsActionsSheet extends StatelessWidget {
       icon: Icons.logout_rounded,
       iconColor: AppColors.warning,
       iconBg: AppColors.warning.withOpacity(0.1),
-      label: 'Leave Workspace',
-      sub: 'You will lose access',
+      label: AppStrings.wsLeaveWorkspace,
+      sub: AppStrings.wsLeaveWorkspaceSubtitle,
       onTap: () {
         Navigator.of(context).pop();
         onLeaveTap?.call();

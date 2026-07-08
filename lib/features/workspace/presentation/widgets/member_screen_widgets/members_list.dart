@@ -8,6 +8,7 @@ import 'package:google_fonts/google_fonts.dart';
 
 import '../../../../../../config/routes/route_names.dart';
 import '../../../../../../core/constants/app_colors.dart';
+import '../../../../../../core/constants/app_strings.dart';
 import '../../../data/models/member_model.dart';
 
 class MembersList extends StatelessWidget {
@@ -60,7 +61,7 @@ class _MemberCard extends StatelessWidget {
   }
 
   String get _roleAndPermissionsLabel {
-    final roleLabel = member.isOwner ? 'Owner' : 'Member';
+    final roleLabel = member.isOwner ? AppStrings.wsOwnerBadge : AppStrings.wsMemberBadge;
     final count = member.permissions.length;
     return '$roleLabel · $count permission${count == 1 ? '' : 's'}';
   }

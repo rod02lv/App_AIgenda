@@ -44,7 +44,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
       builder: (_) => ProfileLogoutSheet(
-        fullName: profile?.fullName ?? 'User',
+        fullName: profile?.fullName ?? AppStrings.prUnknownUser,
         email: profile?.email ?? '',
         imageUrl: profile?.profileImage,
         initials: profile?.initials ?? 'U',

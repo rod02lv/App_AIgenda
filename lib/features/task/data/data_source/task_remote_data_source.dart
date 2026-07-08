@@ -46,7 +46,10 @@ class TaskRemoteDataSource {
       data: {
         ApiKeys.title: title,
         ApiKeys.description: description,
-        ApiKeys.priority: priority+1,
+        // FIXED: was `priority+1`. The real backend TaskPriority enum is
+        // 0=Low/1=Medium/2=High/3=Critical (confirmed via Swagger) and our
+        // TaskPriority enum's indices now match that exactly — no offset.
+        ApiKeys.priority: priority,
         ApiKeys.dueDate: dueDate?.toIso8601String(),
       },
     );
@@ -68,7 +71,8 @@ class TaskRemoteDataSource {
       data: {
         ApiKeys.title: title,
         ApiKeys.description: description,
-        ApiKeys.priority: priority+1,
+        // FIXED: same as createTask above — no more +1.
+        ApiKeys.priority: priority,
         ApiKeys.dueDate: dueDate?.toIso8601String(),
       },
     );
@@ -142,7 +146,8 @@ class TaskRemoteDataSource {
       data: {
         ApiKeys.title: title,
         ApiKeys.description: description,
-        ApiKeys.priority: priority + 1,
+        // FIXED: same as createTask above — no more +1.
+        ApiKeys.priority: priority,
         ApiKeys.dueDate: dueDate?.toIso8601String(),
       },
     );

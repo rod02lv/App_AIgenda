@@ -1,6 +1,11 @@
 import 'package:ajenda_app/core/constants/app_colors.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+
 import 'config/dependency_injection.dart';
+import 'config/localization/locale_cubit.dart';
+import 'config/localization/locale_state.dart';
 import 'config/routes/app_routers.dart';
 import 'core/constants/app_text_styles.dart';
 import 'core/constants/app_values.dart';
@@ -9,24 +14,43 @@ import 'core/constants/app_widget_styles.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  setupDependencyInjection();
-  runApp(const MyApp());
+  await setupDependencyInjection();
+
+  // Load the saved language BEFORE the first frame, so there's no flash
+  // of the wrong language (or raw translation keys) on startup.
+  final localeCubit = LocaleCubit();
+  await localeCubit.init();
+
+  runApp(MyApp(localeCubit: localeCubit));
 }
 
 class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+  final LocaleCubit localeCubit;
+  const MyApp({super.key, required this.localeCubit});
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp.router(
-      debugShowCheckedModeBanner: false,
-      routerConfig: appRouter,
-      title: 'Flutter Demo',
-      theme: ThemeData(
-        // colorScheme: AppColors.white,
+    return BlocProvider.value(
+      value: localeCubit,
+      child: BlocBuilder<LocaleCubit, LocaleState>(
+        builder: (context, state) {
+          return MaterialApp.router(
+            debugShowCheckedModeBanner: false,
+            routerConfig: appRouter,
+            title: 'AIGENDA',
+            locale: state.locale,
+            supportedLocales: const [Locale('en'), Locale('ar')],
+            localizationsDelegates: const [
+              GlobalMaterialLocalizations.delegate,
+              GlobalWidgetsLocalizations.delegate,
+              GlobalCupertinoLocalizations.delegate,
+            ],
+            theme: ThemeData(
+              // colorScheme: AppColors.white,
+            ),
+          );
+        },
       ),
-
-      // home: const MyHomePage(title: 'Flutter Demo Home Page'),
     );
   }
 }
@@ -348,3 +372,4 @@ class HomeScreen extends StatelessWidget {
     );
   }
 }
+

@@ -5,12 +5,14 @@ import 'package:google_fonts/google_fonts.dart';
 
 import '../../../../../core/constants/app_colors.dart';
 import '../../../../../core/constants/app_values.dart';
+import '../../../../../core/constants/app_strings.dart';
 
 class HeaderActionsSheet extends StatelessWidget {
   final String workspaceName;
   final bool isOwner;
   final bool canManageMembers;
   final VoidCallback onManageMembers;
+  final VoidCallback onAnalytics;
   final VoidCallback onDelete;
   final VoidCallback onLeave;
 
@@ -20,6 +22,7 @@ class HeaderActionsSheet extends StatelessWidget {
     required this.isOwner,
     required this.canManageMembers,
     required this.onManageMembers,
+    required this.onAnalytics,
     required this.onDelete,
     required this.onLeave,
   });
@@ -64,21 +67,33 @@ class HeaderActionsSheet extends StatelessWidget {
             _SheetActionRow(
               icon: Icons.people_outline_rounded,
               iconColor: AppColors.success,
-              label: 'Manage Members',
-              sub: 'View and invite team members',
+              label: AppStrings.wsManageMembers,
+              sub: AppStrings.wsManageMembersSubtitle,
               onTap: () {
                 Navigator.pop(context);
                 onManageMembers();
               },
             ),
 
+          // Analytics
+          _SheetActionRow(
+            icon: Icons.analytics_outlined,
+            iconColor: AppColors.primary,
+            label: AppStrings.wsAnalytics,
+            sub: AppStrings.wsAnalyticsSubtitle,
+            onTap: () {
+              Navigator.pop(context);
+              onAnalytics();
+            },
+          ),
+
           // Delete (owner only)
           if (isOwner)
             _SheetActionRow(
               icon: Icons.delete_outline_rounded,
               iconColor: AppColors.error,
-              label: 'Delete Workspace',
-              sub: 'Permanently remove this workspace',
+              label: AppStrings.wsDeleteWorkspace,
+              sub: AppStrings.wsDeleteWorkspaceSubtitle,
               isDestructive: true,
               onTap: () {
                 Navigator.pop(context);
@@ -91,8 +106,8 @@ class HeaderActionsSheet extends StatelessWidget {
             _SheetActionRow(
               icon: Icons.logout_rounded,
               iconColor: AppColors.warning,
-              label: 'Leave Workspace',
-              sub: 'You will lose access',
+              label: AppStrings.wsLeaveWorkspace,
+              sub: AppStrings.wsLeaveWorkspaceSubtitle,
               onTap: () {
                 Navigator.pop(context);
                 onLeave();

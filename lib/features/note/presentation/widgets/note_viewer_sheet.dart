@@ -1,4 +1,4 @@
-// lib/features/Note/presentation/widgets/note_viewer_sheet.dart
+// lib/features/note/presentation/widgets/note_viewer_sheet.dart
 //
 // Read-only viewer for a NoteModel.
 // Shows full content; has an "Edit" button that opens the edit sheet.
@@ -41,10 +41,10 @@ class NoteViewerSheet extends StatelessWidget {
 
   String _typeName() {
     switch (note.type) {
-      case 'Voice':    return 'Voice Note';
-      case 'Image':    return 'Image Note';
+      case 'Voice':    return 'Voice note';
+      case 'Image':    return 'Image note';
       case 'HandDraw': return 'Drawing';
-      default:         return 'Text Note';
+      default:         return 'Text note';
     }
   }
 
@@ -186,7 +186,7 @@ class NoteViewerSheet extends StatelessWidget {
                               color: Colors.white, size: 16),
                           const SizedBox(width: 8),
                           Text(
-                            'Edit Note',
+                            'Edit note',
                             style: GoogleFonts.poppins(
                                 fontSize: 14,
                                 fontWeight: FontWeight.w700,

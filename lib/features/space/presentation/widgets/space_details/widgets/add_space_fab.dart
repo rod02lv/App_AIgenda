@@ -5,6 +5,7 @@ import 'package:google_fonts/google_fonts.dart';
 
 import '../../../../../../core/constants/app_colors.dart';
 import '../../../../../../core/constants/app_values.dart';
+import '../../../../../../core/constants/app_strings.dart';
 
 class AddSpaceFAB extends StatelessWidget {
   final VoidCallback onTap;
@@ -33,11 +34,12 @@ class AddSpaceFAB extends StatelessWidget {
           children: [
             const Icon(Icons.add_rounded, color: AppColors.white, size: 20),
             const SizedBox(width: 7),
-            Text('New Space',
+            Text(AppStrings.spNewSpace,
                 style: GoogleFonts.poppins(
                     fontSize: 13.5,
                     fontWeight: FontWeight.w700,
                     color: AppColors.white)),
+
           ],
         ),
       ),

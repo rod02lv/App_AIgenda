@@ -14,7 +14,9 @@ class SubTaskModel {
   factory SubTaskModel.fromJson(Map<String, dynamic> json) {
     return SubTaskModel(
       id: json[ApiKeys.id].toString(),
-      title: json[ApiKeys.title],
+      title: json[ApiKeys.title] is String
+          ? json[ApiKeys.title]
+          : (json[ApiKeys.title]?.toString() ?? ''),
       isCompleted: json[ApiKeys.isCompleted] ?? false,
     );
   }

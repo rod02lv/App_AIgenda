@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../../../../core/constants/app_colors.dart';
 import '../../../../../core/constants/app_values.dart';
+import '../../../../../core/constants/app_strings.dart';
 import 'widgets/analytics/section_header.dart';
 import 'widgets/analytics/progress_row.dart';
 import 'widgets/analytics/priority_chip.dart';
@@ -39,7 +40,7 @@ class AnalyticsTab extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const SectionHeader(title: 'Progress Overview', icon: Icons.trending_up_rounded),
+          SectionHeader(title: AppStrings.spProgressOverview, icon: Icons.trending_up_rounded),
           SizedBox(height: AppValues.paddingSm),
           Container(
             padding: EdgeInsets.all(AppValues.paddingXl - 4),
@@ -79,7 +80,7 @@ class AnalyticsTab extends StatelessWidget {
                               color: accentColor,
                             ),
                           ),
-                          Text('Done',
+                          Text(AppStrings.spDone,
                             style: GoogleFonts.poppins(
                               fontSize: 10, color: AppColors.textMuted,
                             ),
@@ -94,11 +95,11 @@ class AnalyticsTab extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      ProgressRow(label: 'To Do', value: todo, total: total, color: AppColors.error),
+                      ProgressRow(label: AppStrings.spToDo, value: todo, total: total, color: AppColors.error),
                       const SizedBox(height: AppValues.paddingSm - 2),
-                      ProgressRow(label: 'In Progress', value: inProgress, total: total, color: AppColors.warning),
+                      ProgressRow(label: AppStrings.spInProgress, value: inProgress, total: total, color: AppColors.warning),
                       const SizedBox(height: AppValues.paddingSm - 2),
-                      ProgressRow(label: 'Done', value: done, total: total, color: AppColors.success),
+                      ProgressRow(label: AppStrings.spDone, value: done, total: total, color: AppColors.success),
                     ],
                   ),
                 ),
@@ -106,19 +107,19 @@ class AnalyticsTab extends StatelessWidget {
             ),
           ),
           const SizedBox(height: AppValues.paddingXl),
-          const SectionHeader(title: 'Priority Distribution', icon: Icons.flag_rounded),
+          SectionHeader(title: AppStrings.spPriorityDistribution, icon: Icons.flag_rounded),
           const SizedBox(height: AppValues.paddingSm),
           Row(
             children: [
-              PriorityChip(label: 'High', count: high, color: AppColors.error, total: total),
+              PriorityChip(label: AppStrings.spHigh, count: high, color: AppColors.error, total: total),
               const SizedBox(width: AppValues.paddingSm - 2),
-              PriorityChip(label: 'Medium', count: medium, color: AppColors.warning, total: total),
+              PriorityChip(label: AppStrings.spMedium, count: medium, color: AppColors.warning, total: total),
               const SizedBox(width: AppValues.paddingSm - 2),
-              PriorityChip(label: 'Low', count: low, color: AppColors.success, total: total),
+              PriorityChip(label: AppStrings.spLow, count: low, color: AppColors.success, total: total),
             ],
           ),
           const SizedBox(height: AppValues.paddingXl),
-          const SectionHeader(title: 'Activity This Week', icon: Icons.calendar_today_rounded),
+          SectionHeader(title: AppStrings.spActivityThisWeek, icon: Icons.calendar_today_rounded),
           const SizedBox(height: AppValues.paddingSm),
           Container(
             padding: const EdgeInsets.all(AppValues.paddingLg),
@@ -137,7 +138,7 @@ class AnalyticsTab extends StatelessWidget {
               children: [
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
+                  children: [AppStrings.spMon, AppStrings.spTue, AppStrings.spWed, AppStrings.spThu, AppStrings.spFri, AppStrings.spSat, AppStrings.spSun]
                     .asMap()
                     .entries
                     .map((e) {
@@ -168,7 +169,7 @@ class AnalyticsTab extends StatelessWidget {
                     }).toList(),
                 ),
                 const SizedBox(height: AppValues.paddingSm - 2),
-                Text('Coming soon — real data from API',
+                Text(AppStrings.spActivityPlaceholder,
                   style: GoogleFonts.poppins(
                     fontSize: 11, color: AppColors.textMuted,
                   ),
@@ -177,7 +178,7 @@ class AnalyticsTab extends StatelessWidget {
             ),
           ),
           const SizedBox(height: AppValues.paddingXl),
-          const SectionHeader(title: 'Quick Stats', icon: Icons.bar_chart_rounded),
+           SectionHeader(title: AppStrings.spQuickStats, icon: Icons.bar_chart_rounded),
           const SizedBox(height: AppValues.paddingSm),
           GridView.count(
             crossAxisCount: 2,
@@ -187,10 +188,10 @@ class AnalyticsTab extends StatelessWidget {
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),
             children: [
-              StatTile(icon: Icons.task_alt_rounded, value: '$total', label: 'Total Tasks', color: accentColor),
-              StatTile(icon: Icons.check_circle_rounded, value: '$done', label: 'Completed', color: AppColors.success),
-              StatTile(icon: Icons.timelapse_rounded, value: '$inProgress', label: 'In Progress', color: AppColors.warning),
-              StatTile(icon: Icons.pending_rounded, value: '$todo', label: 'Pending', color: AppColors.error),
+              StatTile(icon: Icons.task_alt_rounded, value: '$total', label: AppStrings.spTotalTasks, color: accentColor),
+              StatTile(icon: Icons.check_circle_rounded, value: '$done', label: AppStrings.spCompleted, color: AppColors.success),
+              StatTile(icon: Icons.timelapse_rounded, value: '$inProgress', label: AppStrings.spInProgress, color: AppColors.warning),
+              StatTile(icon: Icons.pending_rounded, value: '$todo', label: AppStrings.spPending, color: AppColors.error),
             ],
           ),
         ],

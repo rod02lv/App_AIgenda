@@ -143,7 +143,7 @@ class AppWidgetStyles {
   );
 
 
-  // CTA Button (Add Task / Add Note)
+  // CTA Button (Add Task / Add note)
 
   static BoxDecoration ctaButton(Color accentColor) => BoxDecoration(
     gradient: LinearGradient(

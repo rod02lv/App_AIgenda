@@ -2,18 +2,25 @@
 //
 // كارت الـ Weekly Focus Time (bar chart + avg hours + focus sessions).
 //
-// ⚠️ ملحوظة: WorkspaceDashboardModel.cards (بتاعة GET /api/WorkSpaces/{Id}/dashboard)
-// معندهاش field لعدد الـ "Focus Sessions" (زي ما موجود في السكرين شاشة "14 total").
-// الـ field ده موجود بس في endpoint التاني (الـ Global "Get-All Dashboard" -
-// focusSessionsThisWeek). لحد ما الباك يضيفوها هنا، الـ widget بتاخد
-// focusSessions كـ int? اختياري وبتعرض "—" لو null.
+// FIXED: `days` is now typed as `List<WorkspaceFocusDay>` (that class lives
+// in workspace_dashboard_model.dart — it didn't exist before, which is why
+// this didn't compile). Verify the import path below actually matches
+// where workspace_dashboard_model.dart lives in your project.
+//
+// ⚠️ ملحوظة: WorkspaceDashboardModel.stats معندهاش field لعدد الـ
+// "Focus Sessions" ولا لمتوسط الساعات (averageFocusHoursPerDay) —
+// averageFocusHoursPerDay دلوقتي بيتحسب في الشاشة نفسها من الـ days
+// (متوسط حقيقي، مش مختلق). focusSessions لسه معندناش مصدر بيانات ليها
+// خالص فبتفضل نفس المعاملة القديمة: int? اختياري وبتعرض "—" لو null.
 
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-import '../../../../../core/constants/app_colors.dart';
-import '../../../../../core/constants/app_values.dart';
-import '../../../data/models/workspace_dashboard_model.dart';
+import '../../../../../../core/constants/app_colors.dart';
+import '../../../../../../core/constants/app_values.dart';
+import '../../../../../../core/constants/app_strings.dart';
+import '../../../../data/models/workspace_dashboard_model.dart';
+
 
 class WeeklyFocusTimeCard extends StatelessWidget {
   final List<WorkspaceFocusDay> days;
@@ -55,7 +62,7 @@ class WeeklyFocusTimeCard extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                'Weekly Focus Time',
+                AppStrings.wsWeeklyFocusTime,
                 style: GoogleFonts.outfit(
                   fontSize: 16,
                   fontWeight: FontWeight.w700,
@@ -64,13 +71,13 @@ class WeeklyFocusTimeCard extends StatelessWidget {
               ),
               Container(
                 padding:
-                    const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                 decoration: BoxDecoration(
                   color: AppColors.primary.withOpacity(0.10),
                   borderRadius: BorderRadius.circular(20),
                 ),
                 child: Text(
-                  '${totalHours.toStringAsFixed(totalHours.truncateToDouble() == totalHours ? 0 : 1)}h Total',
+                  '${totalHours.toStringAsFixed(totalHours.truncateToDouble() == totalHours ? 0 : 1)}${AppStrings.wsHTotal}',
                   style: GoogleFonts.outfit(
                     fontSize: 12,
                     fontWeight: FontWeight.w700,
@@ -86,7 +93,7 @@ class WeeklyFocusTimeCard extends StatelessWidget {
               padding: const EdgeInsets.symmetric(vertical: 24),
               child: Center(
                 child: Text(
-                  'No focus sessions this week yet',
+                  AppStrings.wsNoFocusSessionsYet,
                   style: GoogleFonts.poppins(
                     fontSize: 12,
                     color: AppColors.textMuted,
@@ -148,15 +155,15 @@ class WeeklyFocusTimeCard extends StatelessWidget {
             children: [
               Expanded(
                 child: _FooterStat(
-                  label: 'AVG FOCUS HOURS',
+                  label: AppStrings.wsAvgFocusHours,
                   value:
-                      '${averageFocusHoursPerDay.toStringAsFixed(1)}h / day',
+                  '${averageFocusHoursPerDay.toStringAsFixed(1)}h / day',
                 ),
               ),
               Container(width: 1, height: 30, color: AppColors.cardBorder),
               Expanded(
                 child: _FooterStat(
-                  label: 'FOCUS SESSIONS',
+                  label: AppStrings.wsFocusSessions,
                   value: focusSessions != null ? '$focusSessions total' : '—',
                 ),
               ),

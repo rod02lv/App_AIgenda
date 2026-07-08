@@ -10,6 +10,7 @@ import '../../logic/app_connections_cubit/app_connections_state.dart';
 import '../widgets/connect_apps_header.dart';
 import '../widgets/connection_card.dart';
 import 'package:go_router/go_router.dart';
+import '../../../../core/constants/app_strings.dart';
 
 class ConnectAppsScreen extends StatelessWidget {
   const ConnectAppsScreen({super.key});
@@ -38,7 +39,7 @@ class _ConnectAppsBody extends StatelessWidget {
           icon: const Icon(Icons.arrow_back_ios_new_rounded, color: AppColors.textPrimary, size: 20),
           onPressed: () => context.pop(),
         ),
-        title: Text('Connect Apps', style: AppTextStyles.titleMedium),
+        title: Text(AppStrings.acConnectAppsTitle, style: AppTextStyles.titleMedium),
         centerTitle: true,
       ),
       body: SafeArea(
@@ -180,37 +181,33 @@ class _ConnectionsGrid extends StatelessWidget {
       ),
 
       // ── Coming Soon ──
-      const ConnectionCard(
+      ConnectionCard(
         icon: Icons.description_outlined,
         iconColor: Color(0xFF000000),
-        title: 'Notion',
-        description:
-        'Seamlessly import pages and databases from Notion to your project workspace.',
-        tagLabel: 'Productivity',
+        title: AppStrings.acNotion,
+        description: AppStrings.acNotionDescription,
+        tagLabel: AppStrings.acProductivityTag,
       ),
-      const ConnectionCard(
+      ConnectionCard(
         icon: Icons.chat_bubble_outline_rounded,
         iconColor: Color(0xFF4A154B),
-        title: 'Slack',
-        description:
-        'Get real-time notifications in your channels and create tasks directly from messages.',
-        tagLabel: 'Popular integration',
+        title: AppStrings.acSlack,
+        description: AppStrings.acSlackDescription,
+        tagLabel: AppStrings.acDevelopmentTag,
       ),
-      const ConnectionCard(
+      ConnectionCard(
         icon: Icons.mail_outline_rounded,
         iconColor: Color(0xFF0078D4),
-        title: 'Outlook & MS Teams',
-        description:
-        'Collaborate and sync your mail and meetings if your workspace runs on Microsoft 365.',
-        tagLabel: 'Collaboration',
+        title: AppStrings.acOutlook,
+        description: AppStrings.acOutlookDescription,
+        tagLabel: AppStrings.acProductivityTag,
       ),
-      const ConnectionCard(
+      ConnectionCard(
         icon: Icons.view_kanban_outlined,
         iconColor: Color(0xFF0079BF),
-        title: 'Trello',
-        description:
-        'Bring your existing Trello boards and cards into your Ai Genda tasks.',
-        tagLabel: 'Task management',
+        title: AppStrings.acTrello,
+        description: AppStrings.acTrelloDescription,
+        tagLabel: AppStrings.acProductivityTag,
       ),
     ];
 
@@ -254,7 +251,7 @@ class _ErrorView extends StatelessWidget {
               style: ElevatedButton.styleFrom(
                 backgroundColor: AppColors.primary,
               ),
-              child: const Text('Retry'),
+              child: Text(AppStrings.acRetry),
             ),
           ],
         ),

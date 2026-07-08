@@ -1,4 +1,16 @@
 // lib/features/note/logic/note_cubit/note_cubit.dart
+//
+// UPDATED — createNoteAndReturn/updateNote now accept the Voice/Image/
+// HandDraw params `note_remote_data_source.dart` needs. `togglePin` now
+// guards against Voice/Image notes: the backend re-validates and rebuilds
+// `Assets` on every update (see note_remote_data_source.dart header), so a
+// pin toggle without re-sending the original file would be rejected by the
+// API with `VoiceAssetRequired`/`ImageAssetRequired`. Rather than fail
+// silently, this throws a clear error the UI can show — Text and HandDraw
+// notes don't need a file, so pin-toggle still works for those exactly as
+// before.
+
+import 'dart:io';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -46,9 +58,21 @@ class NoteCubit extends Cubit<NoteState> {
     required String title,
     String type = 'Text',
     bool isPinned = false,
+    // Text
     String? plainText,
     String? htmlContent,
     String? richTextJson,
+    // Voice
+    String? voiceTranscriptText,
+    File? audioFile,
+    int? audioDurationSeconds,
+    // Image
+    String? imageCaption,
+    String? imageOcrText,
+    List<File>? imageFiles,
+    // HandDraw
+    String? handDrawJson,
+    String? handDrawExtractedText,
   }) async {
     try {
       final note = await repository.createNote(
@@ -60,6 +84,14 @@ class NoteCubit extends Cubit<NoteState> {
         plainText:    plainText,
         htmlContent:  htmlContent,
         richTextJson: richTextJson,
+        voiceTranscriptText: voiceTranscriptText,
+        audioFile: audioFile,
+        audioDurationSeconds: audioDurationSeconds,
+        imageCaption: imageCaption,
+        imageOcrText: imageOcrText,
+        imageFiles: imageFiles,
+        handDrawJson: handDrawJson,
+        handDrawExtractedText: handDrawExtractedText,
       );
       await getNotes(workspaceId, spaceId);
       return note;
@@ -74,11 +106,23 @@ class NoteCubit extends Cubit<NoteState> {
     required String spaceId,
     required String noteId,
     required String title,
-    String type = 'Text',       // [FIX] مش nullable — الـ data source بيحتاجه دايماً
-    bool isPinned = false,      // [FIX] مش nullable
+    String type = 'Text',
+    bool isPinned = false,
+    // Text
     String? plainText,
     String? htmlContent,
     String? richTextJson,
+    // Voice
+    String? voiceTranscriptText,
+    File? audioFile,
+    int? audioDurationSeconds,
+    // Image
+    String? imageCaption,
+    String? imageOcrText,
+    List<File>? imageFiles,
+    // HandDraw
+    String? handDrawJson,
+    String? handDrawExtractedText,
   }) async {
     try {
       emit(NoteLoading());
@@ -92,6 +136,14 @@ class NoteCubit extends Cubit<NoteState> {
         plainText:    plainText,
         htmlContent:  htmlContent,
         richTextJson: richTextJson,
+        voiceTranscriptText: voiceTranscriptText,
+        audioFile: audioFile,
+        audioDurationSeconds: audioDurationSeconds,
+        imageCaption: imageCaption,
+        imageOcrText: imageOcrText,
+        imageFiles: imageFiles,
+        handDrawJson: handDrawJson,
+        handDrawExtractedText: handDrawExtractedText,
       );
       await getNotes(workspaceId, spaceId);
     } catch (e) {
@@ -113,22 +165,34 @@ class NoteCubit extends Cubit<NoteState> {
     }
   }
 
+  /// Only safe for Text/HandDraw notes — see file header. Voice/Image
+  /// notes need `updateNote(... audioFile:/imageFiles:)` with the file
+  /// re-attached instead; the UI hides the pin option for those types.
   Future<void> togglePin({
     required int workspaceId,
     required String spaceId,
     required NoteModel note,
   }) async {
-    // [FIX] بنبعت الـ content الموجود مع الـ toggle
-    // قبل كده: كان بيبعت updateNote بدون plainText → الـ API بيرفض
+    if (note.type == 'Voice' || note.type == 'Image') {
+      emit(NoteError(
+        'Pinning a ${note.type} note needs its file re-attached (backend '
+        'requires a fresh asset on every update) — not supported from this '
+        'quick action yet.',
+      ));
+      return;
+    }
+
     await updateNote(
       workspaceId: workspaceId,
       spaceId:     spaceId,
       noteId:      note.id,
       title:       note.title,
       type:        note.type,
-      isPinned:    !note.isPinned,       // ← الـ toggle
-      plainText:   note.plainText,       // ← الـ content الموجود
+      isPinned:    !note.isPinned,
+      plainText:   note.plainText,
       htmlContent: note.text?.htmlContent,
+      handDrawJson: note.handDrawJson,
+      handDrawExtractedText: note.handDrawExtractedText,
     );
   }
 

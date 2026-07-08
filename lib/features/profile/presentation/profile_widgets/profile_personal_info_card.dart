@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../../../core/constants/app_colors.dart';
 import '../../../../../core/constants/app_icons.dart';
 import '../../../../../core/constants/app_text_styles.dart';
+import '../../../../core/constants/app_strings.dart';
 import '../../data/models/profile_model.dart';
 
 class ProfilePersonalInfoCard extends StatelessWidget {
@@ -21,30 +22,30 @@ class ProfilePersonalInfoCard extends StatelessWidget {
         children: [
           _InfoRow(
             icon: AppIcons.person,
-            label: 'FIRST NAME',
+          label: AppStrings.prFirstNameLabel,
             value: _valueOrFallback(profile?.firstName),
             isFirst: true,
           ),
           _divider(),
           _InfoRow(
             icon: AppIcons.person,
-            label: 'LAST NAME',
+            label: AppStrings.prLastNameLabel,
             value: _valueOrFallback(profile?.secondName),
           ),
           _divider(),
           _InfoRow(
             icon: AppIcons.work,
-            label: 'JOB TITLE',
-            value: _valueOrFallback(profile?.jobTitle, fallback: 'Not set yet'),
+            label: AppStrings.prJobTitleLabel,
+            value: profile?.jobTitle?.isNotEmpty == true ? profile!.jobTitle! : AppStrings.prNotSetYet,
             isPlaceholder: profile?.jobTitle == null || profile!.jobTitle!.isEmpty,
           ),
           _divider(),
           _InfoRow(
             icon: AppIcons.calendar,
-            label: 'DATE OF BIRTH',
+            label: AppStrings.prDateOfBirthLabel,
             value: profile?.formattedBirthDate.isNotEmpty == true
                 ? profile!.formattedBirthDate
-                : 'Not set yet',
+                : AppStrings.prNotSetYet,
             isPlaceholder: profile?.formattedBirthDate.isEmpty ?? true,
             isLast: true,
           ),
@@ -53,8 +54,8 @@ class ProfilePersonalInfoCard extends StatelessWidget {
     );
   }
 
-  String _valueOrFallback(String? value, {String fallback = 'Not set'}) =>
-      value?.isNotEmpty == true ? value! : fallback;
+  String _valueOrFallback(String? value) =>
+      value?.isNotEmpty == true ? value! : AppStrings.prNotSet;
 
   Widget _divider() => Divider(
         height: 1,

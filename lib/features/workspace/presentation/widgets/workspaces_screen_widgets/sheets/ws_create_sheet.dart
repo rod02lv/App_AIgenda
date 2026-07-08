@@ -6,10 +6,11 @@ import 'package:google_fonts/google_fonts.dart';
 
 import '../../../../../../core/constants/app_colors.dart';
 import '../../../../../../core/constants/app_values.dart';
-import '../../../../../../core/theme/app_icons.dart';
+import '../../../../../../core/constants/app_strings.dart';
 import '../../../../../../core/pickers/icon_picker.dart';
 import '../../../../../roles/models/workspce_role.dart';
 import '../../../../../workspace/logic/workspace_cubit/workspace_cubit.dart';
+import '../../../../../workspace/utils/workspace_icon_mapper.dart';
 import '../shared/ws_handle.dart';
 import '../shared/ws_label.dart';
 import '../shared/ws_text_field.dart';
@@ -32,8 +33,8 @@ class _WsCreateSheetState extends State<WsCreateSheet> {
   final _emailCtrl = TextEditingController();
   final List<WsMemberEntry> _members = [];
 
-  String _emoji = AppIcons.workspace.first.display;
-  String _emojiCode = AppIcons.workspace.first.code;
+  String _emoji = WorkspaceIconMapper.icons.first.display;
+  String _emojiCode = WorkspaceIconMapper.icons.first.code;
   int _colorIdx = 0;
   int _visibility = 0;
   bool _isLoading = false;
@@ -94,7 +95,7 @@ class _WsCreateSheetState extends State<WsCreateSheet> {
       Navigator.pop(context);
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(
         content: Text(
-          newId != null ? 'Workspace created!' : 'Failed to create.',
+          newId != null ? AppStrings.wsWorkspaceCreated : AppStrings.wsCreateFailed,
           style: GoogleFonts.poppins(fontSize: 13, color: AppColors.white),
         ),
         backgroundColor: newId != null ? AppColors.success : AppColors.error,
@@ -113,14 +114,14 @@ class _WsCreateSheetState extends State<WsCreateSheet> {
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
       builder: (_) => IconPicker(
-        icons: AppIcons.workspace,
+        icons: WorkspaceIconMapper.icons,
         selectedCode: _emojiCode,
         accentColor: _accent,
         onSelected: (icon) => setState(() {
           _emoji = icon.display;
           _emojiCode = icon.code;
         }),
-        title: 'Choose Icon',
+        title: AppStrings.wsChooseIcon,
       ),
     );
   }
@@ -149,22 +150,22 @@ class _WsCreateSheetState extends State<WsCreateSheet> {
             const SizedBox(height: 26),
             _buildIconAndColorCard(),
             const SizedBox(height: 18),
-            const WsLabel('Workspace Name'),
+            WsLabel(AppStrings.wsWorkspaceName),
             const SizedBox(height: 7),
-            WsTextField(controller: _nameCtrl, hint: ' Marketing Team', accentColor: _accent),
+            WsTextField(controller: _nameCtrl, hint: AppStrings.wsWorkspaceNameHint, accentColor: _accent),
             const SizedBox(height: 16),
-            const WsLabel('Description (Optional)'),
+            WsLabel(AppStrings.wsWorkspaceDesc),
             const SizedBox(height: 7),
             WsTextField(
               controller: _descCtrl,
-              hint: 'What is this workspace for?',
+              hint: AppStrings.wsWorkspaceDescHint,
               accentColor: _accent,
               maxLines: 3,
             ),
             const SizedBox(height: 22),
             _buildInviteCard(),
             const SizedBox(height: 22),
-            const WsLabel('Workspace Visibility'),
+            WsLabel(AppStrings.wsWorkspaceVisibility),
             const SizedBox(height: 10),
             WsVisibilityPicker(
               selected: _visibility,
@@ -184,7 +185,7 @@ class _WsCreateSheetState extends State<WsCreateSheet> {
     return Column(
       children: [
         Text(
-          'Create New Workspace',
+          AppStrings.wsCreateNewWorkspace,
           textAlign: TextAlign.center,
           style: GoogleFonts.inter(
             fontSize: 22,
@@ -195,7 +196,7 @@ class _WsCreateSheetState extends State<WsCreateSheet> {
         ),
         const SizedBox(height: 3),
         Text(
-          'Set up a space for your team.',
+          AppStrings.wsWorkspaceSetupSubtitle,
           textAlign: TextAlign.center,
           style: GoogleFonts.inter(
             fontSize: 13,
@@ -222,8 +223,8 @@ class _WsCreateSheetState extends State<WsCreateSheet> {
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const WsLabel('Icon'),
-              const SizedBox(height: 9),
+             WsLabel(AppStrings.wsSpaceIcon),
+             const SizedBox(height: 9),
               GestureDetector(
                 onTap: _pickEmoji,
                 child: Container(
@@ -240,7 +241,7 @@ class _WsCreateSheetState extends State<WsCreateSheet> {
                       Text(_emoji, style: const TextStyle(fontSize: 33)),
                       const SizedBox(height: 2),
                       Text(
-                        'CHANGE',
+                        AppStrings.wsChangeButton,
                         style: GoogleFonts.inter(
                           fontSize: 8.5,
                           color: _accent,
@@ -297,12 +298,12 @@ class _WsCreateSheetState extends State<WsCreateSheet> {
             children: [
               Icon(Icons.person_add_alt_1_outlined, size: 15, color: _accent),
               const SizedBox(width: 6),
-              const WsLabel('Invite Team Members'),
+               WsLabel(AppStrings.wsInviteMember),
             ],
           ),
           const SizedBox(height: 5),
           Text(
-            'Tap "Add" to choose a role for each member.',
+            AppStrings.wsInviteMemberSubtitle,
             style: GoogleFonts.outfit(fontSize: 11.5, color: AppColors.roleViewer),
           ),
           const SizedBox(height: 10),
@@ -311,7 +312,7 @@ class _WsCreateSheetState extends State<WsCreateSheet> {
               Expanded(
                 child: WsTextField(
                   controller: _emailCtrl,
-                  hint: 'member@example.com',
+                  hint: AppStrings.wsEmailHint,
                   accentColor: _accent,
                   onSubmitted: (_) => _addMember(),
                 ),
@@ -382,7 +383,7 @@ class _WsCreateSheetState extends State<WsCreateSheet> {
               ),
               child: Center(
                 child: Text(
-                  'Cancel',
+                  AppStrings.wsCancelButton,
                   style: GoogleFonts.outfit(
                     fontSize: 14.5,
                     fontWeight: FontWeight.w600,
@@ -422,7 +423,7 @@ class _WsCreateSheetState extends State<WsCreateSheet> {
                         child: CircularProgressIndicator(strokeWidth: 2, color: AppColors.white),
                       )
                     : Text(
-                        'Create Workspace',
+                        AppStrings.wsCreateSpaceButton,
                         style: GoogleFonts.outfit(
                           fontSize: 14.5,
                           fontWeight: FontWeight.w700,

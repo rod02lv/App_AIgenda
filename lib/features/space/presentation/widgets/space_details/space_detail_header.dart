@@ -12,6 +12,7 @@ import 'package:google_fonts/google_fonts.dart';
 import '../../../../../core/constants/app_colors.dart';
 import '../../../../../core/constants/app_icons.dart';
 import '../../../../../core/constants/app_values.dart';
+import '../../../../../core/constants/app_strings.dart';
 
 class SpaceDetailHeader extends StatelessWidget {
   final String spaceName;
@@ -155,21 +156,21 @@ class SpaceDetailHeader extends StatelessWidget {
               children: [
                 _StatCard(
                   icon: Icons.sticky_note_2_outlined,
-                  label: 'NOTES',
+                  label: AppStrings.spNotesLabel,
                   value: '$noteCount',
                   color: color,
                 ),
                 const SizedBox(width: 10),
                 _StatCard(
                   icon: Icons.people_outline_rounded,
-                  label: 'TEAM',
+                  label: AppStrings.spTeamLabel,
                   value: '$teamCount',
                   color: color,
                 ),
                 const SizedBox(width: 10),
                 _StatCard(
                   icon: Icons.bar_chart_rounded,
-                  label: 'DONE',
+                  label: AppStrings.spDoneLabel,
                   value: '$completionPct%',
                   color: AppColors.gradientBlue,
                   isHighlighted: true,
@@ -318,8 +319,8 @@ class _SpaceSettingsSheet extends StatelessWidget {
           if (onEdit != null)
             _SettingsAction(
               icon: Icons.edit_outlined,
-              label: 'Edit Space',
-              sub: 'Change name, icon or color',
+            label: AppStrings.spEditSpaceAction,
+            sub: AppStrings.spEditSpaceDesc,
               color: AppColors.gradientBlue,
               onTap: () {
                 Navigator.pop(context);
@@ -329,8 +330,8 @@ class _SpaceSettingsSheet extends StatelessWidget {
           if (onDelete != null)
             _SettingsAction(
               icon: Icons.delete_outline_rounded,
-              label: 'Delete Space',
-              sub: 'This cannot be undone',
+            label: AppStrings.spDeleteSpaceAction,
+            sub: AppStrings.spDeleteSpaceDesc,
               color: AppColors.error,
               onTap: () {
                 Navigator.pop(context);

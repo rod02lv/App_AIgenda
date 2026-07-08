@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../../../../core/constants/app_colors.dart';
+import '../../../../core/constants/app_strings.dart';
 import '../../../../core/constants/app_values.dart';
 
 class DueTodayItem {
@@ -44,7 +45,7 @@ class HomeDueTodaySection extends StatelessWidget {
           child: Row(
             children: [
               Text(
-                'Due Today',
+                AppStrings.hDueTodaySection,
                 style: GoogleFonts.poppins(
                   fontSize: 15,
                   fontWeight: FontWeight.w700,
@@ -56,7 +57,7 @@ class HomeDueTodaySection extends StatelessWidget {
                 GestureDetector(
                   onTap: onViewAll,
                   child: Text(
-                    'View all',
+                    AppStrings.hViewAll,
                     style: GoogleFonts.poppins(
                       fontSize: 12,
                       fontWeight: FontWeight.w600,
@@ -202,7 +203,7 @@ class _DueTodayRow extends StatelessWidget {
                 borderRadius: BorderRadius.circular(8),
               ),
               child: Text(
-                'High',
+                AppStrings.hHighBadge,
                 style: GoogleFonts.poppins(
                   fontSize: 10,
                   fontWeight: FontWeight.w700,

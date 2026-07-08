@@ -114,5 +114,46 @@ class SpaceCubit extends Cubit<SpaceState> {
     }
   }
 
+  // ── ANALYTICS (NEW) ─────────────────────────────────────────
+  Future<void> getSpaceAnalytics(
+      int workspaceId,
+      String spaceId, {
+        int days = 30,
+        String? search,
+      }) async {
+    try {
+      emit(SpaceLoading());
+      final analytics = await repository.getAnalytics(
+        workspaceId,
+        spaceId,
+        days: days,
+        search: search,
+      );
+      emit(SpaceAnalyticsSuccess(analytics));
+    } catch (e) {
+      emit(SpaceError(_handleError(e)));
+    }
+  }
+
+  Future<void> exportSpaceAnalytics(
+      int workspaceId,
+      String spaceId, {
+        int days = 30,
+        String? search,
+      }) async {
+    try {
+      emit(SpaceLoading());
+      final result = await repository.exportAnalytics(
+        workspaceId,
+        spaceId,
+        days: days,
+        search: search,
+      );
+      emit(SpaceAnalyticsExportSuccess(result));
+    } catch (e) {
+      emit(SpaceError(_handleError(e)));
+    }
+  }
+
   String _handleError(dynamic error) => error.toString();
 }

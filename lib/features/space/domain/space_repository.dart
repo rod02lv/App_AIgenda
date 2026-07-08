@@ -1,6 +1,7 @@
 import '../../../core/models/filter_request.dart';
 import '../../../core/models/paginated_response.dart';
 import '../../roles/utils/role_permissions_mapper.dart';
+import '../data/models/space_analytics_model.dart';
 import '../data/models/space_model.dart';
 
 abstract class SpaceRepository {
@@ -38,4 +39,21 @@ abstract class SpaceRepository {
   });
 
   Future<void> restoreSpace(int workspaceId, String spaceId);
+
+  // ── ANALYTICS (NEW) ────────────────────────────────────────
+  // GET /api/WorkSpaces/{WorkspaceId}/Spaces/{Id}/analytics
+  Future<SpaceAnalyticsModel> getAnalytics(
+      int workspaceId,
+      String spaceId, {
+        int days = 30,
+        String? search,
+      });
+
+  // GET /api/WorkSpaces/{WorkspaceId}/Spaces/{Id}/analytics/export
+  Future<SpaceAnalyticsExportResult> exportAnalytics(
+      int workspaceId,
+      String spaceId, {
+        int days = 30,
+        String? search,
+      });
 }

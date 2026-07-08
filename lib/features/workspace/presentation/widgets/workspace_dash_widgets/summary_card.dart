@@ -7,6 +7,7 @@ import 'package:google_fonts/google_fonts.dart';
 
 import '../../../../../core/constants/app_colors.dart';
 import '../../../../../core/constants/app_values.dart';
+import '../../../../../core/constants/app_strings.dart';
 
 /// Summary card — بيانات حقيقية من الـ API فقط.
 /// [totalTasks]        ← DashboardStats.totalTasks
@@ -46,7 +47,7 @@ class SummaryCard extends StatelessWidget {
         children: [
           // ── Label ─────────────────────────────────
           Text(
-            'WORKSPACE SUMMARY',
+            AppStrings.wsWorkspaceSummary,
             style: GoogleFonts.poppins(
               fontSize: 11,
               fontWeight: FontWeight.w600,
@@ -62,7 +63,7 @@ class SummaryCard extends StatelessWidget {
             children: [
               Expanded(
                 child: Text(
-                  'Overall Health',
+                  AppStrings.wsOverallHealth,
                   style: GoogleFonts.outfit(
                     fontSize: 25,
                     fontWeight: FontWeight.w800,
@@ -80,11 +81,11 @@ class SummaryCard extends StatelessWidget {
           // ── Stats row ─────────────────────────────
           Row(
             children: [
-              _SummaryStat(value: '$totalTasks', label: 'Total Tasks'),
+              _SummaryStat(value: '$totalTasks', label: AppStrings.wsTotalTasks),
               _Divider(),
-              _SummaryStat(value: '$activeSpaces', label: 'Active Spaces'),
+              _SummaryStat(value: '$activeSpaces', label: AppStrings.wsActiveSpaces),
               _Divider(),
-              _SummaryStat(value: '${score.toInt()}%', label: 'Productivity'),
+              _SummaryStat(value: '${score.toInt()}%', label: AppStrings.wsProductivity),
             ],
           ),
         ],

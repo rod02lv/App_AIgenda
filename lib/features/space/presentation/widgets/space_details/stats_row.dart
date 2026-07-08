@@ -16,7 +16,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../../../../core/constants/app_colors.dart';
-import '../../../../task/data/models/task_model.dart';
+import '../../../../../core/constants/app_strings.dart';
 
 // ─────────────────────────────────────────────────────────────
 class StatsRow extends StatelessWidget {
@@ -86,9 +86,9 @@ class StatsRow extends StatelessWidget {
 
   String _daysUntil(DateTime d) {
     final diff = d.difference(DateTime.now()).inDays;
-    if (diff == 0) return 'Today';
-    if (diff == 1) return '1 day';
-    return '$diff days';
+    if (diff == 0) return AppStrings.spToday;
+    if (diff == 1) return AppStrings.sp1Day;
+    return '$diff ${AppStrings.spDays}';
   }
 
   // ─────────────────────────────────────────────────────────
@@ -111,8 +111,8 @@ class StatsRow extends StatelessWidget {
               child: _StatCell(
                 value: '$pct%',
                 valueColor: accentColor,
-                label: 'Completion',
-                badge: '$_done/$_total done',
+                label: AppStrings.spCompletion,
+                badge: '$_done/$_total ${AppStrings.spDone}',
                 badgeBg: accentColor.withOpacity(0.08),
                 badgeColor: accentColor,
               ),
@@ -124,8 +124,8 @@ class StatsRow extends StatelessWidget {
               child: _StatCell(
                 value: '$_overdue',
                 valueColor: _overdue > 0 ? AppColors.error : AppColors.success,
-                label: 'Overdue',
-                badge: _overdue > 0 ? '⚠ urgent' : '✓ on track',
+                label: AppStrings.spOverdue,
+                badge: _overdue > 0 ? AppStrings.spUrgent : AppStrings.spOnTrack,
                 badgeBg: _overdue > 0
                     ? AppColors.error.withOpacity(0.08)
                     : AppColors.success.withOpacity(0.08),
@@ -140,7 +140,7 @@ class StatsRow extends StatelessWidget {
                   ? _StatCell(
                 value: _formatDate(nearest),
                 valueColor: AppColors.warning,
-                label: 'Nearest due',
+                label: AppStrings.spNearestDue,
                 badge: _daysUntil(nearest),
                 badgeBg: AppColors.warning.withOpacity(0.10),
                 badgeColor: const Color(0xFF9A6700),
@@ -148,8 +148,8 @@ class StatsRow extends StatelessWidget {
                   : _StatCell(
                 value: '–',
                 valueColor: AppColors.textMuted,
-                label: 'Nearest due',
-                badge: 'none',
+                label: AppStrings.spNearestDue,
+                badge: AppStrings.spNone,
                 badgeBg: AppColors.background,
                 badgeColor: AppColors.textMuted,
               ),
@@ -161,8 +161,8 @@ class StatsRow extends StatelessWidget {
               child: _StatCell(
                 value: '$noteCount',
                 valueColor: AppColors.textMuted,
-                label: 'Notes',
-                badge: pinnedNoteCount > 0 ? '$pinnedNoteCount pinned' : 'no pinned',
+                label: AppStrings.spNotesLabel,
+                badge: pinnedNoteCount > 0 ? '$pinnedNoteCount ${AppStrings.spPinned}' : AppStrings.spNoPinned,
                 badgeBg: AppColors.background,
                 badgeColor: AppColors.textMuted,
               ),

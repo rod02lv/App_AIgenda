@@ -12,6 +12,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../../../../core/constants/app_colors.dart';
+import '../../../../../core/constants/app_strings.dart';
 import '../../../../../core/constants/app_values.dart';
 import '../../../data/models/task_model.dart';
 import '../../../enums/task_priority.dart';
@@ -46,10 +47,10 @@ class TaskCard extends StatelessWidget {
 
   String get _priorityLabel {
     switch (task.priority) {
-      case TaskPriority.critical: return 'Critical';
-      case TaskPriority.high:     return 'High';
-      case TaskPriority.medium:   return 'Medium';
-      case TaskPriority.low:      return 'Low';
+      case TaskPriority.critical: return AppStrings.tkCritical;
+      case TaskPriority.high:     return AppStrings.tkHigh;
+      case TaskPriority.medium:   return AppStrings.tkMedium;
+      case TaskPriority.low:      return AppStrings.tkLow;
       default:                    return '';
     }
   }
@@ -157,7 +158,7 @@ class TaskCard extends StatelessWidget {
                     if (hasDue)
                       _Badge(
                         label: _isOverdue
-                            ? '⏰ Overdue'
+                            ? AppStrings.tkOverdue
                             : '📅 ${task.dueDate!.day}/${task.dueDate!.month}',
                         color: _isOverdue ? AppColors.error : AppColors.textMuted,
                         bg: _isOverdue

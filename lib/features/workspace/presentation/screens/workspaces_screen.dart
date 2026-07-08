@@ -9,6 +9,7 @@ import '../../../../config/dependency_injection.dart';
 import '../../../../config/routes/route_names.dart';
 import '../../../../core/constants/app_colors.dart';
 import '../../../../core/constants/app_values.dart';
+import '../../../../core/constants/app_strings.dart';
 import '../../../../core/widgets/app_bottom_nav.dart';
 import '../../logic/workspace_cubit/workspace_cubit.dart';
 import '../../logic/workspace_cubit/workspace_state.dart';
@@ -164,6 +165,7 @@ class _WorkspaceBodyState extends State<_WorkspaceBody> {
         currentIndex: _navIndex,
         onTap: (i) => setState(() => _navIndex = i),
         onHomeTap: () => context.go(RouteNames.home),
+        onAnalyticsTap: () => context.go(RouteNames.analytics),
         onWorkspacesTap: () {},
         onProfileTap: () => context.go(RouteNames.profile),
       ),
@@ -190,7 +192,7 @@ class _WsScreenHeader extends StatelessWidget {
         children: [
           // ── Title + subtitle ──────────────────────
           Text(
-            'Workspaces',
+            AppStrings.wsHeader,
             style: GoogleFonts.outfit(
               fontSize: 28,
               fontWeight: FontWeight.w800,
@@ -200,7 +202,7 @@ class _WsScreenHeader extends StatelessWidget {
             ),
           ),
           Text(
-            'Manage your high-agency environments.',
+            AppStrings.wsHeaderSubtitle,
             style: GoogleFonts.outfit(
               fontSize: 13,
               color: AppColors.primary,
@@ -245,7 +247,7 @@ class _WsScreenHeader extends StatelessWidget {
                   ),
                   const SizedBox(width: 10),
                   Text(
-                    'Create workspace',
+                    AppStrings.wsCreateWorkspaceButton,
                     style: GoogleFonts.outfit(
                       fontSize: 16,
                       fontWeight: FontWeight.w600,

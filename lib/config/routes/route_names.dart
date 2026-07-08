@@ -31,8 +31,11 @@ class RouteNames {
   // ── Workspaces ────────────────────────────────────────────
   static const String workspaces         = '/workspaces';
   static const String workspaceDashboard = '/dashboard';
+  static const String workspaceAnalytics = '/workspace/analytics';
+  static const String analytics = '/analytics';
   static const String members            = '/members';
   static const String permissions        = '/permissions';
+
 
   // ── Spaces ────────────────────────────────────────────────
   static const String spaces      = '/spaces';

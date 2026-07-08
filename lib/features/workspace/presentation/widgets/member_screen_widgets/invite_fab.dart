@@ -5,6 +5,7 @@ import 'package:google_fonts/google_fonts.dart';
 
 import '../../../../../core/constants/app_colors.dart';
 import '../../../../../core/constants/app_values.dart';
+import '../../../../../core/constants/app_strings.dart';
 
 class InviteFab extends StatelessWidget {
   final VoidCallback onTap;
@@ -47,7 +48,7 @@ class InviteFab extends StatelessWidget {
             ),
             const SizedBox(width: 10),
             Text(
-              'Invite Member',
+              AppStrings.wsInviteMember,
               style: GoogleFonts.outfit(
                 fontSize: 15,
                 fontWeight: FontWeight.w600,

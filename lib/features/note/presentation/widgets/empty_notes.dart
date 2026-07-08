@@ -5,6 +5,7 @@ import 'package:google_fonts/google_fonts.dart';
 import '../../../../core/constants/app_colors.dart';
 import '../../../../core/constants/app_values.dart';
 import '../../../../core/constants/app_widget_styles.dart';
+import '../../../../core/constants/app_strings.dart';
 
 class EmptyNotes extends StatelessWidget {
   final Color accentColor;
@@ -31,7 +32,7 @@ class EmptyNotes extends StatelessWidget {
             ),
             const SizedBox(height: 24),
             Text(
-              'No Notes Yet',
+              AppStrings.ntNoNotesYet,
               style: GoogleFonts.poppins(
                 fontSize: 18,
                 fontWeight: FontWeight.w800,
@@ -60,7 +61,7 @@ class EmptyNotes extends StatelessWidget {
                     const Icon(Icons.note_add_rounded, color: Colors.white, size: 20),
                     const SizedBox(width: 8),
                     Text(
-                      'Add First Note',
+                      'Add First note',
                       style: GoogleFonts.poppins(
                         fontSize: 14,
                         fontWeight: FontWeight.w700,

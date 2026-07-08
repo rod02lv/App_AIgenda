@@ -84,7 +84,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 onPressed: isLoading
                     ? null
                     : () => context.push(RouteNames.checkEmail),
-                child: const Text(AppStrings.forgotPassword),
+                child:  Text(AppStrings.forgotPassword),
               ),
             ),
 

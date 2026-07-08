@@ -1,4 +1,4 @@
-// lib/features/Note/presentation/widgets/notes_tab.dart
+// lib/features/note/presentation/widgets/notes_tab.dart
 //
 // FIXES:
 //  1. Border radius crash → replaced non-uniform Border() with
@@ -13,6 +13,7 @@ import 'package:google_fonts/google_fonts.dart';
 
 import '../../../../../core/constants/app_colors.dart';
 import '../../../../../core/constants/app_values.dart';
+import '../../../../core/constants/app_strings.dart';
 import '../../../task/presentation/widgets/tasks_widgets/kanban/delete_confirm_sheet.dart';
 import '../../data/models/note_model.dart';
 import '../../logic/note_cubit/note_cubit.dart';
@@ -277,7 +278,7 @@ class _NotesTabState extends State<NotesTab> {
             const Icon(Icons.add_rounded, color: AppColors.white, size: 15),
             const SizedBox(width: 6),
             Text(
-              'New Note',
+              AppStrings.ntNewNote,
               style: GoogleFonts.poppins(
                   fontSize: 12,
                   fontWeight: FontWeight.w700,
@@ -339,7 +340,7 @@ class _NotesTabState extends State<NotesTab> {
 }
 
 // ─────────────────────────────────────────────────────────────
-// Pinned Note Card
+// Pinned note Card
 // FIX 1: non-uniform border → clipBehavior + left accent strip
 // FIX 2: onTap → view, context menu has edit option
 // ─────────────────────────────────────────────────────────────
@@ -470,7 +471,7 @@ class _PinnedNoteCard extends StatelessWidget {
 }
 
 // ─────────────────────────────────────────────────────────────
-// Note Grid Card
+// note Grid Card
 // FIX 1: non-uniform border → clipBehavior + top accent strip
 // FIX 2: onTap → view
 // ─────────────────────────────────────────────────────────────
@@ -696,7 +697,7 @@ class _NoteContextMenu extends StatelessWidget {
           const Divider(height: 1, color: AppColors.dividerLight),
           _CtxItem(
             icon: Icons.delete_outline_rounded,
-            label: 'Delete note',
+            label: AppStrings.ntDelete,
             color: AppColors.error,
             onTap: () {
               Navigator.pop(context);
@@ -851,13 +852,13 @@ class _EmptyNotesView extends StatelessWidget {
                 size: 48,
                 color: AppColors.textMuted.withOpacity(0.4)),
             const SizedBox(height: 12),
-            Text('No Notes Yet',
+            Text(AppStrings.ntNoNotesYet,
                 style: GoogleFonts.poppins(
                     fontSize: 15,
                     fontWeight: FontWeight.w700,
                     color: AppColors.textDark)),
             const SizedBox(height: 6),
-            Text('Tap "+ New Note" to add your first note.',
+            Text(AppStrings.ntTapNewNoteFirst,
                 style: GoogleFonts.poppins(
                     fontSize: 12, color: AppColors.textMuted)),
           ],
@@ -894,7 +895,7 @@ class _ErrorView extends StatelessWidget {
               decoration: BoxDecoration(
                   color: AppColors.primary,
                   borderRadius: BorderRadius.circular(10)),
-              child: Text('Try Again',
+              child: Text(AppStrings.ntTryAgain,
                   style: GoogleFonts.poppins(
                       fontSize: 12,
                       fontWeight: FontWeight.w600,

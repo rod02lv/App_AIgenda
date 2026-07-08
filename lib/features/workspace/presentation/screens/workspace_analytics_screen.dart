@@ -10,6 +10,23 @@
 //    مشترك عندك بالفعل. لو مش موجود قوليلي.
 // 2) الـ avatar اللي في الهيدر بياخد URL اختياري (avatarUrl) - لو معندكيش
 //    مصدر بيانات البروفايل جاهز دلوقتي سيبيه null وهيظهر أيقونة افتراضية.
+//
+// FIXED (against the real WorkspaceDashboardModel you shared):
+//   • Removed the duplicate `productivity_score_card.dart` import (was
+//     imported twice — once plain, once as `analytics` — and the `analytics.`
+//     prefix was used inconsistently).
+//   • Added the missing `top_priorities_card.dart` / `recent_activity_card.dart`
+//     imports — they were used but never imported.
+//   • `dashboard.cards` doesn't exist — the real model calls it `dashboard.stats`,
+//     and `stats` only has totalTasks/focusTimeHours/activeSpaces/productivityScore.
+//   • `newTasksToday` / `activeCollaborators` have no backing field at all —
+//     passed as `null` now (the cards show "—" for these, see
+//     dashboard_overview_grid.dart).
+//   • `productivityDeltaPercent` has no backing field — passed as `null` now
+//     (the delta pill just doesn't render, see productivity_score_card.dart).
+//   • `averageFocusHoursPerDay` has no backing field either, but IS honestly
+//     derivable from `weeklyFocusTimeDays` (a real average, not fabricated) —
+//     computed below instead of reading a field that doesn't exist.
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -17,13 +34,16 @@ import 'package:google_fonts/google_fonts.dart';
 
 import '../../../../core/constants/app_colors.dart';
 import '../../../../core/constants/app_values.dart';
+import '../../../../core/constants/app_strings.dart';
+import '../../data/models/workspace_dashboard_model.dart';
 import '../../logic/workspace_cubit/workspace_cubit.dart';
 import '../../logic/workspace_cubit/workspace_state.dart';
-import '../widgets/workspace_dash_widgets/dashboard_overview_grid.dart';
-import '../widgets/workspace_dash_widgets/productivity_score_card.dart';
-import '../widgets/workspace_dash_widgets/recent_activity_card.dart';
-import '../widgets/workspace_dash_widgets/top_priorities_card.dart';
-import '../widgets/workspace_dash_widgets/weekly_focus_time_card.dart';
+import '../widgets/workspace_dash_widgets/analytics/dashboard_overview_grid.dart';
+import '../widgets/workspace_dash_widgets/analytics/productivity_score_card.dart';
+import '../widgets/workspace_dash_widgets/analytics/weekly_focus_time_card.dart';
+import '../widgets/workspace_dash_widgets/analytics/top_priorities_card.dart';
+import '../widgets/workspace_dash_widgets/analytics/recent_activity_card.dart';
+
 
 class WorkspaceAnalyticsScreen extends StatefulWidget {
   final int workspaceId;
@@ -49,6 +69,15 @@ class _WorkspaceAnalyticsScreenState extends State<WorkspaceAnalyticsScreen> {
 
   Future<void> _refresh() =>
       context.read<WorkspaceCubit>().getDashboard(widget.workspaceId);
+
+  /// Honest client-side average — `weeklyFocusTimeDays` is real data from
+  /// the backend, so this is a real derived number, not a fabricated one.
+  /// (The backend has no dedicated `averageFocusHoursPerDay` field.)
+  double _averageFocusHours(List<WorkspaceFocusDay> days) {
+    if (days.isEmpty) return 0;
+    final total = days.fold<double>(0, (sum, d) => sum + d.hours);
+    return total / days.length;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -88,22 +117,24 @@ class _WorkspaceAnalyticsScreenState extends State<WorkspaceAnalyticsScreen> {
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
                             ProductivityScoreCard(
-                              score: dashboard.cards.productivityScore,
-                              deltaPercent: dashboard.productivityDeltaPercent,
+                              score: dashboard.stats.productivityScore,
+                              // No backing field yet — see file header.
+                              deltaPercent: null,
                             ),
                             const SizedBox(height: 16),
                             DashboardOverviewGrid(
-                              totalTasks: dashboard.cards.totalTasks,
-                              newTasksToday: dashboard.cards.newTasksToday,
-                              activeSpaces: dashboard.cards.activeSpaces,
-                              activeCollaborators:
-                                  dashboard.cards.activeCollaborators,
+                              totalTasks: dashboard.stats.totalTasks,
+                              // No backing field yet — see file header.
+                              newTasksToday: null,
+                              activeSpaces: dashboard.stats.activeSpaces,
+                              // No backing field yet — see file header.
+                              activeCollaborators: null,
                             ),
                             const SizedBox(height: 16),
                             WeeklyFocusTimeCard(
                               days: dashboard.weeklyFocusTimeDays,
                               averageFocusHoursPerDay:
-                                  dashboard.cards.averageFocusHoursPerDay,
+                              _averageFocusHours(dashboard.weeklyFocusTimeDays),
                               // TODO: مفيش endpoint بيرجع focusSessions هنا لسه
                               focusSessions: null,
                             ),
@@ -161,7 +192,7 @@ class _AnalyticsAppBar extends StatelessWidget {
           ),
           Expanded(
             child: Text(
-              'Analytics',
+              AppStrings.wsAnalytics,
               textAlign: TextAlign.center,
               style: GoogleFonts.outfit(
                 fontSize: 17,
@@ -174,10 +205,10 @@ class _AnalyticsAppBar extends StatelessWidget {
             radius: 18,
             backgroundColor: AppColors.primary.withOpacity(0.15),
             backgroundImage:
-                avatarUrl != null ? NetworkImage(avatarUrl!) : null,
+            avatarUrl != null ? NetworkImage(avatarUrl!) : null,
             child: avatarUrl == null
                 ? const Icon(Icons.person_rounded,
-                    color: AppColors.primary, size: 18)
+                color: AppColors.primary, size: 18)
                 : null,
           ),
         ],
@@ -214,13 +245,13 @@ class _ErrorView extends StatelessWidget {
               onTap: onRetry,
               child: Container(
                 padding:
-                    const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+                const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
                 decoration: BoxDecoration(
                   color: AppColors.primary,
                   borderRadius: BorderRadius.circular(AppValues.radiusMd - 1),
                 ),
                 child: Text(
-                  'Retry',
+                  AppStrings.wsTryAgain,
                   style: GoogleFonts.poppins(
                     fontSize: 13,
                     fontWeight: FontWeight.w700,

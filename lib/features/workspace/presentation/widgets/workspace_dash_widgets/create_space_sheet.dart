@@ -8,9 +8,10 @@ import 'package:google_fonts/google_fonts.dart';
 
 import '../../../../../core/constants/app_colors.dart';
 import '../../../../../core/constants/app_values.dart';
-import '../../../../../core/theme/app_icons.dart';
+import '../../../../../core/constants/app_strings.dart';
 import '../../../../../core/pickers/icon_picker.dart';
 import '../../../../space/presentation/utils/space_color_service.dart';
+import '../../../../space/utils/space_icon_mapper.dart';
 import 'color_dot.dart';
 import 'sheet_handle.dart';
 
@@ -35,7 +36,7 @@ class CreateSpaceSheet extends StatefulWidget {
 class _CreateSpaceSheetState extends State<CreateSpaceSheet> {
   final _nameCtrl = TextEditingController();
   final _descCtrl = TextEditingController();
-  String _iconCode = AppIcons.space.first.code;
+  String _iconCode = SpaceIconMapper.icons.first.code;
   int _colorIdx = 0;
   int _visibility = 0;
 
@@ -91,12 +92,12 @@ class _CreateSpaceSheetState extends State<CreateSpaceSheet> {
                   width: 40,
                   height: 40,
                   decoration: BoxDecoration(
-                    color: _accent.withOpacity(0.12),
+                    color: _accent.withValues(alpha: 0.12),
                     borderRadius: BorderRadius.circular(11),
                   ),
                   child: Center(
                     child: Text(
-                      AppIcons.displayFromCode(_iconCode),
+                      SpaceIconMapper.fromCode(_iconCode)?.display ?? '📁',
                       style: const TextStyle(fontSize: 20),
                     ),
                   ),
@@ -106,7 +107,7 @@ class _CreateSpaceSheetState extends State<CreateSpaceSheet> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Create a Space',
+                      AppStrings.wsCreateSpace,
                       style: GoogleFonts.poppins(
                         fontSize: 19,
                         fontWeight: FontWeight.w700,
@@ -114,7 +115,7 @@ class _CreateSpaceSheetState extends State<CreateSpaceSheet> {
                       ),
                     ),
                     Text(
-                      'Organize tasks_widgets & notes.',
+                      AppStrings.wsCreateSpaceSubtitle,
                       style: GoogleFonts.poppins(
                         fontSize: 12,
                         color: AppColors.roleViewer,
@@ -133,7 +134,7 @@ class _CreateSpaceSheetState extends State<CreateSpaceSheet> {
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const SheetLabel('Space Icon'),
+                     SheetLabel(AppStrings.wsSpaceIcon),
                     const SizedBox(height: 8),
                     GestureDetector(
                       onTap: _pickIcon,
@@ -150,24 +151,24 @@ class _CreateSpaceSheetState extends State<CreateSpaceSheet> {
                             width: 1.5,
                           ),
                         ),
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Text(
-                              AppIcons.displayFromCode(_iconCode),
-                              style: const TextStyle(fontSize: 30),
-                            ),
-                            Text(
-                              'CHANGE',
-                              style: GoogleFonts.poppins(
-                                fontSize: 9,
-                                color: _accent,
-                                fontWeight: FontWeight.w700,
-                                letterSpacing: 0.4,
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Text(
+                                SpaceIconMapper.fromCode(_iconCode)?.display ?? '📁',
+                                style: const TextStyle(fontSize: 30),
                               ),
-                            ),
-                          ],
-                        ),
+                              Text(
+                                AppStrings.wsChangeButton,
+                                style: GoogleFonts.poppins(
+                                  fontSize: 9,
+                                  color: _accent,
+                                  fontWeight: FontWeight.w700,
+                                  letterSpacing: 0.4,
+                                ),
+                              ),
+                            ],
+                          ),
                       ),
                     ),
                   ],
@@ -177,7 +178,7 @@ class _CreateSpaceSheetState extends State<CreateSpaceSheet> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const SheetLabel('Color'),
+                       SheetLabel(AppStrings.wsColor),
                       const SizedBox(height: 8),
                       Wrap(
                         spacing: 8,
@@ -197,24 +198,24 @@ class _CreateSpaceSheetState extends State<CreateSpaceSheet> {
               ],
             ),
             const SizedBox(height: 18),
-            const SheetLabel('Space Name'),
+             SheetLabel(AppStrings.wsSpaceName),
             const SizedBox(height: 6),
             SheetField(
               ctrl: _nameCtrl,
-              hint: ' Design, Development',
+              hint: ' ${AppStrings.wsSpaceNameHint}',
               accent: _accent,
             ),
             const SizedBox(height: 14),
-            const SheetLabel('Description (Optional)'),
+             SheetLabel(AppStrings.wsWorkspaceDesc),
             const SizedBox(height: 6),
             SheetField(
               ctrl: _descCtrl,
-              hint: 'What is this space for?',
+              hint: AppStrings.wsWorkspaceDescHint,
               accent: _accent,
               maxLines: 2,
             ),
             const SizedBox(height: 18),
-            const SheetLabel('Visibility'),
+             SheetLabel(AppStrings.wsVisibility),
             const SizedBox(height: 10),
             SpaceVisibilityPicker(
               selected: _visibility,
@@ -238,7 +239,7 @@ class _CreateSpaceSheetState extends State<CreateSpaceSheet> {
                       ),
                       child: Center(
                         child: Text(
-                          'Cancel',
+                          AppStrings.wsCancelButton,
                           style: GoogleFonts.poppins(
                             fontSize: 17,
                             fontWeight: FontWeight.w600,
@@ -271,7 +272,7 @@ class _CreateSpaceSheetState extends State<CreateSpaceSheet> {
                       ),
                       child: Center(
                         child: Text(
-                          'Create Space',
+                          AppStrings.wsCreateSpaceButton,
                           style: GoogleFonts.poppins(
                             fontSize: 16,
                             fontWeight: FontWeight.w700,
@@ -297,11 +298,11 @@ class _CreateSpaceSheetState extends State<CreateSpaceSheet> {
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
       builder: (_) => IconPicker(
-        icons: AppIcons.space,
-        selectedCode: _iconCode,        // ← مش _icon
+        icons: SpaceIconMapper.icons,
+        selectedCode: _iconCode,
         accentColor: _accent,
-        title: 'Choose Space Icon',
-        onSelected: (icon) => setState(() => _iconCode = icon.code),  // ← icon.code
+        title: AppStrings.wsChooseIcon,
+        onSelected: (icon) => setState(() => _iconCode = icon.code),
       ),
     );
   }
