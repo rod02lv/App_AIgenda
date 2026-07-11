@@ -220,9 +220,11 @@ Future<void> setupDependencyInjection() async {
 
   // ── AI Chat ───────────────────────────────────────────────────
   // ✅ sendMessage()/getStatus() hit working endpoints, getWelcome() hits
-  // a documented stub — see lib/features/ai_chat/README for details.
+  // a documented stub. streamMessage()/parsePdfDocument() are new and
+  // untested against the live backend so far — see lib/features/ai_chat
+  // README for details.
   getIt.registerLazySingleton<AiChatRemoteDataSource>(
-        () => AiChatRemoteDataSource(getIt<ApiService>()),
+        () => AiChatRemoteDataSource(getIt<ApiService>(), getIt<Dio>()),
   );
 
   getIt.registerLazySingleton<AiChatRepository>(

@@ -208,4 +208,7 @@ class ApiKeys {
   static const String aiWorkspaces = 'workspaces';
   static const String aiToolEvents = 'tool_events';
   static const String aiStatusField = 'status'; // inside GET /api/ai/status
+
+  // parse-pdf: multipart field name is literally "file" per docs
+  static const String pdfFileField = 'file';
 }

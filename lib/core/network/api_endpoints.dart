@@ -148,4 +148,6 @@ class ApiEndpoints {
   static const String aiChat = "/api/ai/chat"; // ( post )
   static const String aiStatus = "/api/ai/status"; // ( get )
   static const String aiWelcome = "/api/ai/welcome"; // ( get )
+  static const String aiChatStream = "/api/ai/chat/stream"; // ( post, SSE — text/event-stream )
+  static const String aiParsePdf = "/api/ai/parse-pdf"; // ( post, multipart/form-data, max 10MB, .pdf only )
 }

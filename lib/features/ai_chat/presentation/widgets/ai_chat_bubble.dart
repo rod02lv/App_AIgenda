@@ -34,52 +34,27 @@ class AiChatBubble extends StatelessWidget {
       height: 1.4,
     );
 
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 12),
-      child: Align(
-        alignment: isUser ? Alignment.centerRight : Alignment.centerLeft,
-        child: Row(
-          mainAxisAlignment: isUser ? MainAxisAlignment.end : MainAxisAlignment.start,
-          crossAxisAlignment: CrossAxisAlignment.end,
-          children: [
-            if (!isUser)
-              Container(
-                width: 28,
-                height: 28,
-                margin: const EdgeInsets.only(right: 8, bottom: 4),
-                decoration: BoxDecoration(
-                  color: AppColors.primary.withOpacity(0.15),
-                  borderRadius: BorderRadius.circular(8),
-                ),
-                child: Center(
-                  child: Icon(
-                    Icons.auto_awesome_rounded,
-                    size: 16,
-                    color: AppColors.primary,
-                  ),
-                ),
-              ),
-            Container(
-              constraints: BoxConstraints(
-                maxWidth: MediaQuery.of(context).size.width * 0.7,
-              ),
-              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-              decoration: BoxDecoration(
-                color: bg,
-                border: !isUser && !message.isError
-                    ? Border.all(color: AppColors.cardBorder)
-                    : null,
-                borderRadius: BorderRadius.only(
-                  topLeft: Radius.circular(AppValues.radiusLg),
-                  topRight: Radius.circular(AppValues.radiusLg),
-                  bottomLeft: Radius.circular(isUser ? AppValues.radiusLg : 4),
-                  bottomRight: Radius.circular(isUser ? 4 : AppValues.radiusLg),
-                ),
-              ),
-              child: Text(message.text, style: textStyle),
-            ),
-          ],
+    return Align(
+      alignment: isUser ? Alignment.centerRight : Alignment.centerLeft,
+      child: Container(
+        constraints: BoxConstraints(
+          maxWidth: MediaQuery.of(context).size.width * 0.78,
         ),
+        margin: const EdgeInsets.symmetric(vertical: 4, horizontal: 12),
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+        decoration: BoxDecoration(
+          color: bg,
+          border: !isUser && !message.isError
+              ? Border.all(color: AppColors.cardBorder)
+              : null,
+          borderRadius: BorderRadius.only(
+            topLeft: Radius.circular(AppValues.radiusLg),
+            topRight: Radius.circular(AppValues.radiusLg),
+            bottomLeft: Radius.circular(isUser ? AppValues.radiusLg : 4),
+            bottomRight: Radius.circular(isUser ? 4 : AppValues.radiusLg),
+          ),
+        ),
+        child: Text(message.text, style: textStyle),
       ),
     );
   }

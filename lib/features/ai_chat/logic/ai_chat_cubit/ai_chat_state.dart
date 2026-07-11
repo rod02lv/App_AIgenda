@@ -13,13 +13,7 @@ class AiChatWelcomeLoading extends AiChatState {}
 class AiChatReady extends AiChatState {
   final List<AiChatMessageModel> messages;
   final bool isSending; // true while waiting for the AI's reply
-  final String? welcomeMessage;
-  
-  AiChatReady(
-    this.messages, {
-    this.isSending = false,
-    this.welcomeMessage,
-  });
+  AiChatReady(this.messages, {this.isSending = false});
 }
 
 /// The initial welcome fetch failed — screen can still show a retry
