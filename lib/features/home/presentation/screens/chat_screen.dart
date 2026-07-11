@@ -239,7 +239,7 @@ class _ChatScreenState extends State<ChatScreen>
                   const Icon(Icons.add_rounded,
                       color: Color(0xFF7C5CBF), size: 16),
                   const SizedBox(width: 5),
-                  Text('New Chat',
+                  Text(AppStrings.chatNewChat,
                       style: GoogleFonts.poppins(
                         fontSize: 13,
                         fontWeight: FontWeight.w500,
@@ -265,7 +265,7 @@ class _ChatScreenState extends State<ChatScreen>
                 const Icon(Icons.smart_toy_rounded,
                     color: Colors.white, size: 14),
                 const SizedBox(width: 4),
-                Text('AIGENDA AI',
+                Text(AppStrings.chatAigendaAi,
                     style: GoogleFonts.poppins(
                       fontSize: 11,
                       fontWeight: FontWeight.w600,
@@ -419,7 +419,7 @@ class _ChatScreenState extends State<ChatScreen>
                           fontSize: 14,
                           color: const Color(0xFF1E0F5C)),
                       decoration: InputDecoration(
-                        hintText: 'Type your message here...',
+                        hintText: AppStrings.chatTypeMessage,
                         hintStyle: GoogleFonts.poppins(
                             fontSize: 13,
                             color: const Color(0xFFBBB8CC)),
@@ -575,7 +575,7 @@ class _ChatDrawer extends StatelessWidget {
                       const Icon(Icons.add_rounded,
                           color: Colors.white, size: 18),
                       const SizedBox(width: 6),
-                      Text('New Chat',
+                      Text(AppStrings.chatNewChat,
                           style: GoogleFonts.poppins(
                             fontSize: 14,
                             fontWeight: FontWeight.w600,

@@ -67,6 +67,19 @@ class _TasksListViewState extends State<TasksListView> {
     (status: TaskStatus.done,       label: 'Done',        dotColor: AppColors.success),
   ];
 
+  String _getLabelForStatus(TaskStatus status) {
+    switch (status) {
+      case TaskStatus.todo:
+        return AppStrings.tkToDo;
+      case TaskStatus.inProgress:
+        return AppStrings.tkInProgress;
+      case TaskStatus.done:
+        return AppStrings.tkDone;
+      case TaskStatus.cancelled:
+        return AppStrings.tkCancelled;
+    }
+  }
+
   List<TaskModel> _tasksFor(TaskStatus s) =>
       widget.tasks.where((t) => t.status == s).toList();
 
@@ -107,7 +120,7 @@ class _TasksListViewState extends State<TasksListView> {
               _buildSwipeHint(),
               const SizedBox(height: 8),
               for (final g in _groups)
-                _buildGroup(g.status, g.label, g.dotColor),
+                _buildGroup(g.status, _getLabelForStatus(g.status), g.dotColor),
             ],
           ),
         ),

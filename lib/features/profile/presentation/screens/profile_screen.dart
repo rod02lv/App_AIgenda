@@ -110,7 +110,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                                                  AppStrings.prPersonalInformation,
+                          AppStrings.prPersonalInformation,
                           style: AppTextStyles.profileSectionTitle,
                         ),
                         const SizedBox(height: 12),
@@ -139,7 +139,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
           );
         },
       ),
-      floatingActionButton: AppBottomNav.fab(onTap: () {}),
+      floatingActionButton: AppBottomNav.fab(
+        onTap: () => context.push(RouteNames.chatBot), // push مش go
+      ),
       floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
       bottomNavigationBar: AppBottomNav(
         currentIndex: _navIndex,
@@ -183,7 +185,7 @@ class _ActionsCard extends StatelessWidget {
           ProfileActionRow(
             icon: AppIcons.edit,
             iconColor: AppColors.primary,
-                      label: AppStrings.prEditProfile,
+            label: AppStrings.prEditProfile,
             onTap: onEditProfile,
           ),
           const Divider(
@@ -196,14 +198,19 @@ class _ActionsCard extends StatelessWidget {
           ProfileActionRow(
             icon: Icons.link_rounded,
             iconColor: AppColors.primary,
-                      label: AppStrings.prConnectApps,
+            label: AppStrings.prConnectApps,
             onTap: onConnectApps,
           ),
-          const Divider(height: 1, thickness: 1, color: Color(0xFFF0EEF8), indent: 56),
+          const Divider(
+            height: 1,
+            thickness: 1,
+            color: Color(0xFFF0EEF8),
+            indent: 56,
+          ),
           ProfileActionRow(
             icon: AppIcons.logout,
             iconColor: AppColors.error,
-                      label: AppStrings.prSignOut,
+            label: AppStrings.prSignOut,
             isDestructive: true,
             onTap: onSignOut,
           ),
@@ -212,20 +219,6 @@ class _ActionsCard extends StatelessWidget {
     );
   }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 // import 'package:flutter/material.dart';
 // import 'package:flutter_bloc/flutter_bloc.dart';

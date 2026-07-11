@@ -156,8 +156,8 @@ class _ConnectionsGrid extends StatelessWidget {
         iconColor: const Color(0xFF4285F4),
         title: 'Google Calendar & Gmail',
         description:
-        'Sync your meetings, schedule, and emails directly to your tasks.',
-        tagLabel: 'Productivity',
+        'زامن اجتماعاتك وجدولك ورسائلك الإلكترونية مباشرةً مع مهامك.',
+        tagLabel: 'الانتاجية',
         provider: AppProviderType.google,
         isConnected: google?.isConnected ?? false,
         isLoading: loadingProvider == AppProviderType.google,
@@ -171,8 +171,8 @@ class _ConnectionsGrid extends StatelessWidget {
         iconColor: AppColors.textPrimary,
         title: 'GitHub',
         description:
-        'Link repositories, track pull request status, and sync issues with your project tasks.',
-        tagLabel: 'Development',
+        'اربط مستودعات GitHub، وتتبع طلبات السحب، وزامن المشكلات مع مهام مشروعك.',
+        tagLabel: 'التطوير',
         provider: AppProviderType.github,
         isConnected: github?.isConnected ?? false,
         isLoading: loadingProvider == AppProviderType.github,

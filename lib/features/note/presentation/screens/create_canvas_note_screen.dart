@@ -24,9 +24,9 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../../../core/constants/app_strings.dart';
 import '../../logic/note_cubit/note_cubit.dart';
 import '../note_ui_types.dart';
-import '../../../../core/constants/app_strings.dart';
 import '../widgets/canvas_painter.dart';
 
 enum _ActiveTool { pen, marker, shape, text, eraser }
@@ -168,11 +168,11 @@ class _CreateCanvasNoteScreenState extends State<CreateCanvasNoteScreen> {
     final text = await showDialog<String>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        title: const Text('Add text'),
+        title: Text(AppStrings.ntAddTextDialog),
         content: TextField(controller: controller, autofocus: true),
         actions: [
-          TextButton(onPressed: () => Navigator.of(dialogContext).pop(), child: const Text('Cancel')),
-          TextButton(onPressed: () => Navigator.of(dialogContext).pop(controller.text.trim()), child: const Text('Add')),
+          TextButton(onPressed: () => Navigator.of(dialogContext).pop(), child: Text(AppStrings.ntCancel)),
+          TextButton(onPressed: () => Navigator.of(dialogContext).pop(controller.text.trim()), child: Text(AppStrings.ntAdd)),
         ],
       ),
     );

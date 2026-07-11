@@ -54,10 +54,10 @@ class OnboardingSlide extends StatelessWidget {
                 dataModel.description,
                 textAlign: TextAlign.center,
                 style: GoogleFonts.outfit(
-                  fontSize:18,
+                  fontSize: 16,
                   fontWeight: FontWeight.w400,
                   color: AppColors.appPurpleLight,
-                  height: 1.6,
+                  height: 1.5,
                 ),
               ),
             ],

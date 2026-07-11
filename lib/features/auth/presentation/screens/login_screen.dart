@@ -53,7 +53,7 @@ class _LoginScreenState extends State<LoginScreen> {
           children: [
             //  Email Field
             LabeledAuthField(
-              label: 'Email',
+              label: AppStrings.authEmail,
               hint: AppStrings.emailHint,
               controller: _emailCtrl,
               prefixIcon: AppIcons.email,
@@ -63,7 +63,7 @@ class _LoginScreenState extends State<LoginScreen> {
 
             //  Password Field
             LabeledAuthField(
-              label: 'Password',
+              label: AppStrings.authPassword,
               hint: AppStrings.passwordHint,
               controller: _passwordCtrl,
               prefixIcon: AppIcons.key,
@@ -74,7 +74,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 onToggle: () =>
                     setState(() => _obscurePassword = !_obscurePassword),
               ),
-              validator: (v) => (v == null || v.isEmpty) ? 'Required' : null,
+              validator: (v) => (v == null || v.isEmpty) ? AppStrings.authRequired : null,
             ),
 
             //  Forgot Password

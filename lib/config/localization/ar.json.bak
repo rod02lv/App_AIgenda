@@ -338,7 +338,7 @@
     "acGithub": "GitHub",
     "acGithubDescription": "ربط المستودعات، تتبع حالة pull requests، ومزامنة القضايا مع مهام المشروع.",
     "acDevelopmentTag": "التطوير",
-    "acNotion": "Notion",
+    "acNotion": "NotebookLM",
     "acNotionDescription": "استيراد الصفحات وقواعد البيانات من Notion بسلاسة إلى مساحة مشروعك.",
     "acSlack": "Slack",
     "acSlackDescription": "تلقي إشعارات فورية في قنواتك وإنشاء مهام مباشرةً من الرسائل.",

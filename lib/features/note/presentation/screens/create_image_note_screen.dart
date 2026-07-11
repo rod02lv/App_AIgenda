@@ -25,9 +25,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:image_picker/image_picker.dart';
 
+import '../../../../../core/constants/app_strings.dart';
 import '../../logic/note_cubit/note_cubit.dart';
 import '../note_ui_types.dart';
-import '../../../../core/constants/app_strings.dart';
 
 class CreateImageNoteScreen extends StatefulWidget {
   const CreateImageNoteScreen({
@@ -159,9 +159,9 @@ class _CreateImageNoteScreenState extends State<CreateImageNoteScreen> {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      _PickerIcon(icon: Icons.camera_alt_outlined, label: 'Take Photo', color: color, onTap: _takePhoto),
+                      _PickerIcon(icon: Icons.camera_alt_outlined, label: AppStrings.ntTakePhoto, color: color, onTap: _takePhoto),
                       const SizedBox(width: 36),
-                      _PickerIcon(icon: Icons.image_outlined, label: 'Gallery', color: color, onTap: _pickFromGallery),
+                      _PickerIcon(icon: Icons.image_outlined, label: AppStrings.ntGallery, color: color, onTap: _pickFromGallery),
                     ],
                   ),
                   const SizedBox(height: 14),

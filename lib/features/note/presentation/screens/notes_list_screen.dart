@@ -198,8 +198,8 @@ class _NotesListViewState extends State<_NotesListView> {
           ? TextField(
               controller: _searchController,
               autofocus: true,
-              decoration: const InputDecoration(
-                hintText: 'Search notes…',
+              decoration: InputDecoration(
+                hintText: AppStrings.ntSearchNotes,
                 border: InputBorder.none,
               ),
               onChanged: (v) => setState(() => _query = v),
@@ -316,7 +316,7 @@ class _ErrorView extends StatelessWidget {
             const SizedBox(height: 12),
             Text(message, textAlign: TextAlign.center, style: const TextStyle(color: Color(0xFF6B6B80))),
             const SizedBox(height: 16),
-            OutlinedButton(onPressed: onRetry, child: const Text('Retry')),
+            OutlinedButton(onPressed: onRetry, child: Text(AppStrings.ntRetry)),
           ],
         ),
       ),

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import '../../../../core/constants/app_icons.dart';
+import '../../../../core/constants/app_strings.dart';
 import '../../../../core/utils/navigation_helper.dart';
 import '../../logic/auth_cubit/auth_cubit.dart';
 import '../../logic/auth_cubit/auth_state.dart';
@@ -25,8 +26,8 @@ class CheckEmailScreen extends StatelessWidget {
     final isLoading = state is ForgetPasswordLoading;
 
     return AuthConsumer(
-      title: 'Forgot Password?',
-      subtitle: "Enter your email and we'll send you a reset code.",
+      title: AppStrings.authForgotPassword,
+      subtitle: AppStrings.authEnterEmailReset,
       isLoadingCondition: (state) => state is ForgetPasswordLoading,
       listener: (context, state) {
         if (state is ForgetPasswordSuccess) {
@@ -38,8 +39,8 @@ class CheckEmailScreen extends StatelessWidget {
         child: Column(
           children: [
             LabeledAuthField(
-              label: 'Email Address',
-              hint: 'email@example.com',
+              label: AppStrings.authEmail,
+              hint: AppStrings.emailHint,
               controller: _emailCtrl,
               prefixIcon: AppIcons.email,
               enabled: !isLoading,
@@ -47,7 +48,7 @@ class CheckEmailScreen extends StatelessWidget {
             ),
             const SizedBox(height: 32),
             AuthGradientButton(
-              label: 'Send Reset Code',
+              label: AppStrings.authSendResetCode,
               isLoading: isLoading,
               onTap: () {
                 if (_formKey.currentState!.validate()) {
@@ -58,7 +59,7 @@ class CheckEmailScreen extends StatelessWidget {
             const SizedBox(height: 24),
             AuthFooter(
               leadingText: "Remember your password?",
-              actionText: "Back to Sign In",
+              actionText: AppStrings.authBackToSignIn,
               isLoading: isLoading,
               onActionTap: () => pop(context),
             ),

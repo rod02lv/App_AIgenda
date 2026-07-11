@@ -86,10 +86,11 @@ class _WsListItemState extends State<WsListItem>
   late Animation<double> _scale;
   Color _color = AppColors.primary;
 
-  // TODO(backend): WorkspaceModel لسه معندوش completedTasks.
-  // لحد ما الـ field تتضاف من الباك إند، الـ progress بيفضل 0
-  // (zero كـ fallback حقيقي، مش رقم وهمي).
-  static const double _progress = 0.0;
+  double _calculateProgress() {
+    final total = widget.workspace.numberOfTasks;
+    if (total == 0) return 0.0;
+    return widget.workspace.completedTasks / total;
+  }
 
   @override
   void initState() {
@@ -236,7 +237,7 @@ class _WsListItemState extends State<WsListItem>
                             color: AppColors.textDark)),
                     const Spacer(),
                     Text(
-                      '${(_progress * 100).toInt()}%',
+                      '${(_calculateProgress() * 100).toInt()}%',
                       style: GoogleFonts.outfit(
                           fontSize: 13,
                           fontWeight: FontWeight.w800,
@@ -251,7 +252,7 @@ class _WsListItemState extends State<WsListItem>
                 child: ClipRRect(
                   borderRadius: BorderRadius.circular(6),
                   child: LinearProgressIndicator(
-                    value: _progress,
+                       value: _calculateProgress(),
                     backgroundColor: _color.withOpacity(0.12),
                     color: _color,
                     minHeight: 6,
@@ -265,13 +266,13 @@ class _WsListItemState extends State<WsListItem>
                   children: [
                     _Chip(
                       icon: Icons.check_circle_outline_rounded,
-                      label: '${widget.workspace.numberOfTasks} Tasks',
+                      label: '${widget.workspace.numberOfTasks} ${AppStrings.wsTasks}',
                       color: _color,
                     ),
                     const SizedBox(width: 8),
                     _Chip(
                       icon: Icons.folder_outlined,
-                      label: '${widget.workspace.numberOfSpaces} Spaces',
+                      label: '${widget.workspace.numberOfSpaces} ${AppStrings.wsSpaces}',
                       color: _color,
                     ),
                   ],

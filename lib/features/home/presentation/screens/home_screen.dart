@@ -48,19 +48,22 @@ class _HomeScreenState extends State<HomeScreen> {
   static const _mockNotes = [
     HomeNotePreview(
       title: 'Architecture Ideas',
-      preview: 'Discussing the serverless deployment and the migration plan for Q3…',
+      preview:
+          'Discussing the serverless deployment and the migration plan for Q3…',
       color: Color(0xFF6C4AB6),
       timeAgo: '5 hours ago',
     ),
     HomeNotePreview(
       title: 'Meeting Minutes',
-      preview: 'The team agreed to pilot the mobile dashboard to validate our KPIs.',
+      preview:
+          'The team agreed to pilot the mobile dashboard to validate our KPIs.',
       color: Color(0xFF1D9E75),
       timeAgo: 'Yesterday',
     ),
     HomeNotePreview(
       title: 'Sprint Retro',
-      preview: 'Velocity improved by 20%. Need to address backlog grooming next.',
+      preview:
+          'Velocity improved by 20%. Need to address backlog grooming next.',
       color: Color(0xFF4A90E2),
       timeAgo: '2 days ago',
     ),
@@ -147,9 +150,7 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
             ),
             const SliverToBoxAdapter(child: SizedBox(height: 24)),
-            const SliverToBoxAdapter(
-              child: HomeWorkspaceOverviewSection(),
-            ),
+            const SliverToBoxAdapter(child: HomeWorkspaceOverviewSection()),
             const SliverToBoxAdapter(child: SizedBox(height: 24)),
             SliverToBoxAdapter(
               child: HomeRecentNotesSection(
@@ -161,14 +162,15 @@ class _HomeScreenState extends State<HomeScreen> {
           ],
         ),
       ),
-      floatingActionButton: AppBottomNav.fab(onTap: () {}),
+      floatingActionButton: AppBottomNav.fab(
+        onTap: () => context.push(RouteNames.chatBot), // push مش go
+      ),
       floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
       bottomNavigationBar: AppBottomNav(
         currentIndex: _navIndex,
         onTap: (i) => setState(() => _navIndex = i),
         onHomeTap: () {},
-        onAnalyticsTap: () => context.go(RouteNames.analytics),   // ← دي
-
+        onAnalyticsTap: () => context.go(RouteNames.analytics), // ← دي
         // context.go عشان تمسح الـ stack وترجع لـ Home نظيف
         onWorkspacesTap: () => context.go(RouteNames.workspaces),
         onProfileTap: () => context.go(RouteNames.profile),

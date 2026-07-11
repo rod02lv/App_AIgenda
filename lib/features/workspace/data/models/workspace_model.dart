@@ -9,6 +9,7 @@ class WorkspaceModel {
   final int numberOfMembers;
   final int numberOfTasks;
   final int numberOfSpaces;
+  final int completedTasks;
   final bool isOwnedByCurrentUser;
 
   WorkspaceModel({
@@ -20,6 +21,7 @@ class WorkspaceModel {
     required this.numberOfMembers,
     required this.numberOfTasks,
     required this.numberOfSpaces,
+    required this.completedTasks,
     required this.isOwnedByCurrentUser,
   });
 
@@ -33,6 +35,7 @@ class WorkspaceModel {
       numberOfMembers: json[ApiKeys.numberOfMembers] ?? 0,
       numberOfTasks: json[ApiKeys.numberOfTasks] ?? 0,
       numberOfSpaces: json[ApiKeys.numberOfSpaces] ?? 0,
+      completedTasks: json[ApiKeys.completedTasks] ?? 0,
       isOwnedByCurrentUser: json[ApiKeys.isOwnedByCurrentUser] ?? false,
     );
   }

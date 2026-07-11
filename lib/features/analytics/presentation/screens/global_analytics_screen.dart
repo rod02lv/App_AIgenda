@@ -97,7 +97,10 @@ class _GlobalAnalyticsScreenState extends State<GlobalAnalyticsScreen> {
                     }
 
                     if (state is GlobalAnalyticsError) {
-                      return _ErrorView(message: state.message, onRetry: _refresh);
+                      return _ErrorView(
+                        message: state.message,
+                        onRetry: _refresh,
+                      );
                     }
 
                     if (state is GlobalAnalyticsSuccess) {
@@ -123,16 +126,21 @@ class _GlobalAnalyticsScreenState extends State<GlobalAnalyticsScreen> {
                               GlobalStatsGrid(
                                 totalTasks: dashboard.stats.totalTasks,
                                 completedTasks: dashboard.stats.completedTasks,
-                                inProgressTasks: dashboard.stats.inProgressTasks,
+                                inProgressTasks:
+                                    dashboard.stats.inProgressTasks,
                                 overdueTasks: dashboard.stats.overdueTasks,
                               ),
                               const SizedBox(height: 16),
                               GlobalWeeklyFocusCard(
                                 days: dashboard.weeklyFocusDays,
-                                focusSessions: dashboard.stats.focusSessionsThisWeek,
+                                focusSessions:
+                                    dashboard.stats.focusSessionsThisWeek,
                               ),
                               const SizedBox(height: 20),
-                              _SectionLabel(AppStrings.anYourWorkspaces, preview: true),
+                              _SectionLabel(
+                                AppStrings.anYourWorkspaces,
+                                preview: true,
+                              ),
                               const SizedBox(height: 10),
                               ...GlobalAnalyticsMockData.workspaces.map(
                                 (w) => Padding(
@@ -147,7 +155,8 @@ class _GlobalAnalyticsScreenState extends State<GlobalAnalyticsScreen> {
                               ),
                               const SizedBox(height: 16),
                               GlobalRecentActivityCard(
-                                activities: GlobalAnalyticsMockData.recentActivities,
+                                activities:
+                                    GlobalAnalyticsMockData.recentActivities,
                                 onViewAll: () {},
                               ),
                             ],
@@ -163,7 +172,9 @@ class _GlobalAnalyticsScreenState extends State<GlobalAnalyticsScreen> {
             ],
           ),
         ),
-        floatingActionButton: AppBottomNav.fab(onTap: () {}),
+        floatingActionButton: AppBottomNav.fab(
+          onTap: () => context.push(RouteNames.chatBot), // push مش go
+        ),
         floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
         bottomNavigationBar: AppBottomNav(
           currentIndex: _navIndex,
@@ -232,8 +243,11 @@ class _Header extends StatelessWidget {
           // nothing to "pop" — routes it to Home instead.
           GestureDetector(
             onTap: () => context.go(RouteNames.home),
-            child: const Icon(Icons.arrow_back_ios_new_rounded,
-                color: AppColors.primary, size: 18),
+            child: const Icon(
+              Icons.arrow_back_ios_new_rounded,
+              color: AppColors.primary,
+              size: 18,
+            ),
           ),
           Expanded(
             child: Text(
@@ -249,9 +263,15 @@ class _Header extends StatelessWidget {
           CircleAvatar(
             radius: 18,
             backgroundColor: AppColors.primary.withOpacity(0.15),
-            backgroundImage: avatarUrl != null ? NetworkImage(avatarUrl!) : null,
+            backgroundImage: avatarUrl != null
+                ? NetworkImage(avatarUrl!)
+                : null,
             child: avatarUrl == null
-                ? const Icon(Icons.person_rounded, color: AppColors.primary, size: 18)
+                ? const Icon(
+                    Icons.person_rounded,
+                    color: AppColors.primary,
+                    size: 18,
+                  )
                 : null,
           ),
         ],
@@ -273,18 +293,28 @@ class _ErrorView extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Icon(Icons.error_outline_rounded, color: AppColors.error, size: 36),
+            const Icon(
+              Icons.error_outline_rounded,
+              color: AppColors.error,
+              size: 36,
+            ),
             const SizedBox(height: 10),
             Text(
               message,
               textAlign: TextAlign.center,
-              style: GoogleFonts.poppins(fontSize: 13, color: AppColors.textMuted),
+              style: GoogleFonts.poppins(
+                fontSize: 13,
+                color: AppColors.textMuted,
+              ),
             ),
             const SizedBox(height: 14),
             GestureDetector(
               onTap: onRetry,
               child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 20,
+                  vertical: 10,
+                ),
                 decoration: BoxDecoration(
                   color: AppColors.primary,
                   borderRadius: BorderRadius.circular(AppValues.radiusMd - 1),

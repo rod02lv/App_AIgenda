@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../config/routes/route_names.dart';
 import '../../../../core/constants/app_icons.dart';
+import '../../../../core/constants/app_strings.dart';
 import '../../../../core/utils/navigation_helper.dart';
 import '../../logic/auth_cubit/auth_cubit.dart';
 import '../../logic/auth_cubit/auth_state.dart';
@@ -53,8 +54,8 @@ class _ConfirmEmailScreenState extends State<ConfirmEmailScreen> {
     final isLoading = authCubit.state is ConfirmEmailLoading;
 
     return AuthConsumer(
-      title: 'Verify Your Email',
-      subtitle: 'We sent a code to ${_email ?? "your email"}',
+      title: AppStrings.authVerifyYourEmail,
+      subtitle: '${AppStrings.authWeSentCodeTo} ${_email ?? AppStrings.authEmail}',
       isLoadingCondition: (state) => state is ConfirmEmailLoading,
       listener: _handleStateChanges,
       child: Form(
@@ -62,18 +63,18 @@ class _ConfirmEmailScreenState extends State<ConfirmEmailScreen> {
         child: Column(
           children: [
             LabeledAuthField(
-              label: 'Verification Code',
+              label: AppStrings.authVerificationCode,
               hint: '',
               controller: _codeCtrl,
               enabled: !isLoading,
               keyboardType: TextInputType.number,
-              validator: (v) => v == null || v.isEmpty ? 'Required' : null,
+              validator: (v) => v == null || v.isEmpty ? AppStrings.authRequired : null,
               prefixIcon: AppIcons.key,
             ),
             const SizedBox(height: 24),
 
             AuthGradientButton(
-              label: 'Confirm',
+              label: AppStrings.authConfirm,
               isLoading: isLoading,
               onTap: () => _onConfirmPressed(context),
             ),
@@ -89,7 +90,7 @@ class _ConfirmEmailScreenState extends State<ConfirmEmailScreen> {
 
   void _handleStateChanges(BuildContext context, AuthState state) {
     if (state is ConfirmEmailSuccess) {
-      showSuccessMessage(context, 'Email Verified! Redirecting...');
+      showSuccessMessage(context, AppStrings.authEmailVerified);
       Future.delayed(
         const Duration(seconds: 2),
         () => navigateTo(context, RouteNames.login),
@@ -101,7 +102,7 @@ class _ConfirmEmailScreenState extends State<ConfirmEmailScreen> {
     }
 
     if (state is ResendEmailSuccess) {
-      showSuccessMessage(context, 'Check your inbox for a new code.');
+      showSuccessMessage(context, AppStrings.authCheckInbox);
     }
 
     if (state is ResendEmailFailure) {
@@ -131,7 +132,7 @@ class _ConfirmEmailScreenState extends State<ConfirmEmailScreen> {
 
                 context.read<AuthCubit>().resendConfirmEmail(_email!);
               },
-        child: const Text("Didn't get a code? Resend"),
+        child: Text(AppStrings.authDidntGetCode),
       ),
     );
   }

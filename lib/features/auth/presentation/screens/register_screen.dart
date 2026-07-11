@@ -83,25 +83,25 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   children: [
                     Expanded(
                       child: LabeledAuthField(
-                        label: 'First Name',
+                        label: AppStrings.authFirstName,
                         hint: '',
                         controller: _firstNameCtrl,
                         prefixIcon: AppIcons.person,
                         enabled: !isLoading,
                         validator: (v) =>
-                            v?.trim().isEmpty ?? true ? 'Required' : null,
+                            v?.trim().isEmpty ?? true ? AppStrings.authRequired : null,
                       ),
                     ),
                     const SizedBox(width: 12),
                     Expanded(
                       child: LabeledAuthField(
-                        label: 'Last Name',
+                        label: AppStrings.authLastName,
                         hint: '',
                         controller: _lastNameCtrl,
                         prefixIcon: AppIcons.person,
                         enabled: !isLoading,
                         validator: (v) =>
-                            v?.trim().isEmpty ?? true ? 'Required' : null,
+                            v?.trim().isEmpty ?? true ? AppStrings.authRequired : null,
                       ),
                     ),
                   ],
@@ -109,7 +109,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
                 //  Email Field
                 LabeledAuthField(
-                  label: 'Email',
+                  label: AppStrings.authEmail,
                   hint: AppStrings.emailHint,
                   controller: _emailCtrl,
                   prefixIcon: AppIcons.email,
@@ -120,7 +120,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
                 //  Password Field
                 LabeledAuthField(
-                  label: 'Password',
+                  label: AppStrings.authPassword,
                   hint: AppStrings.passwordHint,
                   controller: _passwordCtrl,
                   prefixIcon: AppIcons.key,
@@ -136,7 +136,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
                 //  Confirm Password Field
                 LabeledAuthField(
-                  label: 'Confirm Password',
+                  label: AppStrings.authConfirmPassword,
                   hint: AppStrings.confirmPasswordHint,
                   controller: _confirmCtrl,
                   prefixIcon: AppIcons.key,

@@ -74,26 +74,24 @@ class _WorkspaceBodyState extends State<_WorkspaceBody> {
             if (state is WorkspaceError) {
               return WsErrorView(
                 message: state.message,
-                onRetry: () =>
-                    ctx.read<WorkspaceCubit>().getWorkspaces(),
+                onRetry: () => ctx.read<WorkspaceCubit>().getWorkspaces(),
               );
             }
 
             // ── Empty ────────────────────────────────
-            if (state is WorkspacesSuccess &&
-                state.data.items.isEmpty) {
+            if (state is WorkspacesSuccess && state.data.items.isEmpty) {
               return CustomScrollView(
                 physics: const BouncingScrollPhysics(),
                 slivers: [
                   SliverToBoxAdapter(
-                      child: _WsScreenHeader(
-                    onCreateTap: () => _openCreateSheet(ctx),
-                  )),
+                    child: _WsScreenHeader(
+                      onCreateTap: () => _openCreateSheet(ctx),
+                    ),
+                  ),
                   const SliverFillRemaining(
                     hasScrollBody: false,
-                    child: WsEmptyView()
-                    ),
-                  
+                    child: WsEmptyView(),
+                  ),
                 ],
               );
             }
@@ -111,8 +109,7 @@ class _WorkspaceBodyState extends State<_WorkspaceBody> {
                       onCreateTap: () => _openCreateSheet(ctx),
                     ),
                   ),
-                  const SliverToBoxAdapter(
-                      child: SizedBox(height: 4)),
+                  const SliverToBoxAdapter(child: SizedBox(height: 4)),
                   SliverPadding(
                     padding: const EdgeInsets.symmetric(
                       horizontal: AppValues.horizontalPadding,
@@ -120,22 +117,20 @@ class _WorkspaceBodyState extends State<_WorkspaceBody> {
                     sliver: SliverList(
                       delegate: SliverChildBuilderDelegate(
                         (_, i) => Padding(
-                          padding:
-                              const EdgeInsets.only(bottom: 14),
+                          padding: const EdgeInsets.only(bottom: 14),
                           child: WsListItem(
                             workspace: items[i],
-                            onDelete: (id) =>
-                                cubit.deleteWorkspace(id),
+                            onDelete: (id) => cubit.deleteWorkspace(id),
                             onLeave: (id, email) =>
                                 cubit.leaveWorkspace(id, email),
-                            onEdit: ({
-                              required workspaceId,
-                              required name,
-                              required description,
-                              required iconCode,
-                              required visibility,
-                            }) =>
-                                cubit.editWorkspace(
+                            onEdit:
+                                ({
+                                  required workspaceId,
+                                  required name,
+                                  required description,
+                                  required iconCode,
+                                  required visibility,
+                                }) => cubit.editWorkspace(
                                   workspaceId: workspaceId,
                                   name: name,
                                   description: description,
@@ -148,8 +143,7 @@ class _WorkspaceBodyState extends State<_WorkspaceBody> {
                       ),
                     ),
                   ),
-                  const SliverToBoxAdapter(
-                      child: SizedBox(height: 100)),
+                  const SliverToBoxAdapter(child: SizedBox(height: 100)),
                 ],
               );
             }
@@ -158,9 +152,10 @@ class _WorkspaceBodyState extends State<_WorkspaceBody> {
           },
         ),
       ),
-      floatingActionButton: AppBottomNav.fab(onTap: () {}),
-      floatingActionButtonLocation:
-          FloatingActionButtonLocation.centerDocked,
+      floatingActionButton: AppBottomNav.fab(
+        onTap: () => context.push(RouteNames.chatBot), // push مش go
+      ),
+      floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
       bottomNavigationBar: AppBottomNav(
         currentIndex: _navIndex,
         onTap: (i) => setState(() => _navIndex = i),
@@ -219,8 +214,7 @@ class _WsScreenHeader extends StatelessWidget {
               height: 52,
               decoration: BoxDecoration(
                 gradient: AppColors.appPurpleGradient,
-                borderRadius:
-                    BorderRadius.circular(AppValues.pillRadius),
+                borderRadius: BorderRadius.circular(AppValues.pillRadius),
                 boxShadow: [
                   BoxShadow(
                     color: AppColors.appPurpleDark.withOpacity(0.30),

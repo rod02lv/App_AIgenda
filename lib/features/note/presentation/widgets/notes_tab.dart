@@ -667,7 +667,7 @@ class _NoteContextMenu extends StatelessWidget {
           const SizedBox(height: 14),
           _CtxItem(
             icon: Icons.visibility_outlined,
-            label: 'View note',
+            label: AppStrings.ntViewNote,
             color: AppColors.primary,
             onTap: () {
               Navigator.pop(context);
@@ -676,7 +676,7 @@ class _NoteContextMenu extends StatelessWidget {
           ),
           _CtxItem(
             icon: Icons.edit_outlined,
-            label: 'Edit note',
+            label: AppStrings.ntEditNote,
             color: AppColors.textMuted,
             onTap: () {
               Navigator.pop(context);
@@ -687,7 +687,7 @@ class _NoteContextMenu extends StatelessWidget {
             icon: note.isPinned
                 ? Icons.push_pin_rounded
                 : Icons.push_pin_outlined,
-            label: note.isPinned ? 'Unpin' : 'Pin',
+            label: note.isPinned ? AppStrings.ntUnpin : AppStrings.ntPin,
             color: AppColors.warning,
             onTap: () {
               Navigator.pop(context);

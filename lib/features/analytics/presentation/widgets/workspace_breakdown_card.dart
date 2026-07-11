@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../../../../core/constants/app_colors.dart';
+import '../../../../core/constants/app_strings.dart';
 import '../../../../core/constants/app_values.dart';
 import '../../../workspace/utils/workspace_icon_mapper.dart';
 import '../../data/mock/global_analytics_mock_data.dart';
@@ -102,19 +103,19 @@ class WorkspaceBreakdownCard extends StatelessWidget {
             Row(
               children: [
                 _MiniStat(
-                  label: 'To do',
+                  label: AppStrings.anToDo,
                   count: workspace.todoTasks,
                   color: AppColors.textMuted,
                 ),
                 const SizedBox(width: 16),
                 _MiniStat(
-                  label: 'In progress',
+                  label: AppStrings.anInProgress,
                   count: workspace.inProgressTasks,
                   color: AppColors.gradientBlue,
                 ),
                 const SizedBox(width: 16),
                 _MiniStat(
-                  label: 'Done',
+                  label: AppStrings.anDone,
                   count: workspace.completedTasks,
                   color: AppColors.success,
                 ),

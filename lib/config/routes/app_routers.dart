@@ -1,4 +1,6 @@
 import 'package:ajenda_app/core/network/api_keys.dart';
+import 'package:ajenda_app/features/ai_chat/logic/ai_chat_cubit/ai_chat_cubit.dart';
+import 'package:ajenda_app/features/ai_chat/presentation/screens/ai_chat_screen.dart';
 import 'package:ajenda_app/features/app-connections/presentation/screens/connect_apps_screen.dart';
 import 'package:ajenda_app/features/profile/logic/profile_cubit/profile_cubit.dart';
 import 'package:ajenda_app/features/profile/presentation/screens/edit_profile_screen.dart';
@@ -110,6 +112,17 @@ final GoRouter appRouter = GoRouter(
     GoRoute(
       path: RouteNames.analytics,
       builder: (_, __) => const GlobalAnalyticsScreen(),
+    ),
+
+    // ── AI Chat ───────────────────────────────────────────────
+    // ✅ sendMessage()/getStatus() hit working endpoints, welcome message
+    // is a documented backend stub — see lib/features/ai_chat/README.
+    GoRoute(
+      path: RouteNames.chatBot,
+      builder: (_, __) => BlocProvider(
+        create: (_) => getIt<AiChatCubit>(),
+        child: const AiChatScreen(),
+      ),
     ),
 
     // ── Profile ───────────────────────────────────────────────

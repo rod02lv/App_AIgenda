@@ -5,6 +5,10 @@
 // on case-insensitive filesystems (Windows/default macOS) but fail on
 // case-sensitive ones (Linux, most CI). Keep this lowercase everywhere.
 
+import 'package:ajenda_app/features/ai_chat/data/data_source/ai_chat_remote_data_source.dart';
+import 'package:ajenda_app/features/ai_chat/data/repository/ai_chat_repository_impl.dart';
+import 'package:ajenda_app/features/ai_chat/domain/repositories/ai_chat_repository.dart';
+import 'package:ajenda_app/features/ai_chat/logic/ai_chat_cubit/ai_chat_cubit.dart';
 import 'package:ajenda_app/features/app-connections/data/data_source/app_connections_remote_data_source.dart';
 import 'package:ajenda_app/features/app-connections/data/repository/app_connections_repository_impl.dart';
 import 'package:ajenda_app/features/app-connections/domain/repositories/app_connections_repository.dart';
@@ -211,6 +215,22 @@ Future<void> setupDependencyInjection() async {
   );
   getIt.registerFactory<GlobalAnalyticsCubit>(
         () => GlobalAnalyticsCubit(getIt<GlobalAnalyticsRepository>()),
+  );
+
+
+  // ── AI Chat ───────────────────────────────────────────────────
+  // ✅ sendMessage()/getStatus() hit working endpoints, getWelcome() hits
+  // a documented stub — see lib/features/ai_chat/README for details.
+  getIt.registerLazySingleton<AiChatRemoteDataSource>(
+        () => AiChatRemoteDataSource(getIt<ApiService>()),
+  );
+
+  getIt.registerLazySingleton<AiChatRepository>(
+        () => AiChatRepositoryImpl(getIt<AiChatRemoteDataSource>()),
+  );
+
+  getIt.registerFactory<AiChatCubit>(
+        () => AiChatCubit(getIt<AiChatRepository>()),
   );
 
 

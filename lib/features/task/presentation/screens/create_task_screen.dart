@@ -264,7 +264,7 @@ class _CreateTaskScreenState extends State<CreateTaskScreen> {
         backgroundColor: Colors.transparent,
         elevation: 0,
         foregroundColor: Colors.black87,
-        title: Text(widget.isEdit ? 'Edit Task' : 'Create Task'),
+        title: Text(widget.isEdit ? AppStrings.tkEditTask : AppStrings.tkCreateTask),
       ),
       body: BlocListener<TaskCubit, TaskState>(
         bloc: _taskCubit,
@@ -285,15 +285,15 @@ class _CreateTaskScreenState extends State<CreateTaskScreen> {
                   controller: _titleCtrl,
                   style:
                   const TextStyle(fontSize: 17, fontWeight: FontWeight.w600),
-                  decoration: const InputDecoration(
-                      hintText: 'Task Title', border: InputBorder.none),
+                  decoration: InputDecoration(
+                      hintText: AppStrings.tkTaskTitle, border: InputBorder.none),
                 ),
                 TextField(
                   controller: _descCtrl,
                   minLines: 2,
                   maxLines: 4,
-                  decoration: const InputDecoration(
-                      hintText: 'Add a description...', border: InputBorder.none),
+                  decoration: InputDecoration(
+                      hintText: AppStrings.tkAddDescription, border: InputBorder.none),
                 ),
                 const Divider(height: 24),
                 Wrap(
@@ -455,7 +455,7 @@ class _CreateTaskScreenState extends State<CreateTaskScreen> {
                           size: 18, color: widget.accentColor),
                       const SizedBox(width: 8),
                       Text(
-                        _dueTime == null ? 'Select time' : _dueTime!.format(context),
+                        _dueTime == null ? AppStrings.tkSelectTime : _dueTime!.format(context),
                         style: const TextStyle(fontWeight: FontWeight.w600),
                       ),
                     ],
@@ -485,7 +485,7 @@ class _CreateTaskScreenState extends State<CreateTaskScreen> {
                         color: Colors.white, strokeWidth: 2),
                   )
                       : Text(
-                    widget.isEdit ? 'Save Changes' : 'Create Task',
+                    widget.isEdit ? AppStrings.tkSaveChanges : AppStrings.tkCreateTask,
                     style: const TextStyle(
                         color: Colors.white, fontWeight: FontWeight.bold),
                   ),

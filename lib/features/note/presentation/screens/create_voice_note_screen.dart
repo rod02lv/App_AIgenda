@@ -29,12 +29,12 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:record/record.dart';
 
+import '../../../../../core/constants/app_strings.dart';
 import '../../logic/note_cubit/note_cubit.dart';
 import '../note_ui_types.dart';
-import '../../../../core/constants/app_strings.dart';
 
 class CreateVoiceNoteScreen extends StatefulWidget {
-  const CreateVoiceNoteScreen({
+   CreateVoiceNoteScreen({
     super.key,
     required this.workspaceId,
     required this.spaceId,
@@ -296,21 +296,21 @@ class _CreateVoiceNoteScreenState extends State<CreateVoiceNoteScreen> with Sing
                   ),
                   _ControlButton(
                     icon: Icons.pause_rounded,
-                    label: 'Pause',
+                    label: AppStrings.ntPause,
                     color: const Color(0xFF6B6B80),
                     filled: false,
                     onTap: isRecording ? _pause : null,
                   ),
                   _ControlButton(
                     icon: Icons.stop_rounded,
-                    label: 'Stop',
+                    label: AppStrings.ntStop,
                     color: color,
                     filled: true,
                     onTap: (isRecording || isPaused) ? _stop : null,
                   ),
                   _ControlButton(
                     icon: Icons.play_arrow_rounded,
-                    label: 'Resume',
+                    label: AppStrings.ntResume,
                     color: const Color(0xFF6B6B80),
                     filled: false,
                     onTap: isPaused ? _resume : null,

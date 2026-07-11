@@ -396,8 +396,8 @@ class _VoiceContentState extends State<_VoiceContent> {
                   child: Icon(Icons.graphic_eq_rounded, color: color),
                 ),
                 const SizedBox(width: 12),
-                const Expanded(
-                  child: Text('No audio file attached to this note.', style: TextStyle(fontWeight: FontWeight.w600, color: Color(0xFF9A9AAE))),
+                Expanded(
+                  child: Text(AppStrings.ntNoAudio, style: const TextStyle(fontWeight: FontWeight.w600, color: Color(0xFF9A9AAE))),
                 ),
               ],
             ),
@@ -465,13 +465,13 @@ class _ImageContent extends StatelessWidget {
             ),
           const SizedBox(height: 14),
           if (note.imageCaption?.isNotEmpty == true) ...[
-            const Text('Caption', style: TextStyle(fontWeight: FontWeight.w700, color: Color(0xFF1A1A2E))),
+            Text(AppStrings.ntCaption, style: const TextStyle(fontWeight: FontWeight.w700, color: Color(0xFF1A1A2E))),
             const SizedBox(height: 4),
             Text(note.imageCaption!, style: const TextStyle(fontSize: 14, color: Color(0xFF6B6B80))),
             const SizedBox(height: 12),
           ],
           if (note.imageOcrText?.isNotEmpty == true) ...[
-            const Text('Detected text (OCR)', style: TextStyle(fontWeight: FontWeight.w700, color: Color(0xFF1A1A2E))),
+            Text(AppStrings.ntDetectedText, style: const TextStyle(fontWeight: FontWeight.w700, color: Color(0xFF1A1A2E))),
             const SizedBox(height: 4),
             Text(note.imageOcrText!, style: const TextStyle(fontSize: 14, color: Color(0xFF6B6B80))),
           ],
@@ -522,7 +522,7 @@ class _CanvasContent extends StatelessWidget {
             ),
           if (note.handDrawExtractedText?.isNotEmpty == true) ...[
             const SizedBox(height: 14),
-            const Text('Extracted text', style: TextStyle(fontWeight: FontWeight.w700, color: Color(0xFF1A1A2E))),
+            Text(AppStrings.ntExtractedText, style: const TextStyle(fontWeight: FontWeight.w700, color: Color(0xFF1A1A2E))),
             const SizedBox(height: 4),
             Text(note.handDrawExtractedText!, style: const TextStyle(fontSize: 14, color: Color(0xFF6B6B80))),
           ],

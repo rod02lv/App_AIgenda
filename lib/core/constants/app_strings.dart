@@ -46,6 +46,40 @@ class AppStrings {
   static String get passwordHint => _t('passwordHint');
   static String get confirmPasswordHint => _t('confirmPasswordHint');
   static String get passwordHintLabel => _t('passwordHintLabel');
+  static String get authFirstName => _t('authFirstName');
+  static String get authLastName => _t('authLastName');
+  static String get authEmail => _t('authEmail');
+  static String get authPassword => _t('authPassword');
+  static String get authConfirmPassword => _t('authConfirmPassword');
+  static String get authVerificationCode => _t('authVerificationCode');
+  static String get authPasteCodeFromEmail => _t('authPasteCodeFromEmail');
+  static String get authNewPassword => _t('authNewPassword');
+  static String get authPasswordReset => _t('authPasswordReset');
+  static String get authPasswordResetSuccess => _t('authPasswordResetSuccess');
+  static String get authPasswordChangedSuccess => _t('authPasswordChangedSuccess');
+  static String get authBackToSignIn => _t('authBackToSignIn');
+  static String get authResendCode => _t('authResendCode');
+  static String get authDidntGetCode => _t('authDidntGetCode');
+  static String get authVerifyYourEmail => _t('authVerifyYourEmail');
+  static String get authConfirm => _t('authConfirm');
+  static String get authForgotPassword => _t('authForgotPassword');
+  static String get authEnterEmailReset => _t('authEnterEmailReset');
+  static String get authSendResetCode => _t('authSendResetCode');
+  static String get authRequired => _t('authRequired');
+  static String get authPasswordsMismatch => _t('authPasswordsMismatch');
+  static String get authCodeResentCheckEmail => _t('authCodeResentCheckEmail');
+  static String get authCheckInbox => _t('authCheckInbox');
+  static String get authEmailVerified => _t('authEmailVerified');
+  static String get authWeSentCodeTo => _t('authWeSentCodeTo');
+  static String get ntNoAudio => _t('ntNoAudio');
+  static String get ntCaption => _t('ntCaption');
+  static String get ntDetectedText => _t('ntDetectedText');
+  static String get ntExtractedText => _t('ntExtractedText');
+  static String get ntRetry => _t('ntRetry');
+  static String get ntSearchNotes => _t('ntSearchNotes');
+  static String get chatNewChat => _t('chatNewChat');
+  static String get chatAigendaAi => _t('chatAigendaAi');
+  static String get chatTypeMessage => _t('chatTypeMessage');
 
   // Brand / Splash
   static const String appName = 'AiGenda';
@@ -165,6 +199,8 @@ class AppStrings {
   static String get wsNoPriorityTasks => _t('wsNoPriorityTasks');
   static String get wsNoDueDate => _t('wsNoDueDate');
   static String get wsProgress => _t('wsProgress');
+  static String get wsTasks => _t('wsTasks');
+  static String get wsSpaces => _t('wsSpaces');
   static String get wsDeleteWorkspaceDialog => _t('wsDeleteWorkspaceDialog');
   static String get wsDeleteWorkspaceConfirm => _t('wsDeleteWorkspaceConfirm');
   static String get wsDeleteButton => _t('wsDeleteButton');
@@ -206,7 +242,6 @@ class AppStrings {
   static String get wsHeader => _t('wsHeader');
   static String get wsHeaderSubtitle => _t('wsHeaderSubtitle');
   static String get wsCreateWorkspaceButton => _t('wsCreateWorkspaceButton');
-  static String get wsSpaces => _t('wsSpaces');
   static String get wsNewSpace => _t('wsNewSpace');
 
   // --- Home ---
@@ -392,6 +427,36 @@ class AppStrings {
   static String get tkHigh => _t('tkHigh');
   static String get tkMedium => _t('tkMedium');
   static String get tkLow => _t('tkLow');
+  static String get tkCreateTask => _t('tkCreateTask');
+  static String get tkSaveChanges => _t('tkSaveChanges');
+  static String get tkTaskTitle => _t('tkTaskTitle');
+  static String get tkAddDescription => _t('tkAddDescription');
+  static String get tkSelectTime => _t('tkSelectTime');
+  static String get tkPriority => _t('tkPriority');
+  static String get tkStartDate => _t('tkStartDate');
+  static String get tkDueDate => _t('tkDueDate');
+  static String get tkDueTime => _t('tkDueTime');
+  static String get tkAssignTo => _t('tkAssignTo');
+  static String get tkStatus => _t('tkStatus');
+  static String get tkCancelled => _t('tkCancelled');
+
+  // --- Note Labels ---
+  static String get ntTakePhoto => _t('ntTakePhoto');
+  static String get ntGallery => _t('ntGallery');
+  static String get ntViewNote => _t('ntViewNote');
+  static String get ntEditNote => _t('ntEditNote');
+  static String get ntPause => _t('ntPause');
+  static String get ntStop => _t('ntStop');
+  static String get ntResume => _t('ntResume');
+  static String get ntPin => _t('ntPin');
+  static String get ntUnpin => _t('ntUnpin');
+  static String get ntAddTextDialog => _t('ntAddTextDialog');
+  static String get ntAddedText => _t('ntAddedText');
+
+  // --- Analytics Labels ---
+  static String get anToDoStatus => _t('anToDoStatus');
+  static String get anInProgressStatus => _t('anInProgressStatus');
+  static String get anDoneStatus => _t('anDoneStatus');
 
   // --- Profile ---
   static String get prPersonalInformation => _t('prPersonalInformation');
@@ -489,6 +554,7 @@ class AppStrings {
   static String get anLetsGetMoreDone => _t('anLetsGetMoreDone');
   static String get anTotalTasksCaps => _t('anTotalTasksCaps');
   static String get anToDo => _t('anToDo');
+  static String get anDone => _t('anDone');
   static String get anTasksOverdueSingle => _t('anTasksOverdueSingle');
   static String get anTasksOverduePlural => _t('anTasksOverduePlural');
   static String get anAllCaughtUp => _t('anAllCaughtUp');
@@ -621,4 +687,16 @@ class AppStrings {
   static String get stPrivacy8Body => _t('stPrivacy8Body');
   static String get stPrivacy9Title => _t('stPrivacy9Title');
   static String get stPrivacy9Body => _t('stPrivacy9Body');
+
+  // --- AI Chat ---
+  static String get aiAssistant => _t('aiAssistant');
+  static String get aiAskPlaceholder => _t('aiAskPlaceholder');
+  static String get aiStartChatting => _t('aiStartChatting');
+  static String get aiPrompt1 => _t('aiPrompt1');
+  static String get aiPrompt2 => _t('aiPrompt2');
+  static String get aiPrompt3 => _t('aiPrompt3');
+  static String get aiPrompt4 => _t('aiPrompt4');
+  static String get aiWelcomeTitle => _t('aiWelcomeTitle');
+  static String get aiWelcomeSubtitle => _t('aiWelcomeSubtitle');
+  static String get aiLoadingWelcome => _t('aiLoadingWelcome');
 }

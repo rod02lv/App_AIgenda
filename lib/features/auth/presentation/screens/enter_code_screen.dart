@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../core/constants/app_icons.dart';
+import '../../../../core/constants/app_strings.dart';
 import '../../../../core/utils/navigation_helper.dart';
 import '../../logic/auth_cubit/auth_cubit.dart';
 import '../../logic/auth_cubit/auth_state.dart';
@@ -44,10 +45,10 @@ class _EnterCodeScreenState extends State<EnterCodeScreen> {
     final isSuccess = state is ResetPasswordSuccess;
 
     return AuthConsumer(
-      title: isSuccess ? 'Password Reset!' : 'Reset Password',
+      title: isSuccess ? AppStrings.authPasswordResetSuccess : AppStrings.authPasswordReset,
       subtitle: isSuccess
-          ? 'Your password has been changed successfully.'
-          : 'We sent a reset code to ${widget.email}',
+          ? AppStrings.authPasswordChangedSuccess
+          : '${AppStrings.authWeSentCodeTo} ${widget.email}',
       isLoadingCondition: (state) => state is ResetPasswordLoading,
       listener: _onStateChange,
       child: isSuccess ? _buildSuccessUI() : _buildResetForm(isLoading),
@@ -60,16 +61,16 @@ class _EnterCodeScreenState extends State<EnterCodeScreen> {
       child: Column(
         children: [
           LabeledAuthField(
-            label: 'Verification Code',
-            hint: 'Paste code from email',
+            label: AppStrings.authVerificationCode,
+            hint: AppStrings.authPasteCodeFromEmail,
             controller: _codeCtrl,
             prefixIcon: AppIcons.pinOutlined,
           ),
           _buildResendSection(isLoading),
           const SizedBox(height: 20),
           LabeledAuthField(
-            label: 'New Password',
-            hint: '••••••••',
+            label: AppStrings.authNewPassword,
+            hint: AppStrings.passwordHint,
             controller: _newPassCtrl,
             obscure: _obscureNew,
             prefixIcon: AppIcons.key,
@@ -80,7 +81,7 @@ class _EnterCodeScreenState extends State<EnterCodeScreen> {
             validator: AuthValidators.validatePassword,
           ),
           LabeledAuthField(
-            label: 'Confirm Password',
+            label: AppStrings.authConfirmPassword,
             hint: '••••••••',
             controller: _confirmPassCtrl,
             obscure: _obscureConfirm,
@@ -91,11 +92,11 @@ class _EnterCodeScreenState extends State<EnterCodeScreen> {
                   setState(() => _obscureConfirm = !_obscureConfirm),
             ),
             validator: (v) =>
-                v != _newPassCtrl.text ? "Passwords don't match" : null,
+                v != _newPassCtrl.text ? AppStrings.authPasswordsMismatch : null,
           ),
           const SizedBox(height: 32),
           AuthGradientButton(
-            label: 'Reset Password',
+            label: AppStrings.authPasswordReset,
             isLoading: isLoading,
             onTap: _onResetPressed,
           ),
@@ -110,7 +111,7 @@ class _EnterCodeScreenState extends State<EnterCodeScreen> {
         const AuthSuccessCheck(),
         const SizedBox(height: 40),
         AuthGradientButton(
-          label: 'Back to Sign In',
+          label: AppStrings.authBackToSignIn,
           isLoading: false,
           onTap: () => navigateTo(context, RouteNames.login),
         ),
@@ -120,7 +121,7 @@ class _EnterCodeScreenState extends State<EnterCodeScreen> {
 
   void _onStateChange(BuildContext context, AuthState state) {
     if (state is ForgetPasswordSuccess) {
-      showSuccessMessage(context, 'Code resent! Check your email.');
+      showSuccessMessage(context, AppStrings.authCodeResentCheckEmail);
     }
   }
 
@@ -141,7 +142,7 @@ class _EnterCodeScreenState extends State<EnterCodeScreen> {
         onPressed: isLoading
             ? null
             : () => context.read<AuthCubit>().forgetPassword(widget.email!),
-        child: const Text("Resend Code", style: TextStyle(fontSize: 12)),
+        child: Text(AppStrings.authResendCode, style: TextStyle(fontSize: 12)),
       ),
     );
   }
