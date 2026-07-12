@@ -4,20 +4,45 @@ import 'dart:io';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../data/data_source/ai_chat_history_local_data_source.dart';
 import '../../data/models/ai_chat_message_model.dart';
-import '../../data/models/ai_chat_response_model.dart';
+import '../../data/models/ai_chat_session_model.dart';
 import '../../domain/repositories/ai_chat_repository.dart';
 import 'ai_chat_state.dart';
 
 class AiChatCubit extends Cubit<AiChatState> {
   final AiChatRepository repo;
-  AiChatCubit(this.repo) : super(AiChatInitial());
+  final AiChatHistoryLocalDataSource historyDataSource;
+
+  /// Identifies the conversation currently on screen, for saving/loading
+  /// it in history. A fresh id is generated whenever a new chat starts
+  /// (cubit construction, or startNewChat()/openSession()).
+  String _sessionId = _newSessionId();
+
+  AiChatCubit(this.repo, this.historyDataSource) : super(AiChatInitial());
+
+  static String _newSessionId() => DateTime.now().microsecondsSinceEpoch.toString();
 
   List<AiChatMessageModel> _currentMessagesOrEmpty() {
     final s = state;
     if (s is AiChatReady) return s.messages;
     return const [];
   }
+
+  File? _currentPendingAttachment() {
+    final s = state;
+    if (s is AiChatReady) return s.pendingAttachment;
+    return null;
+  }
+
+  Future<void> _persistSession(List<AiChatMessageModel> messages) async {
+    if (messages.isEmpty) return;
+    await historyDataSource.saveSession(
+      AiChatSessionModel.fromMessages(id: _sessionId, messages: messages),
+    );
+  }
+
+  // ── Starting / loading conversations ──────────────────────────
 
   /// Call once when the screen opens. Fetches the (currently static —
   /// see AiWelcomeModel) welcome message and seeds the conversation with
@@ -28,98 +53,144 @@ class AiChatCubit extends Cubit<AiChatState> {
     result.fold(
       (err) => emit(AiChatWelcomeFailed(err)),
       (welcome) => emit(
-        AiChatReady([
-          AiChatMessageModel(
-            text: welcome.message,
-            sender: AiMessageSender.ai,
-            timestamp: DateTime.now(),
-          ),
-        ]),
+        AiChatReady(
+          [
+            AiChatMessageModel(
+              text: welcome.message,
+              sender: AiMessageSender.ai,
+              timestamp: DateTime.now(),
+            ),
+          ],
+          sessionId: _sessionId,
+        ),
       ),
     );
   }
 
   /// Starts an empty conversation without calling /welcome — useful as
   /// a fallback if loadWelcome() fails and the user wants to just type.
-  void startEmptyConversation() => emit(AiChatReady(const []));
+  void startEmptyConversation() => emit(AiChatReady(const [], sessionId: _sessionId));
 
-  /// The backend's canned response when a message gets routed to the
-  /// not-yet-wired-up Agent Complex/Actions path (see AI docs). Matched
-  /// so the chat can show something more useful than the raw stub text.
-  static const _agentStubMessage = "I couldn't generate a response.";
+  /// Abandons the current conversation (already saved to history as
+  /// messages came in) and starts a brand new one.
+  Future<void> startNewChat() async {
+    _sessionId = _newSessionId();
+    await loadWelcome();
+  }
 
-  bool _isAgentStub(AiChatResponseModel response) =>
-      response.model.contains('complex') ||
-      response.model.contains('agent') ||
-      response.message.trim() == _agentStubMessage;
+  /// Loads a previously saved conversation from history back onto the
+  /// screen. Does nothing if [id] isn't found (e.g. it was deleted).
+  Future<void> openSession(String id) async {
+    final sessions = await historyDataSource.loadSessions();
+    AiChatSessionModel? match;
+    for (final s in sessions) {
+      if (s.id == id) {
+        match = s;
+        break;
+      }
+    }
+    if (match == null) return;
+    _sessionId = id;
+    emit(AiChatReady(match.messages, sessionId: id));
+  }
 
-  /// Sends a user message to POST /api/ai/chat and appends both the
-  /// user bubble and the AI's reply to the conversation.
-  Future<void> sendMessage(String text) async {
-    final trimmed = text.trim();
-    if (trimmed.isEmpty) return;
+  Future<List<AiChatSessionModel>> loadHistory() => historyDataSource.loadSessions();
 
-    final current = _currentMessagesOrEmpty();
-    final userMessage = AiChatMessageModel(
-      text: trimmed,
-      sender: AiMessageSender.user,
-      timestamp: DateTime.now(),
-    );
+  Future<void> deleteSession(String id) => historyDataSource.deleteSession(id);
 
-    emit(AiChatReady([...current, userMessage], isSending: true));
+  // ── Composing a message (with an optional pending PDF) ──────────
 
-    final result = await repo.sendMessage(message: trimmed);
-
-    result.fold(
-      (err) => emit(
-        AiChatReady(
-          [
-            ...current,
-            userMessage,
-            AiChatMessageModel(
-              text: err,
-              sender: AiMessageSender.ai,
-              timestamp: DateTime.now(),
-              isError: true,
-            ),
-          ],
-          isSending: false,
-        ),
+  /// Marks [file] as "attached, not sent yet" — shown as a chip above
+  /// the input bar. It isn't uploaded/parsed until sendMessage() is
+  /// called, so the user can type a question to go along with it first.
+  void attachPdfPending(File file) {
+    emit(
+      AiChatReady(
+        _currentMessagesOrEmpty(),
+        sessionId: _sessionId,
+        pendingAttachment: file,
       ),
-      (response) {
-        // ⚠️ As of testing on 2026-07-11, the backend appears to ALWAYS
-        // route to gemini-adk-complex-structured and return this fixed
-        // stub, regardless of message content — not just for "planning"
-        // style requests as the AI docs originally described. This is a
-        // backend/AI-service issue, not something fixable from Flutter:
-        // the request reaches the server, gets a 200, and this is
-        // literally what it sends back. Flag this to the backend/AI
-        // team — until it's fixed, no message will get a real reply.
-        final replyText = _isAgentStub(response)
-            ? "The AI assistant isn't generating a response right now — this looks like a backend issue, not something wrong with what you typed. It's been flagged to the team."
-            : response.message;
-
-        emit(
-          AiChatReady(
-            [
-              ...current,
-              userMessage,
-              AiChatMessageModel(
-                text: replyText,
-                sender: AiMessageSender.ai,
-                timestamp: DateTime.now(),
-              ),
-            ],
-            isSending: false,
-          ),
-        );
-      },
     );
   }
 
+  void removePendingAttachment() {
+    emit(AiChatReady(_currentMessagesOrEmpty(), sessionId: _sessionId));
+  }
+
+  /// Sends [text] to POST /api/ai/chat. If a PDF is pending (see
+  /// attachPdfPending()), it's parsed first and its extracted text is
+  /// folded into the outgoing message as context — the user only ever
+  /// sees what they typed plus a small "📎 filename" chip, never the
+  /// raw extracted text, in their own bubble.
+  Future<void> sendMessage(String text) async {
+    final trimmed = text.trim();
+    final pending = _currentPendingAttachment();
+    if (trimmed.isEmpty && pending == null) return;
+
+    final current = _currentMessagesOrEmpty();
+    final fileName = pending?.path.split(Platform.pathSeparator).last;
+
+    final userMessage = AiChatMessageModel(
+      text: trimmed.isEmpty ? 'Attached "$fileName"' : trimmed,
+      sender: AiMessageSender.user,
+      timestamp: DateTime.now(),
+      attachedFileName: fileName,
+    );
+
+    final afterUser = [...current, userMessage];
+    // Clears the pending chip immediately (pendingAttachment: null by
+    // default) while the send is in flight.
+    emit(AiChatReady(afterUser, sessionId: _sessionId, isSending: true));
+
+    var outgoing = trimmed;
+
+    if (pending != null) {
+      final parsed = await repo.parsePdfDocument(pending);
+      final failed = parsed.fold((_) => true, (_) => false);
+
+      if (failed) {
+        final err = parsed.fold((l) => l, (_) => 'Could not read the file.');
+        final messages = [
+          ...afterUser,
+          AiChatMessageModel(
+            text: 'Couldn\'t read "$fileName": $err',
+            sender: AiMessageSender.ai,
+            timestamp: DateTime.now(),
+            isError: true,
+          ),
+        ];
+        emit(AiChatReady(messages, sessionId: _sessionId, isSending: false));
+        await _persistSession(messages);
+        return;
+      }
+
+      final extracted = parsed.fold((_) => '', (r) => r);
+      outgoing = trimmed.isEmpty
+          ? 'Summarize this document:\n\n$extracted'
+          : '$trimmed\n\n[Attached file: $fileName]\n$extracted';
+    }
+
+    final result = await repo.sendMessage(message: outgoing);
+
+    final finalMessages = result.fold<List<AiChatMessageModel>>(
+      (err) => [
+        ...afterUser,
+        AiChatMessageModel(text: err, sender: AiMessageSender.ai, timestamp: DateTime.now(), isError: true),
+      ],
+      (response) => [
+        ...afterUser,
+        AiChatMessageModel(text: response.message, sender: AiMessageSender.ai, timestamp: DateTime.now()),
+      ],
+    );
+
+    emit(AiChatReady(finalMessages, sessionId: _sessionId, isSending: false));
+    await _persistSession(finalMessages);
+  }
+
   /// Same as sendMessage() but uses the token-by-token streaming
-  /// endpoint (/api/ai/chat/stream) for a live "typing" effect — the AI
-  /// bubble grows as tokens arrive instead of appearing all at once.
+  /// endpoint (/api/ai/chat/stream) for a live "typing" effect. Doesn't
+  /// currently support a pending PDF attachment — use sendMessage() for
+  /// that until this is extended the same way.
   /// Untested against the live backend so far; may hit the same
   /// misrouting issue documented on sendMessage() above.
   Future<void> sendMessageStreaming(String text) async {
@@ -135,15 +206,10 @@ class AiChatCubit extends Cubit<AiChatState> {
     final aiTimestamp = DateTime.now();
     final buffer = StringBuffer();
 
-    // Seed an empty AI bubble right away so the UI has something to
-    // show (e.g. a typing indicator) while the first token is in flight.
     emit(
       AiChatReady(
-        [
-          ...current,
-          userMessage,
-          AiChatMessageModel(text: '', sender: AiMessageSender.ai, timestamp: aiTimestamp),
-        ],
+        [...current, userMessage, AiChatMessageModel(text: '', sender: AiMessageSender.ai, timestamp: aiTimestamp)],
+        sessionId: _sessionId,
         isSending: true,
       ),
     );
@@ -158,91 +224,30 @@ class AiChatCubit extends Cubit<AiChatState> {
               userMessage,
               AiChatMessageModel(text: buffer.toString(), sender: AiMessageSender.ai, timestamp: aiTimestamp),
             ],
+            sessionId: _sessionId,
             isSending: true,
           ),
         );
       }
 
-      emit(
-        AiChatReady(
-          [
-            ...current,
-            userMessage,
-            AiChatMessageModel(text: buffer.toString(), sender: AiMessageSender.ai, timestamp: aiTimestamp),
-          ],
-          isSending: false,
-        ),
-      );
+      final finalMessages = [
+        ...current,
+        userMessage,
+        AiChatMessageModel(text: buffer.toString(), sender: AiMessageSender.ai, timestamp: aiTimestamp),
+      ];
+      emit(AiChatReady(finalMessages, sessionId: _sessionId, isSending: false));
+      await _persistSession(finalMessages);
     } catch (e) {
       // The repository already translates errors into a friendly
       // message before rethrowing (same contract as the Either-based
       // methods) — e.toString() is safe to show directly here.
-      emit(
-        AiChatReady(
-          [
-            ...current,
-            userMessage,
-            AiChatMessageModel(
-              text: e.toString(),
-              sender: AiMessageSender.ai,
-              timestamp: DateTime.now(),
-              isError: true,
-            ),
-          ],
-          isSending: false,
-        ),
-      );
+      final finalMessages = [
+        ...current,
+        userMessage,
+        AiChatMessageModel(text: e.toString(), sender: AiMessageSender.ai, timestamp: DateTime.now(), isError: true),
+      ];
+      emit(AiChatReady(finalMessages, sessionId: _sessionId, isSending: false));
+      await _persistSession(finalMessages);
     }
-  }
-
-  /// Uploads [pdfFile] to /api/ai/parse-pdf and appends a small
-  /// confirmation bubble on success. Returns the raw extracted text so
-  /// the caller (e.g. the input bar's attach button) can decide what to
-  /// do with it next — pre-fill the input, send it as the next message,
-  /// etc. Returns null on failure (the error is already shown as a
-  /// bubble, same as sendMessage()'s error path).
-  Future<String?> attachAndParsePdf(File pdfFile) async {
-    final current = _currentMessagesOrEmpty();
-    final fileName = pdfFile.path.split(Platform.pathSeparator).last;
-
-    emit(AiChatReady(current, isSending: true));
-
-    final result = await repo.parsePdfDocument(pdfFile);
-
-    return result.fold(
-      (err) {
-        emit(
-          AiChatReady(
-            [
-              ...current,
-              AiChatMessageModel(
-                text: 'Couldn\'t read "$fileName": $err',
-                sender: AiMessageSender.ai,
-                timestamp: DateTime.now(),
-                isError: true,
-              ),
-            ],
-            isSending: false,
-          ),
-        );
-        return null;
-      },
-      (text) {
-        emit(
-          AiChatReady(
-            [
-              ...current,
-              AiChatMessageModel(
-                text: 'Extracted text from "$fileName" — ready to ask about it.',
-                sender: AiMessageSender.ai,
-                timestamp: DateTime.now(),
-              ),
-            ],
-            isSending: false,
-          ),
-        );
-        return text;
-      },
-    );
   }
 }

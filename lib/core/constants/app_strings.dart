@@ -699,4 +699,8 @@ class AppStrings {
   static String get aiWelcomeTitle => _t('aiWelcomeTitle');
   static String get aiWelcomeSubtitle => _t('aiWelcomeSubtitle');
   static String get aiLoadingWelcome => _t('aiLoadingWelcome');
+  static String get aiChatHistoryTitle => _t('aiChatHistoryTitle');
+  static String get aiNoPastChats => _t('aiNoPastChats');
+  static String get aiJustNow => _t('aiJustNow');
+  static String get aiAttachPdfTooltip => _t('aiAttachPdfTooltip');
 }

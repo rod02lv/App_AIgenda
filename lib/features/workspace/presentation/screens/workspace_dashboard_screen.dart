@@ -390,7 +390,7 @@ class _DashboardBodyState extends State<_DashboardBody> {
               ],
             ),
           ),
-          floatingActionButton: AppBottomNav.fab(onTap: () {}),
+          floatingActionButton: AppBottomNav.fab(onTap: () => context.push(RouteNames.chatBot)),
           floatingActionButtonLocation:
               FloatingActionButtonLocation.centerDocked,
           bottomNavigationBar: AppBottomNav(

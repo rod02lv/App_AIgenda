@@ -5,6 +5,7 @@
 // on case-insensitive filesystems (Windows/default macOS) but fail on
 // case-sensitive ones (Linux, most CI). Keep this lowercase everywhere.
 
+import 'package:ajenda_app/features/ai_chat/data/data_source/ai_chat_history_local_data_source.dart';
 import 'package:ajenda_app/features/ai_chat/data/data_source/ai_chat_remote_data_source.dart';
 import 'package:ajenda_app/features/ai_chat/data/repository/ai_chat_repository_impl.dart';
 import 'package:ajenda_app/features/ai_chat/domain/repositories/ai_chat_repository.dart';
@@ -221,8 +222,9 @@ Future<void> setupDependencyInjection() async {
   // ── AI Chat ───────────────────────────────────────────────────
   // ✅ sendMessage()/getStatus() hit working endpoints, getWelcome() hits
   // a documented stub. streamMessage()/parsePdfDocument() are new and
-  // untested against the live backend so far — see lib/features/ai_chat
-  // README for details.
+  // untested against the live backend so far. AiChatHistoryLocalDataSource
+  // is local-only (SharedPreferences) — no backend endpoint for history
+  // yet — see lib/features/ai_chat README for details.
   getIt.registerLazySingleton<AiChatRemoteDataSource>(
         () => AiChatRemoteDataSource(getIt<ApiService>(), getIt<Dio>()),
   );
@@ -231,8 +233,12 @@ Future<void> setupDependencyInjection() async {
         () => AiChatRepositoryImpl(getIt<AiChatRemoteDataSource>()),
   );
 
+  getIt.registerLazySingleton<AiChatHistoryLocalDataSource>(
+        () => AiChatHistoryLocalDataSource(),
+  );
+
   getIt.registerFactory<AiChatCubit>(
-        () => AiChatCubit(getIt<AiChatRepository>()),
+        () => AiChatCubit(getIt<AiChatRepository>(), getIt<AiChatHistoryLocalDataSource>()),
   );
 
 

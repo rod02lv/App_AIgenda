@@ -1,23 +1,19 @@
-// lib/features/ai_chat/presentation/widgets/ai_suggested_prompts.dart
-//
-// Static list for now — pull from a smarter source later once the
-// backend's Agent Actions are wired up.
-
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../../../../core/constants/app_colors.dart';
+import '../../../../core/constants/app_strings.dart';
 import '../../../../core/constants/app_values.dart';
 
 class AiSuggestedPrompts extends StatelessWidget {
   final ValueChanged<String> onSelect;
   const AiSuggestedPrompts({super.key, required this.onSelect});
 
-  static const _prompts = [
-    'Plan my week',
-    'Summarize my notes',
-    'What should I focus on today?',
-    'Help me break down a task',
+  List<String> get _prompts => [
+    AppStrings.aiPrompt1,
+    AppStrings.aiPrompt2,
+    AppStrings.aiPrompt3,
+    AppStrings.aiPrompt4,
   ];
 
   @override

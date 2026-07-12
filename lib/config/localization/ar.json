@@ -629,5 +629,9 @@
     "aiPrompt4": "ساعدني في تقسيم المهمة",
     "aiWelcomeTitle": "مرحباً! 👋",
     "aiWelcomeSubtitle": "أنا مساعدك الذكي. يمكنني مساعدتك على تنظيم مهامك وملاحظاتك، والحصول على رؤى منها.",
-    "aiLoadingWelcome": "جاري تحميل رسالة الترحيب..."
+    "aiLoadingWelcome": "جاري تحميل رسالة الترحيب...",
+    "aiChatHistoryTitle": "سجل المحادثات",
+    "aiNoPastChats": "لا توجد محادثات سابقة حتى الآن.",
+    "aiJustNow": "للتو",
+    "aiAttachPdfTooltip": "إرفاق ملف PDF"
 }

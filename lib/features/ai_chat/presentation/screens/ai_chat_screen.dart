@@ -11,8 +11,13 @@
 // Sending still uses the non-streaming sendMessage() — kept as-is since
 // it's the one confirmed to at least reach the backend successfully.
 // Swap the call in _send() to sendMessageStreaming() once you've
-// verified /api/ai/chat/stream works against the live backend; the
-// Cubit/UI both already support it (see AiChatBubble/_InputBar below).
+// verified /api/ai/chat/stream works against the live backend (note:
+// streaming doesn't support a pending PDF attachment yet).
+//
+// PDF flow: picking a file no longer uploads it right away — it's held
+// as a "pending" attachment (see AiPendingAttachmentChip) so the user
+// can type a question alongside it, and both get sent together when
+// they hit Send.
 
 import 'dart:io';
 
@@ -22,10 +27,13 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../../../../core/constants/app_colors.dart';
+import '../../../../core/constants/app_strings.dart';
 import '../../../../core/constants/app_values.dart';
 import '../../logic/ai_chat_cubit/ai_chat_cubit.dart';
 import '../../logic/ai_chat_cubit/ai_chat_state.dart';
 import '../widgets/ai_chat_bubble.dart';
+import '../widgets/ai_chat_history_sheet.dart';
+import '../widgets/ai_pending_attachment_chip.dart';
 import '../widgets/ai_suggested_prompts.dart';
 
 class AiChatScreen extends StatefulWidget {
@@ -65,12 +73,20 @@ class _AiChatScreenState extends State<AiChatScreen> {
 
   void _send([String? presetText]) {
     final text = presetText ?? _controller.text;
-    if (text.trim().isEmpty) return;
-    context.read<AiChatCubit>().sendMessage(text);
+    final cubit = context.read<AiChatCubit>();
+    final state = cubit.state;
+    final hasPending = state is AiChatReady && state.pendingAttachment != null;
+
+    if (text.trim().isEmpty && !hasPending) return;
+
+    cubit.sendMessage(text);
     _controller.clear();
     _scrollToBottom();
   }
 
+  /// Picks a PDF and holds it as "pending" — does NOT upload/parse it
+  /// yet. It gets sent together with whatever the user types next time
+  /// they hit Send (see AiChatCubit.sendMessage()).
   Future<void> _attachPdf() async {
     final result = await FilePicker.platform.pickFiles(
       type: FileType.custom,
@@ -79,8 +95,30 @@ class _AiChatScreenState extends State<AiChatScreen> {
     final path = result?.files.single.path;
     if (path == null) return; // user cancelled the picker
 
-    await context.read<AiChatCubit>().attachAndParsePdf(File(path));
-    _scrollToBottom();
+    context.read<AiChatCubit>().attachPdfPending(File(path));
+  }
+
+  Future<void> _openHistory() async {
+    final cubit = context.read<AiChatCubit>();
+    final sessions = await cubit.loadHistory();
+    if (!mounted) return;
+
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      builder: (_) => AiChatHistorySheet(
+        sessions: sessions,
+        onSelect: (id) {
+          Navigator.pop(context);
+          cubit.openSession(id);
+        },
+        onDelete: (id) async {
+          await cubit.deleteSession(id);
+          if (context.mounted) Navigator.pop(context);
+        },
+      ),
+    );
   }
 
   @override
@@ -91,7 +129,7 @@ class _AiChatScreenState extends State<AiChatScreen> {
         backgroundColor: AppColors.white,
         elevation: 0,
         title: Text(
-          'AI Assistant',
+          AppStrings.aiAssistant,
           style: GoogleFonts.outfit(
             fontSize: 18,
             fontWeight: FontWeight.w700,
@@ -99,6 +137,18 @@ class _AiChatScreenState extends State<AiChatScreen> {
           ),
         ),
         iconTheme: const IconThemeData(color: AppColors.textPrimary),
+        actions: [
+          IconButton(
+            tooltip: 'Chat history',
+            icon: const Icon(Icons.history),
+            onPressed: _openHistory,
+          ),
+          IconButton(
+            tooltip: 'New chat',
+            icon: const Icon(Icons.add_comment_outlined),
+            onPressed: () => context.read<AiChatCubit>().startNewChat(),
+          ),
+        ],
       ),
       body: SafeArea(
         child: BlocConsumer<AiChatCubit, AiChatState>(
@@ -132,7 +182,7 @@ class _AiChatScreenState extends State<AiChatScreen> {
                         onPressed: () =>
                             context.read<AiChatCubit>().startEmptyConversation(),
                         child: Text(
-                          'Start chatting anyway',
+                          AppStrings.aiStartChatting,
                           style: GoogleFonts.outfit(
                             fontWeight: FontWeight.w600,
                             color: AppColors.primary,
@@ -146,6 +196,7 @@ class _AiChatScreenState extends State<AiChatScreen> {
             }
 
             final ready = state as AiChatReady;
+            final pendingFileName = ready.pendingAttachment?.path.split(Platform.pathSeparator).last;
 
             return Column(
               children: [
@@ -176,10 +227,15 @@ class _AiChatScreenState extends State<AiChatScreen> {
                     },
                   ),
                 ),
-                if (ready.messages.length <= 1) ...[
+                if (ready.messages.length <= 1 && pendingFileName == null) ...[
                   AiSuggestedPrompts(onSelect: _send),
                   const SizedBox(height: 8),
                 ],
+                if (pendingFileName != null)
+                  AiPendingAttachmentChip(
+                    fileName: pendingFileName,
+                    onRemove: () => context.read<AiChatCubit>().removePendingAttachment(),
+                  ),
                 _InputBar(
                   controller: _controller,
                   enabled: !ready.isSending,
@@ -221,7 +277,7 @@ class _InputBar extends StatelessWidget {
           IconButton(
             onPressed: enabled ? onAttachPdf : null,
             icon: const Icon(Icons.attach_file, color: AppColors.textSecondary),
-            tooltip: 'Attach a PDF',
+            tooltip: AppStrings.aiAttachPdfTooltip,
           ),
           Expanded(
             child: TextField(
@@ -233,7 +289,7 @@ class _InputBar extends StatelessWidget {
               onSubmitted: (_) => onSend(null),
               style: GoogleFonts.outfit(fontSize: 14, color: AppColors.textPrimary),
               decoration: InputDecoration(
-                hintText: 'Ask AIgenda anything...',
+                hintText: AppStrings.aiAskPlaceholder,
                 hintStyle: GoogleFonts.outfit(
                   fontSize: 14,
                   color: AppColors.textMuted,

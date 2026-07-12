@@ -630,5 +630,9 @@
     "aiPrompt4":  "Help me break down a task",
     "aiWelcomeTitle":  "Hello! 👋",
     "aiWelcomeSubtitle":  "I'm your AI assistant. I can help you organize, analyze, and get insights from your tasks and notes.",
-    "aiLoadingWelcome":  "Loading welcome message..."
+    "aiLoadingWelcome":  "Loading welcome message...",
+    "aiChatHistoryTitle":  "Chat history",
+    "aiNoPastChats":  "No past chats yet.",
+    "aiJustNow":  "Just now",
+    "aiAttachPdfTooltip":  "Attach a PDF"
 }
